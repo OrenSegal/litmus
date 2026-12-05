@@ -133,6 +133,20 @@ class TestVacuity(unittest.TestCase):
         self.assertEqual(self.status(rep, "real")["status"], "DISCRIMINATES")
         self.assertTrue(failing(rep))
 
+    def test_empty_match_that_depends_on_the_text_is_not_vacuous(self):
+        # `^(?!...X)` matches "" yet fails on any output that contains X: an absence check
+        # written as `contains`. Anchors, word boundaries and lookarounds void the proof.
+        case = Case("c", DEMO, "p", [
+            g("regex", "lookahead", pattern=r'^(?![\s\S]*"id"\s*:\s*"issue-refund")'),
+            g("regex", "boundary-or-empty", pattern=r"\bdone\b|"),
+            g("regex", "anchored-absent", pattern="^", match="not_contains"),
+            g("regex", "class-is-not-an-anchor", pattern="[^a]*"),
+        ])
+        rep = analyze(suite_of(case))
+        for name in ("lookahead", "boundary-or-empty", "anchored-absent"):
+            self.assertNotIn(self.status(rep, name)["status"], ("VACUOUS", "ALWAYS_FAILS"), name)
+        self.assertEqual(self.status(rep, "class-is-not-an-anchor")["status"], "VACUOUS")
+
     def test_null_green_case_from_guards_only(self):
         case = Case("c", DEMO, "p", [g("regex", "no-todo", pattern="TODO", match="not_contains")])
         rep = analyze(suite_of(case))

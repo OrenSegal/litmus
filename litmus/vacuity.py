@@ -81,12 +81,46 @@ def _is_guard(g: Grader) -> bool:
     return False
 
 
+def _has_assertion(py: str) -> bool:
+    """True when the pattern holds an anchor, a word boundary or a lookaround.
+
+    Such a pattern can match the empty string and still depend on the text around
+    it: `^(?![\\s\\S]*X)` matches "" but fails on any text that contains X.
+    """
+    i, in_class = 0, False
+    while i < len(py):
+        ch = py[i]
+        if ch == "\\":
+            if not in_class and py[i + 1:i + 2] in ("b", "B", "A", "Z"):
+                return True
+            i += 2
+            continue
+        if in_class:
+            if ch == "]":
+                in_class = False
+        elif ch == "[":
+            in_class = True
+            if py[i + 1:i + 2] == "^":
+                i += 1
+            if py[i + 1:i + 2] == "]":
+                i += 1
+        elif ch in "^$":
+            return True
+        elif py.startswith(("(?=", "(?!", "(?<=", "(?<!"), i):
+            return True
+        i += 1
+    return False
+
+
 def _matches_empty(pattern: str, flags: str) -> Optional[bool]:
+    """True only when the pattern matches the empty string at the start of every text."""
     try:
         py, fl = js_regex(pattern, flags)
     except UntranslatableRegex:
         return None
-    return re.search(py, "", fl) is not None
+    if re.search(py, "", fl) is None:
+        return False
+    return None if _has_assertion(py) else True
 
 
 def _static(g: Grader) -> Optional[tuple]:

@@ -4,6 +4,12 @@
 
 ## 0.3.1
 
+- Fix: `vacuity` no longer calls a `regex` grader VACUOUS or ALWAYS_FAILS
+  when its pattern has an anchor, a word boundary or a lookaround. Such a
+  pattern can match the empty string and still fail on some text, such as
+  `^(?![\s\S]*X)`, an absence check written as `contains`. On
+  melodic-software/claude-code-plugins that was 6 false VACUOUS findings
+  (`litmus vacuity plugins/<name>` over 93 plugins, before and after).
 - Fix: a `regex` grader in the `.md` layout with no `pattern` key now takes
   its pattern from the file body, as `claude plugin eval` does ("body: rubric
   or pattern"). Before, litmus read an empty pattern and `vacuity` reported
