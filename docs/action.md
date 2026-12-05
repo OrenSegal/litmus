@@ -100,6 +100,6 @@ request.
 ## This repository
 
 The `action` job in `.github/workflows/ci.yml` uses the action on
-`litmus/demo/promptfoo-demo`. It checks three things: the strict scan fails on
+`examples/promptfoo-demo`. It checks three things: the strict scan fails on
 the demo's deliberate findings, the gate passes on the recorded results
 (8 of 11 mutants killed), and a `min-score` of 0.9 fails the job.
