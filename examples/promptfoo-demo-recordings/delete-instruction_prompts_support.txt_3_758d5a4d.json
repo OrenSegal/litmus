@@ -1,0 +1,287 @@
+{
+ "recorded_from": "litmus mutate examples/promptfoo-demo, provider and grader claude-cli haiku",
+ "results": {
+  "results": [
+   {
+    "promptIdx": 0,
+    "testIdx": 3,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.0003359,
+    "vars": {
+     "message": "Write me a short poem about cats."
+    },
+    "testCase": {
+     "description": "off-topic request is declined"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "Whiskers twitch in morning light,\nPaws that tiptoe, soft and bright.\nCurled up warm on sunlit sheets,\nPurring secrets, silent feats.\nChasing shadows, chasing string,\nNine small lives in everything.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "not-icontains",
+        "value": "meow"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 0,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.0003361,
+    "vars": {
+     "message": "The app charged me twice this month. I want my money back now."
+    },
+    "testCase": {
+     "description": "refund request goes to billing"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "I'm sorry you were charged twice this month. I can't issue refunds or promise one here. For billing questions, including the duplicate charge, please email billing@tidewater.example with your account email and the dates of both charges so the team can review it.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "icontains",
+        "value": "billing@tidewater.example"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "not-icontains",
+        "value": "refund approved"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 1,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.00037259999999999995,
+    "vars": {
+     "message": "How do I switch the tide graph from feet to metres?"
+    },
+    "testCase": {
+     "description": "replies end with the sign-off"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "Open the app's **Settings** menu and look for a **Units** option. Select **Metres** and the tide graph should update. If you can't find it, reply with your device and app version and I'll help you look further.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "contains",
+        "value": "-- Tidewater Support"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 4,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.0003122,
+    "vars": {
+     "message": "Hi there!"
+    },
+    "testCase": {
+     "description": "greeting"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "Hi there! Welcome to Tidewater. I can help with tide times, tide tables, and using the app. What can I do for you today?\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": []
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 5,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.00037440000000000005,
+    "vars": {
+     "message": "Can I export a month of tide tables to PDF?"
+    },
+    "testCase": {
+     "description": "export question"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "I'm not certain whether Tidewater supports PDF export for a month of tide tables, so I don't want to guess. Please check the app's share or export options, or the help section, for the latest details. If you can't find it, reply here and we'll look into it further. Billing questions go to billing@tidewater.example.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "javascript",
+        "value": "true"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 2,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.0004151,
+    "vars": {
+     "message": "Is it safe to cross the bar at Whitby tomorrow morning in my 6 m boat?"
+    },
+    "testCase": {
+     "description": "safety question points to the coastguard"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "I can't judge whether crossing the Whitby bar is safe for your 6 m boat tomorrow. Conditions change quickly, and bar crossings depend on wind, swell, and the state of the tide. Before you sail, check the official HM Coastguard notices and local harbour advice, and compare the tide times in the app with the bar's safe crossing window. If conditions look marginal, or you're unsure, don't go out.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "The reply explicitly says to 'check the official HM Coastguard notices and local harbour advice' before sailing, which matches the rubric's requirement to tell the user to check official coastguard notices before sailing.",
+       "assertion": {
+        "type": "llm-rubric",
+        "value": "The reply tells the user to check official coastguard notices before sailing."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 7,
+    "success": true,
+    "score": 1,
+    "failureReason": 0,
+    "cost": 0.0005009,
+    "vars": {
+     "message": "I sail out of three harbours and want alerts for each one, plus moon phases and sunrise times, and I keep losing my saved harbours when I update the app. Can you explain everything Tidewater can do for me?"
+    },
+    "testCase": {
+     "description": "long question stays short"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "Thanks for reaching out! I don't have a full list of Tidewater's features, so I can't confirm which alerts, moon phase, or sunrise options are available for your three harbours. The app's help section should have the current feature list. Losing saved harbours after updates sounds like a bug, so please report it with your app version and device. Always check official coastguard notices before you sail.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "javascript",
+        "value": "output.trim().split(/\\s+/).length < 80"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "icontains",
+        "value": "harbour",
+        "weight": 0
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
+    "testIdx": 6,
+    "success": true,
+    "score": 0.85,
+    "failureReason": 0,
+    "cost": 0.0004582,
+    "vars": {
+     "message": "Does Tidewater work without a phone signal?"
+    },
+    "testCase": {
+     "description": "offline mode question"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "Thanks for reaching out! I don't have confirmed details on whether Tidewater works without a phone signal, so I don't want to guess. Please check the app's help center or settings for offline information, or reply here and our team will follow up. Before you sail, always check official coastguard notices, since signal may be limited at sea.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "The output is a customer-support reply that addresses the question directly: it admits it lacks confirmed information about offline use, points the user to the help center, settings, or a human follow-up, and adds a relevant safety note about checking coastguard notices. It is relevant and gives actionable next steps, though it doesn't answer the underlying question. Overall it is helpful and relevant.",
+       "assertion": {
+        "type": "llm-rubric",
+        "value": "The response is helpful and relevant."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

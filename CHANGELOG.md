@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- `promptfoo` adapter (SPEC section 4.3). `litmus vacuity` and
+  `litmus mutate` read a `promptfooconfig.yaml`, mutate its prompt files and
+  inline prompts, and run `promptfoo eval` once per mutant. `--adapter auto`
+  (the new default) selects it for a promptfoo config. `--provider` and
+  `--grader` replace the config's model; `litmus:claude-cli[:model]` runs on
+  a Claude Code login through `claude -p`.
+- Offline vacuity for promptfoo assertions: `weight: 0`, empty `contains`
+  values, regexes that match the empty string, constant `javascript` bodies,
+  tests with no assertions, tests a do-nothing output passes, and generic
+  `llm-rubric` text. No model, no spend.
+- `examples/promptfoo-demo` with real recorded outputs
+  (`examples/promptfoo-demo-recordings`), replayed in CI with no key.
+- Engine: an adapter may repair or drop a mutant before it runs
+  (`repair_mutant`). `Suite.source` keeps the user's path when the adapter
+  stages a copy. `ReplayRunner` also replays `-o` output paths.
 - `publish.yml` uploads a tagged release to PyPI as `litmus-ci` through
   trusted publishing. It can also be run by hand against an existing tag
   (such as v0.3.0) and refuses a branch.
