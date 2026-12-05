@@ -1,0 +1,2 @@
+vacuity: 0 vacuous, 0 always-fail, 57 null-pass grader(s); 0 null-green case(s), 1 judge-only case(s)
+  NULL_PASS     TST_010_0030 — Comp/FX, foreground tree removal and fire bloom/11:icontains-all (promptfoo:icontains-all): passes on probe(s): echo

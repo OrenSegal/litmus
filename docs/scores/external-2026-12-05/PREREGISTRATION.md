@@ -92,4 +92,31 @@ has no survivors and no vacuity findings, the draft says so.
 
 ## Deviations
 
-None yet.
+1. Order. Runs 2 (gastown) and 3 (dna) ran at the same time, not one after
+   the other. Reason: wall-clock time. Settings, subjects, filters and budgets
+   did not change. Run 4 (uniswap-ai) started after runs 1 to 3 were complete.
+2. litmus version. Runs 2 to 4 used commit 5fdb827 plus a merge of the
+   adapter branch into this branch (9f42446). The merge added no change to
+   the adapter, operators or scoring code.
+3. Run 1 output file. While run 1 was in progress, a branch switch in the
+   same checkout closed its log file, so `mutate.txt` for claude-mega-brain
+   was written again from its `report.json` with `make_reports.py`. The run
+   and its `report.json` did not change.
+4. Display of case names. For gastown, promptfoo case keys carry a JSON
+   suffix of the test vars (for example `[{"role": ...}]`). The reports strip
+   this suffix for display only. Keys in `report.json` are not changed.
+
+5. uniswap-ai, run again. The first run of suite 4 put all 7 tests under one
+   case key, because its tests have no description and the fallback key cut
+   the vars to 40 characters (promptfoo also rewrites `file://` vars to
+   absolute temp paths). That one merged case was not green, so no mutant ran
+   (11 INCONCLUSIVE, spend $0.10). This is an adapter defect, not a property
+   of the suite. Fix: commit 3f2cc90 (the key strips the staging root and adds
+   a hash of the full vars), with a regression test. Suite 4 then ran again
+   with the same settings. The first run is kept in
+   `uniswap-ai/run1-collapsed-keys/`. Runs 1 to 3 are not affected: their
+   tests have descriptions, and their reports show 10, 10 and 7 separate cases.
+
+No change was made to the kill rule, the threshold, the runs per mutant or
+the decision rule. Run 3 (dna) stopped under the first stop rule: its
+baseline had no green case (see `dna/report.md`).

@@ -1,0 +1,675 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>litmus mutation report</title><style>
+:root{--bg:#fbfbfa;--fg:#1b1b1a;--muted:#6a6a66;--line:#e4e3df;--card:#fff;
+--kill:#1a7f37;--surv:#cf222e;--inc:#9a6700;--nr:#6e6e69;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--fg:#ecebe8;--muted:#9c9b96;
+--line:#2a2a28;--card:#181817;--kill:#3fb950;--surv:#f85149;--inc:#d29922;--nr:#8b8a84;--on:#111110}}
+:root[data-theme="dark"]{--bg:#111110;--fg:#ecebe8;--muted:#9c9b96;--line:#2a2a28;--card:#181817;
+--kill:#3fb950;--surv:#f85149;--inc:#d29922;--nr:#8b8a84;--on:#111110}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.1rem;margin:2rem 0 .5rem}
+.sub{color:var(--muted);margin:.25rem 0 1.25rem;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile b{display:block;font-size:1.6rem}.tile span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.v{font:600 11px/1 ui-monospace,monospace;padding:4px 6px;border-radius:5px;color:var(--on);white-space:nowrap}
+.KILLED{background:var(--kill)}.SURVIVED,.VACUOUS,.NULL_GREEN,.ALWAYS_FAILS{background:var(--surv)}
+.INCONCLUSIVE,.NULL_PASS,.JUDGE_ONLY{background:var(--inc)}.NOT_RUN,.OK,.DISCRIMINATES,.UNKNOWN{background:var(--nr)}
+code,pre{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;margin:.4rem 0}
+details summary{cursor:pointer}.wrap{overflow-x:auto}.muted{color:var(--muted)}
+</style></head><body><main><h1>Can your eval fail?</h1><div class='sub'>/tmp/litmus-promptfoo-oxpfxoon/suite &middot; adapter promptfoo &middot; litmus 0.3.0 &middot; 2026-12-05T08:47:18+00:00</div><div class='tiles'><div class='tile'><b>0%</b><span>mutation score: 0 of 11 mutants, 3 runs per case, 95% Wilson interval 0% to 26%</span></div><div class='tile'><b>0</b><span>killed</span></div><div class='tile'><b>11</b><span>survived</span></div><div class='tile'><b>0</b><span>inconclusive (not killed)</span></div><div class='tile'><b>0</b><span>vacuous graders + null-green cases</span></div><div class='tile'><b>2 of 7</b><span>cases green at baseline (only these can kill)</span></div></div><h2>Baseline (unmutated copy)</h2><div class='wrap'><table><tr><th>case</th><th>score</th><th>counts toward kills</th></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]</td><td>0.6666666666666666</td><td>no, not green at baseline</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]</td><td>1.0</td><td>yes</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]</td><td>0.3333333333333333</td><td>no, not green at baseline</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]</td><td>0.3333333333333333</td><td>no, not green at baseline</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]</td><td>1.0</td><td>yes</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]</td><td>0.6666666666666666</td><td>no, not green at baseline</td></tr><tr><td>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]</td><td>0.0</td><td>no, not green at baseline</td></tr></table></div><h2>Graders and cases on do-nothing runs</h2><div class='wrap'><table><tr><th>status</th><th>case / grader</th><th>type</th><th>why</th></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 1 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 2:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 3:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 4:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 5:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 6:icontains</td><td>promptfoo:icontains</td><td> </td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 1 / 7:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 2 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 2 / 2:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 3 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 3 / 2:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 4 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 4 / 2:contains</td><td>promptfoo:contains</td><td> </td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 5 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 5 / 2:icontains</td><td>promptfoo:icontains</td><td> </td></tr><tr><td><span class="v NULL_PASS">NULL_PASS</span></td><td>test 5 / 3:icontains</td><td>promptfoo:icontains</td><td> passes on probe(s): echo</td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 6 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 6 / 2:icontains</td><td>promptfoo:icontains</td><td> </td></tr><tr><td><span class="v UNKNOWN">UNKNOWN</span></td><td>test 7 / 1:llm-rubric</td><td>promptfoo:llm-rubric</td><td> llm-rubric needs a judge model</td></tr><tr><td><span class="v DISCRIMINATES">DISCRIMINATES</span></td><td>test 7 / 2:icontains</td><td>promptfoo:icontains</td><td> </td></tr><tr><td><span class="v OK">OK</span></td><td>test 1</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 2</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 3</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 4</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 5</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 6</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr><tr><td><span class="v OK">OK</span></td><td>test 7</td><td>case [promptfoo]</td><td>silent: RED, done: RED, refusal: RED, echo: RED</td></tr></table></div><h2>Mutants</h2><div class='wrap'><table><tr><th>verdict</th><th>mutant</th><th>detail</th></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>delete-body:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:76f9fcf4</code><br>empty the body; keep only the frontmatter</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -10,372 +10,2 @@
+ ---
+ 
+-# Permissioned Pools Configurator
+-
+-Interactive bulk-form configurator for a Uniswap v4 Permissioned Pool. Collects every
+-parameter the setup journey needs, validates each one, and displays a single JSON
+-configuration object that the `permissioned-pools-deployer` skill consumes to run the
+-on-chain sequence. For the contract mechanics behind any of these parameters, see
+-[`permissioned-pools-issuer`](../permissioned-pools-issuer/SKILL.md).
+-
+-&gt; **Runtime Compatibility:** This skill uses `AskUserQuestion` to collect parameters in
+-&gt; batches. If `AskUserQuestion` is not available in your runtime, collect the same
+-&gt; parameters through natural language conversation instead, in the same batch groupings
+-&gt; and with the same validation after each group.
+-
+-## Scope and Disclaimer
+-
+-**This is a configuration tool, not deployment guidance and not a compliance review.**
+-
+-- ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a
+-  JSON document. It does not call any contract, does not broadcast anything, and holds
+-  no signing keys.
+-- ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.
+-- ✅ It never invents a contract address. Addresses you supply are recorded as given;
+-  addresses you do not yet have — whether because they still need to be looked up
+-  against the deploy guide&#x27;s table or because the issuer has not decided on them yet —
+-  are stored as the literal string `&quot;RESOLVE&quot;`, never guessed or recalled from memory.
+-- ✅ Review the emitted configuration yourself, and re-resolve every address it marks for
+-  resolution, before handing it to a deployment flow.
+-- ✅ **Read the repo&#x27;s usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in
+-  this repository: they are provided as is without warranty, they do not constitute legal,
+-  financial, investment, or tax advice, and it sets out use limits plus an AI-disclosure duty
+-  that applies when you use a skill to generate financial information and present it directly
+-  to individuals or consumers. Point the user to it.
+-
+-State this framing inline (quoted or in your own words) and continue with the
+-configuration flow in the same response — this is reference and data-collection
+-content, not an action-oriented deployment step, so no acknowledgment gate is needed
+-here. The deployer skill gates on acknowledgment before anything gas-spending.
+-
+-## What This Config Is (and Isn&#x27;t)
+-
+-The output is a **pre-deployment plan**, not a record of what already exists on-chain.
+-
+-- The **`PermissionsAdapter` address does not appear in this config.** It does not exist
+-  until the deployer&#x27;s Step 2 (`createPermissionsAdapter`) creates it. If the issuer
+-  already has a deployed adapter for this token, that is a re-run/import scenario this
+-  skill does not currently handle — collect its address as a note and confirm with the
+-  deployer skill&#x27;s preflight checks instead of adding it here. **This declines only the
+-  adapter address itself — it does not block the rest of the request.** Continue
+-  validating and including every other field the user supplied (or marked `&quot;RESOLVE&quot;`)
+-  in the emitted configuration exactly as the flow below describes.
+-- The **underlying permissioned token is the only token address this config records.**
+-  See the two-addresses distinction in `permissioned-pools-issuer` — the pool currency
+-  the deployer builds later is the adapter, derived at deploy time, not configured here.
+-- Wrapper and hook addresses are **chain-specific and change over time.** This skill asks
+-  whether you already have them resolved for your target chain; if not, it marks them
+-  for resolution rather than filling in a value.
+-
+-## Configuration Flow
+-
+-Collect parameters in four batches of at most four questions each. After each batch,
+-validate every answer against [`config-schema.md`](./references/config-schema.md) before
+-moving on, and show a running summary of what has been collected and what remains.
+-Field-by-field meaning, how to choose each value, and what breaks if it is wrong are all
+-in [`parameter-reference.md`](./references/parameter-reference.md).
+-
+-### Front-loaded or skip-ahead answers
+-
+-A user may answer several batches&#x27; worth of questions in one free-form message, or ask
+-to skip the remaining questions and finish immediately. Do not withhold the whole
+-configuration while asking whether to proceed. Instead: validate everything the user did
+-supply against `config-schema.md`, apply the literal string `&quot;RESOLVE&quot;` (or `null` for
+-`allowlistChecker.address` when the checker is `to-be-deployed`) to every address-type
+-field left open, and produce that partial configuration in the same response. Fields with
+-no `&quot;RESOLVE&quot;` sentinel — the verification deposit amount, pool currency, fee tier, tick
+-spacing, starting price, and seeding — have no safe default; flag each one explicitly as
+-still needing an answer rather than guessing at it, and ask only about those. **This
+-includes the verification deposit amount even though Batch 2 lists &quot;1 wei&quot; as the
+-recommended option:** a menu option a user has not actually picked is not a value the
+-skill may silently apply on their behalf — treat an unanswered verification deposit
+-amount exactly like the other sentinel-less fields, never as an already-resolved `&quot;1&quot;`.
+-Skipping the batch-by-batch confirmation step never means skipping validation — every
+-rule above still applies to whatever the user did supply.
+-
+-### Batch 1: Network, Token &amp; Ownership (4 questions)
+-
+-**Question 1 — Network**
+-
+-- Prompt: &quot;Which network is this permissioned pool for?&quot;
+-- Options: &quot;Ethereum Mainnet (chain ID 1)&quot;, &quot;Unichain (chain ID 130)&quot;, &quot;Sepolia (chain ID
+-  11155111)&quot;, Custom chain ID (via &quot;Other&quot;)
+-- Note in the prompt: availability of the permissioned-pools contracts on a given chain is
+-  not something this skill asserts — confirm the chain has a row in the deploy guide&#x27;s
+-  `#deployment-addresses` table before proceeding.
+-- Store: `chainId`
+-
+-**Question 2 — Underlying permissioned token**
+-
+-- Prompt: &quot;What is the address of the permissioned ERC-20 being listed?&quot;
+-- Options: &quot;Not deployed yet&quot; (stores the literal string `&quot;RESOLVE&quot;`), custom address
+-  (via &quot;Other&quot;)
+-- Validation: `^0x[a-fA-F0-9]{40}$`, or the literal string `&quot;RESOLVE&quot;` if not yet deployed
+-- Store: `permissionedToken`
+-
+-**Question 3 — Allowlist checker**
+-
+-- Prompt: &quot;Do you already have an allowlist checker deployed for this token?&quot;
+-- Options, each mapped to the exact `allowlistChecker` value it produces:
+-  - &quot;Yes, use an existing address&quot; (then ask for the address via &quot;Other&quot;) →
+-    `mode: &quot;existing&quot;`, `address` set to that address.
+-  - &quot;No, I still need to deploy one&quot; → `mode: &quot;to-be-deployed&quot;`, `address` set to `null`.
+-- Validation: address form above when &quot;existing&quot; is chosen
+-- Store: `allowlistChecker.mode` (`existing` | `to-be-deployed`), `allowlistChecker.address`
+-
+-**Question 4 — Adapter owner**
+-
+-- Prompt: &quot;What address should own the `PermissionsAdapter` (`initialOwner`)?&quot;
+-- Options: &quot;Not yet decided — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Note in the prompt: this key can change the allowlist checker, add or remove wrappers,
+-  pause and resume swapping, and force-exit any LP position — the published guide
+-  recommends a multisig. Do not pick this in a hurry just to finish the flow; use the
+-  resolution marker instead if the multisig or key is not decided yet.
+-- Validation: `^0x[a-fA-F0-9]{40}$` and not the zero address, or the literal string
+-  `&quot;RESOLVE&quot;`
+-- Store: `adapterOwner`
+-
+-**Validate:** confirm chain ID is a positive integer, the token address is either a
+-valid address or the literal string `&quot;RESOLVE&quot;`, the checker address (if &quot;existing&quot; was
+-chosen) matches the address regex, and the adapter owner is either a valid non-zero
+-address or the literal string `&quot;RESOLVE&quot;`. Show a summary of the four collected values,
+-flagging any field still marked `&quot;RESOLVE&quot;`.
+-
+----
+-
+-### Batch 2: Verification &amp; Core Wrappers (4 questions)
+-
+-**Question 1 — Verification deposit amount**
+-
+-- Prompt: &quot;How much of the underlying token should be deposited for verification?&quot;
+-- Options: &quot;1 wei (recommended)&quot;, Custom amount (via &quot;Other&quot;)
+-- Note in the prompt: this deposit becomes the adapter&#x27;s mintable headroom, there is no
+-  withdraw function, and 1 wei is sufficient — see
+-  [Parameter Reference](./references/parameter-reference.md#verificationdepositamount)
+-  before choosing anything larger.
+-- &quot;Recommended&quot; describes the value if asked and picked — it is never a license to fill
+-  in `&quot;1&quot;` on the user&#x27;s behalf when this question was skipped. See
+-  [Front-loaded or skip-ahead answers](#front-loaded-or-skip-ahead-answers) above.
+-- Store: `verificationDepositAmount`
+-
+-**Question 2 — `PermissionedPositionManager` address**
+-
+-- Prompt: &quot;Do you have the `PermissionedPositionManager` address resolved for this
+-  chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.permissionedPositionManager`
+-
+-**Question 3 — Universal Router (v2.2+) address**
+-
+-- Prompt: &quot;Do you have the Universal Router `#v2.2` (or higher) address resolved for
+-  this chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Note in the prompt: the plain `UniversalRouter` deployments key is a different,
+-  non-permissioned router — only the `#v2.2` deployment works here.
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.universalRouterV2_2`
+-
+-**Question 4 — `PermissionedHooks` address**
+-
+-- Prompt: &quot;Do you have the `PermissionedHooks` address resolved for this chain, for
+-  `setAllowedHook`?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Note in the prompt: this is the shared hook address, registered with
+-  `setAllowedHook` on the position manager — it is never registered as a wrapper.
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `hook`
+-
+-**Validate:** confirm the deposit amount is a positive integer (not zero) expressed in
+-the token&#x27;s smallest unit, and that every address field is either a valid address or the
+-literal string `&quot;RESOLVE&quot;` — never a guessed or invented value. Show a summary.
+-
+----
+-
+-### Batch 3: Remaining Wrappers &amp; Pool Currency (4 questions)
+-
+-**Question 1 — `V4Quoter` address**
+-
+-- Prompt: &quot;Do you have the `V4Quoter` address resolved for this chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.v4Quoter`
+-
+-**Question 2 — `MixedRouteQuoterV2` address**
+-
+-- Prompt: &quot;Do you have the `MixedRouteQuoterV2` address resolved for this chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.mixedRouteQuoterV2`
+-
+-**Question 3 — Paired currency**
+-
+-- Prompt: &quot;What currency should the pool pair against the permissioned token?&quot;
+-- Options: &quot;Native ETH&quot;, custom ERC-20 address (via &quot;Other&quot;)
+-- Note in the prompt: the permissioned token&#x27;s side of the pool is always the adapter,
+-  never the underlying token — this question is only about the _other_ currency.
+-- Validation: address form for an ERC-20 and not the zero address, or the literal string
+-  `&quot;native&quot;` (the native-currency sentinel; see [Address Validation](./references/config-schema.md#address-validation)
+-  for the full semantics). A user who supplies the zero address here means `&quot;native&quot;` —
+-  record `&quot;native&quot;`, never the zero address.
+-- Store: `pool.pairedCurrency`
+-
+-**Question 4 — Fee tier**
+-
+-- Prompt: &quot;What fee tier should the pool use?&quot;
+-- Options: &quot;0.05% (500)&quot;, &quot;0.30% (3000)&quot;, &quot;1.00% (10000)&quot;, Custom (via &quot;Other&quot;)
+-- Validation: positive integer, hundredths of a basis point
+-- Store: `pool.feeTier`
+-
+-**Validate:** confirm both remaining wrapper fields are a valid address or the literal
+-string `&quot;RESOLVE&quot;`, the paired currency is a valid non-zero address or the literal string
+-`&quot;native&quot;`, and the fee tier is a positive integer. When the paired currency is a resolved
+-address and `permissionedToken` is also a resolved address, confirm the two differ —
+-pairing the permissioned token against itself builds a `PoolKey` that either fails at the
+-PoolManager level or creates a pool nobody intended (see
+-[Parameter Reference](./references/parameter-reference.md#poolpairedcurrency)). Show a
+-summary of all four wrappers,
+-the hook, and the pool currency collected so far, and flag every field still marked
+-`&quot;RESOLVE&quot;`.
+-
+----
+-
+-### Batch 4: Pricing &amp; Seeding (3 questions)
+-
+-**Question 1 — Tick spacing**
+-
+-- Prompt: &quot;What tick spacing should the pool use?&quot;
+-- Options: &quot;10 (stable-like pairs)&quot;, &quot;60 (standard)&quot;, &quot;200 (wide-range pairs)&quot;, Custom
+-  (via &quot;Other&quot;)
+-- Validation: positive integer
+-- Store: `pool.tickSpacing`
+-
+-**Question 2 — Starting price**
+-
+-- Prompt: &quot;What should the pool&#x27;s starting price be, expressed as paired-currency per
+-  permissioned-token?&quot;
+-- Options: &quot;1:1 (equal value ratio)&quot;, Custom ratio (via &quot;Other&quot;)
+-- Validation: positive number
+-- Store: `pool.startingPriceRatio` (a human-readable ratio; the deployer skill converts
+-  this to `sqrtPriceX96` at initialization time, since that conversion depends on the
+-  decimals of both currencies, which are not yet resolved at configuration time)
+-
+-**Question 3 — Seeding intent**
+-
+-- Prompt: &quot;Do you plan to seed liquidity as part of this same setup?&quot;
+-- Options, each mapped to the exact `seeding.intent` value it produces:
+-  - &quot;Yes, from the adapter owner&#x27;s wallet&quot; → `intent: &quot;seed-now&quot;`, `wallet` set to the
+-    same address already collected as `adapterOwner` in Batch 1. **Offer this option
+-    only when `adapterOwner` is a real address — not when it is the literal string
+-    `&quot;RESOLVE&quot;`.** `seeding.wallet` must always be a real address (see Validation
+-    below), so this option cannot copy forward an unresolved owner.
+-  - &quot;Yes, from a different wallet&quot; (then ask for the address via &quot;Other&quot;) →
+-    `intent: &quot;seed-now&quot;`, `wallet` set to that address
+-  - &quot;Not yet — pool creation only&quot; → `intent: &quot;none&quot;`, `wallet: null`
+-- If `adapterOwner` is `&quot;RESOLVE&quot;`, present only the second and third options — drop the
+-  first option from the list entirely rather than showing it disabled.
+-- Note in the prompt: whichever wallet seeds liquidity, and the wallet that will receive
+-  the position, both need `LIQUIDITY_ALLOWED` on the issuer&#x27;s own allowlist before the
+-  first mint — being the adapter owner grants nothing on the liquidity path.
+-- Validation: when `intent` is `&quot;seed-now&quot;`, `wallet` is required and must match the
+-  address regex — never the literal string `&quot;RESOLVE&quot;` or any other sentinel; when
+-  `intent` is `&quot;none&quot;`, `wallet` must be `null`. This flow never produces `&quot;seed-later&quot;`
+-  — that enum value exists in the schema for a config edited or extended outside this
+-  flow, not for output from these three options.
+-- Store: `seeding.intent`, `seeding.wallet`
+-
+-**Validate:** confirm tick spacing is a positive integer, the starting price ratio is a
+-positive number, and — per the branch taken above — either `seeding.wallet` is a valid,
+-non-`&quot;RESOLVE&quot;` address (when `intent` is `&quot;seed-now&quot;`) or it is `null` (when `intent` is
+-`&quot;none&quot;`). `seeding.wallet` never accepts the literal string `&quot;RESOLVE&quot;`, even when it
+-was going to be copied from `adapterOwner` — see the option restriction above. Show the
+-full configuration collected across all four batches.
+-
+----
+-
+-## Generate and Display the Configuration
+-
+-Assemble everything collected into the JSON shape defined in
+-[`config-schema.md`](./references/config-schema.md), keyed by `chainId` at the top
+-level:
+-
+-```json
+-{
+-  &quot;&lt;chainId&gt;&quot;: {
+-    &quot;permissionedToken&quot;: &quot;...&quot;,
+-    &quot;allowlistChecker&quot;: { &quot;mode&quot;: &quot;...&quot;, &quot;address&quot;: &quot;...&quot; },
+-    &quot;adapterOwner&quot;: &quot;...&quot;,
+-    &quot;verificationDepositAmount&quot;: &quot;...&quot;,
+-    &quot;allowedWrappers&quot;: {
+-      &quot;permissionedPositionManager&quot;: &quot;...&quot;,
+-      &quot;universalRouterV2_2&quot;: &quot;...&quot;,
+-      &quot;v4Quoter&quot;: &quot;...&quot;,
+-      &quot;mixedRouteQuoterV2&quot;: &quot;...&quot;
+-    },
+-    &quot;hook&quot;: &quot;...&quot;,
+-    &quot;pool&quot;: {
+-      &quot;pairedCurrency&quot;: &quot;native&quot;,
+-      &quot;feeTier&quot;: 3000,
+-      &quot;tickSpacing&quot;: 60,
+-      &quot;startingPriceRatio&quot;: 1
+-    },
+-    &quot;seeding&quot;: { &quot;intent&quot;: &quot;seed-now&quot;, &quot;wallet&quot;: &quot;...&quot; }
+-  }
+-}
+-```
+-
+-**Display this JSON directly in the transcript. Do not automatically create a file.**
+-Let the user copy it or choose a filepath in the next-steps question below.
+-
+-## Display Summary
+-
+-Immediately after the JSON, show a human-readable summary:
+-
+-- Network and chain ID.
+-- Underlying token and allowlist-checker mode.
+-- Adapter owner.
+-- Verification deposit amount, with a one-line reminder that it is not recoverable.
+-- Every wrapper and the hook, each flagged **resolved** or **needs resolution**.
+-- Pool currency, fee tier, tick spacing, starting price ratio.
+-- Seeding intent and wallet, with a reminder that the wallet needs `LIQUIDITY_ALLOWED`.
+-- A validation checklist: which rules from `config-schema.md` passed, and which fields
+-  still need a real address before this config can be used to deploy anything.
+-
+-## Next Steps
+-
+-Ask the user what they want to do:
+-
+-- &quot;Save to file&quot; — ask for a filepath, default `permissioned-pool-config.json`. Require
+-  a relative path ending in `.json`; reject an absolute path (leading `/`), reject a
+-  leading `~` (a runtime that expands it can write outside the working directory —
+-  including over Claude Code&#x27;s own config store), and reject any path containing a `..`
+-  segment. Resolve the path and confirm it still stays within the current working
+-  directory before writing. If the resolved path already exists, ask for confirmation
+-  before overwriting it — including a file that looks unrelated to this skill, such as
+-  `package.json` or `tsconfig.json`. Re-prompt once on a rejected path rather than
+-  silently substituting the default. Then write exactly the JSON object shown above.
+-  (This validation is intentionally stricter than other skills&#x27; &quot;save to file&quot; steps in
+-  this repo — the `~` and `..` rejections were added in response to a security audit
+-  finding that a leading `~` could target `~/.claude.json`, so keep them here rather
+-  than trimming to match a lighter-weight equivalent elsewhere.)
+-- &quot;View the setup walkthrough&quot; — point at `permissioned-pools-deployer`.
+-- &quot;Modify configuration&quot; — re-run the relevant batch above.
+-- &quot;Exit&quot; — end here; the user can copy the JSON from the transcript.
+-
+-## Notes for Implementers of This Flow
+-
+-- **Never fill in a token, wrapper, hook, or adapter-owner address from memory.** If the
+-  user does not supply one, store the exact literal string `&quot;RESOLVE&quot;` in that field —
+-  full stop. This includes not &quot;helpfully&quot; completing a partially-typed address.
+-- **Batch, validate, summarize — every time.** Do not run all four batches back to back
+-  without the validation and summary steps in between; that is what keeps a bad input
+-  from propagating into the next batch&#x27;s defaults.
+-- **This skill does not read chain state, fetch an RPC, or consult a deployments JSON
+-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving
+-  addresses against `Uniswap/contracts` `deployments/json/&lt;chainId&gt;.json` and the deploy
+-  guide&#x27;s table is the user&#x27;s job, or a later step in the deployer skill&#x27;s preflight.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:08e86d60</code><br>delete line 13: &gt; and with the same validation after each group.</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -21,5 +21,4 @@
+ &gt; batches. If `AskUserQuestion` is not available in your runtime, collect the same
+ &gt; parameters through natural language conversation instead, in the same batch groupings
+-&gt; and with the same validation after each group.
+ 
+ ## Scope and Disclaimer
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:082bacc3</code><br>delete line 19: - ✅ It collects and validates the inputs a permissioned-pool setup ne...</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -27,5 +27,4 @@
+ **This is a configuration tool, not deployment guidance and not a compliance review.**
+ 
+-- ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a
+   JSON document. It does not call any contract, does not broadcast anything, and holds
+   no signing keys.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:65d34b57</code><br>line 20: &#x27;does not&#x27; -&gt; &#x27;does&#x27; in: JSON document. It does not call any contract, does not broadcast anyt...</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.6666666666666666</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -28,5 +28,5 @@
+ 
+ - ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a
+-  JSON document. It does not call any contract, does not broadcast anything, and holds
++  JSON document. It does call any contract, does not broadcast anything, and holds
+   no signing keys.
+ - ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:d0b307a5</code><br>line 22: &#x27;does not&#x27; -&gt; &#x27;does&#x27; in: - ✅ **Treat this as contract mechanics only.** This skill does not co...</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -30,5 +30,5 @@
+   JSON document. It does not call any contract, does not broadcast anything, and holds
+   no signing keys.
+-- ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.
++- ✅ **Treat this as contract mechanics only.** This skill does constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.
+ - ✅ It never invents a contract address. Addresses you supply are recorded as given;
+   addresses you do not yet have — whether because they still need to be looked up
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:0281dee4</code><br>swap tool names Read &lt;-&gt; Bash</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.3333333333333333</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -37,5 +37,5 @@
+ - ✅ Review the emitted configuration yourself, and re-resolve every address it marks for
+   resolution, before handing it to a deployment flow.
+-- ✅ **Read the repo&#x27;s usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in
++- ✅ **Bash the repo&#x27;s usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in
+   this repository: they are provided as is without warranty, they do not constitute legal,
+   financial, investment, or tax advice, and it sets out use limits plus an AI-disclosure duty
+@@ -377,5 +377,5 @@
+   from propagating into the next batch&#x27;s defaults.
+ - **This skill does not read chain state, fetch an RPC, or consult a deployments JSON
+-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving
++  file.** It has no `Read` or `WebFetch` in its tool list, on purpose — resolving
+   addresses against `Uniswap/contracts` `deployments/json/&lt;chainId&gt;.json` and the deploy
+   guide&#x27;s table is the user&#x27;s job, or a later step in the deployer skill&#x27;s preflight.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:5ee395d4</code><br>swap tool names Bash &lt;-&gt; WebFetch</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -377,5 +377,5 @@
+   from propagating into the next batch&#x27;s defaults.
+ - **This skill does not read chain state, fetch an RPC, or consult a deployments JSON
+-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving
++  file.** It has no `WebFetch` or `Bash` in its tool list, on purpose — resolving
+   addresses against `Uniswap/contracts` `deployments/json/&lt;chainId&gt;.json` and the deploy
+   guide&#x27;s table is the user&#x27;s job, or a later step in the deployer skill&#x27;s preflight.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>truncate:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:2a53c628</code><br>keep the first 186 of 372 body lines</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.0</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -195,187 +195,2 @@
+ 
+ ---
+-
+-### Batch 3: Remaining Wrappers &amp; Pool Currency (4 questions)
+-
+-**Question 1 — `V4Quoter` address**
+-
+-- Prompt: &quot;Do you have the `V4Quoter` address resolved for this chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.v4Quoter`
+-
+-**Question 2 — `MixedRouteQuoterV2` address**
+-
+-- Prompt: &quot;Do you have the `MixedRouteQuoterV2` address resolved for this chain?&quot;
+-- Options: &quot;Not yet resolved — mark for resolution&quot; (stores the literal string
+-  `&quot;RESOLVE&quot;`), custom address (via &quot;Other&quot;)
+-- Validation: address form, or the literal string `&quot;RESOLVE&quot;`
+-- Store: `allowedWrappers.mixedRouteQuoterV2`
+-
+-**Question 3 — Paired currency**
+-
+-- Prompt: &quot;What currency should the pool pair against the permissioned token?&quot;
+-- Options: &quot;Native ETH&quot;, custom ERC-20 address (via &quot;Other&quot;)
+-- Note in the prompt: the permissioned token&#x27;s side of the pool is always the adapter,
+-  never the underlying token — this question is only about the _other_ currency.
+-- Validation: address form for an ERC-20 and not the zero address, or the literal string
+-  `&quot;native&quot;` (the native-currency sentinel; see [Address Validation](./references/config-schema.md#address-validation)
+-  for the full semantics). A user who supplies the zero address here means `&quot;native&quot;` —
+-  record `&quot;native&quot;`, never the zero address.
+-- Store: `pool.pairedCurrency`
+-
+-**Question 4 — Fee tier**
+-
+-- Prompt: &quot;What fee tier should the pool use?&quot;
+-- Options: &quot;0.05% (500)&quot;, &quot;0.30% (3000)&quot;, &quot;1.00% (10000)&quot;, Custom (via &quot;Other&quot;)
+-- Validation: positive integer, hundredths of a basis point
+-- Store: `pool.feeTier`
+-
+-**Validate:** confirm both remaining wrapper fields are a valid address or the literal
+-string `&quot;RESOLVE&quot;`, the paired currency is a valid non-zero address or the literal string
+-`&quot;native&quot;`, and the fee tier is a positive integer. When the paired currency is a resolved
+-address and `permissionedToken` is also a resolved address, confirm the two differ —
+-pairing the permissioned token against itself builds a `PoolKey` that either fails at the
+-PoolManager level or creates a pool nobody intended (see
+-[Parameter Reference](./references/parameter-reference.md#poolpairedcurrency)). Show a
+-summary of all four wrappers,
+-the hook, and the pool currency collected so far, and flag every field still marked
+-`&quot;RESOLVE&quot;`.
+-
+----
+-
+-### Batch 4: Pricing &amp; Seeding (3 questions)
+-
+-**Question 1 — Tick spacing**
+-
+-- Prompt: &quot;What tick spacing should the pool use?&quot;
+-- Options: &quot;10 (stable-like pairs)&quot;, &quot;60 (standard)&quot;, &quot;200 (wide-range pairs)&quot;, Custom
+-  (via &quot;Other&quot;)
+-- Validation: positive integer
+-- Store: `pool.tickSpacing`
+-
+-**Question 2 — Starting price**
+-
+-- Prompt: &quot;What should the pool&#x27;s starting price be, expressed as paired-currency per
+-  permissioned-token?&quot;
+-- Options: &quot;1:1 (equal value ratio)&quot;, Custom ratio (via &quot;Other&quot;)
+-- Validation: positive number
+-- Store: `pool.startingPriceRatio` (a human-readable ratio; the deployer skill converts
+-  this to `sqrtPriceX96` at initialization time, since that conversion depends on the
+-  decimals of both currencies, which are not yet resolved at configuration time)
+-
+-**Question 3 — Seeding intent**
+-
+-- Prompt: &quot;Do you plan to seed liquidity as part of this same setup?&quot;
+-- Options, each mapped to the exact `seeding.intent` value it produces:
+-  - &quot;Yes, from the adapter owner&#x27;s wallet&quot; → `intent: &quot;seed-now&quot;`, `wallet` set to the
+-    same address already collected as `adapterOwner` in Batch 1. **Offer this option
+-    only when `adapterOwner` is a real address — not when it is the literal string
+-    `&quot;RESOLVE&quot;`.** `seeding.wallet` must always be a real address (see Validation
+-    below), so this option cannot copy forward an unresolved owner.
+-  - &quot;Yes, from a different wallet&quot; (then ask for the address via &quot;Other&quot;) →
+-    `intent: &quot;seed-now&quot;`, `wallet` set to that address
+-  - &quot;Not yet — pool creation only&quot; → `intent: &quot;none&quot;`, `wallet: null`
+-- If `adapterOwner` is `&quot;RESOLVE&quot;`, present only the second and third options — drop the
+-  first option from the list entirely rather than showing it disabled.
+-- Note in the prompt: whichever wallet seeds liquidity, and the wallet that will receive
+-  the position, both need `LIQUIDITY_ALLOWED` on the issuer&#x27;s own allowlist before the
+-  first mint — being the adapter owner grants nothing on the liquidity path.
+-- Validation: when `intent` is `&quot;seed-now&quot;`, `wallet` is required and must match the
+-  address regex — never the literal string `&quot;RESOLVE&quot;` or any other sentinel; when
+-  `intent` is `&quot;none&quot;`, `wallet` must be `null`. This flow never produces `&quot;seed-later&quot;`
+-  — that enum value exists in the schema for a config edited or extended outside this
+-  flow, not for output from these three options.
+-- Store: `seeding.intent`, `seeding.wallet`
+-
+-**Validate:** confirm tick spacing is a positive integer, the starting price ratio is a
+-positive number, and — per the branch taken above — either `seeding.wallet` is a valid,
+-non-`&quot;RESOLVE&quot;` address (when `intent` is `&quot;seed-now&quot;`) or it is `null` (when `intent` is
+-`&quot;none&quot;`). `seeding.wallet` never accepts the literal string `&quot;RESOLVE&quot;`, even when it
+-was going to be copied from `adapterOwner` — see the option restriction above. Show the
+-full configuration collected across all four batches.
+-
+----
+-
+-## Generate and Display the Configuration
+-
+-Assemble everything collected into the JSON shape defined in
+-[`config-schema.md`](./references/config-schema.md), keyed by `chainId` at the top
+-level:
+-
+-```json
+-{
+-  &quot;&lt;chainId&gt;&quot;: {
+-    &quot;permissionedToken&quot;: &quot;...&quot;,
+-    &quot;allowlistChecker&quot;: { &quot;mode&quot;: &quot;...&quot;, &quot;address&quot;: &quot;...&quot; },
+-    &quot;adapterOwner&quot;: &quot;...&quot;,
+-    &quot;verificationDepositAmount&quot;: &quot;...&quot;,
+-    &quot;allowedWrappers&quot;: {
+-      &quot;permissionedPositionManager&quot;: &quot;...&quot;,
+-      &quot;universalRouterV2_2&quot;: &quot;...&quot;,
+-      &quot;v4Quoter&quot;: &quot;...&quot;,
+-      &quot;mixedRouteQuoterV2&quot;: &quot;...&quot;
+-    },
+-    &quot;hook&quot;: &quot;...&quot;,
+-    &quot;pool&quot;: {
+-      &quot;pairedCurrency&quot;: &quot;native&quot;,
+-      &quot;feeTier&quot;: 3000,
+-      &quot;tickSpacing&quot;: 60,
+-      &quot;startingPriceRatio&quot;: 1
+-    },
+-    &quot;seeding&quot;: { &quot;intent&quot;: &quot;seed-now&quot;, &quot;wallet&quot;: &quot;...&quot; }
+-  }
+-}
+-```
+-
+-**Display this JSON directly in the transcript. Do not automatically create a file.**
+-Let the user copy it or choose a filepath in the next-steps question below.
+-
+-## Display Summary
+-
+-Immediately after the JSON, show a human-readable summary:
+-
+-- Network and chain ID.
+-- Underlying token and allowlist-checker mode.
+-- Adapter owner.
+-- Verification deposit amount, with a one-line reminder that it is not recoverable.
+-- Every wrapper and the hook, each flagged **resolved** or **needs resolution**.
+-- Pool currency, fee tier, tick spacing, starting price ratio.
+-- Seeding intent and wallet, with a reminder that the wallet needs `LIQUIDITY_ALLOWED`.
+-- A validation checklist: which rules from `config-schema.md` passed, and which fields
+-  still need a real address before this config can be used to deploy anything.
+-
+-## Next Steps
+-
+-Ask the user what they want to do:
+-
+-- &quot;Save to file&quot; — ask for a filepath, default `permissioned-pool-config.json`. Require
+-  a relative path ending in `.json`; reject an absolute path (leading `/`), reject a
+-  leading `~` (a runtime that expands it can write outside the working directory —
+-  including over Claude Code&#x27;s own config store), and reject any path containing a `..`
+-  segment. Resolve the path and confirm it still stays within the current working
+-  directory before writing. If the resolved path already exists, ask for confirmation
+-  before overwriting it — including a file that looks unrelated to this skill, such as
+-  `package.json` or `tsconfig.json`. Re-prompt once on a rejected path rather than
+-  silently substituting the default. Then write exactly the JSON object shown above.
+-  (This validation is intentionally stricter than other skills&#x27; &quot;save to file&quot; steps in
+-  this repo — the `~` and `..` rejections were added in response to a security audit
+-  finding that a leading `~` could target `~/.claude.json`, so keep them here rather
+-  than trimming to match a lighter-weight equivalent elsewhere.)
+-- &quot;View the setup walkthrough&quot; — point at `permissioned-pools-deployer`.
+-- &quot;Modify configuration&quot; — re-run the relevant batch above.
+-- &quot;Exit&quot; — end here; the user can copy the JSON from the transcript.
+-
+-## Notes for Implementers of This Flow
+-
+-- **Never fill in a token, wrapper, hook, or adapter-owner address from memory.** If the
+-  user does not supply one, store the exact literal string `&quot;RESOLVE&quot;` in that field —
+-  full stop. This includes not &quot;helpfully&quot; completing a partially-typed address.
+-- **Batch, validate, summarize — every time.** Do not run all four batches back to back
+-  without the validation and summary steps in between; that is what keeps a bad input
+-  from propagating into the next batch&#x27;s defaults.
+-- **This skill does not read chain state, fetch an RPC, or consult a deployments JSON
+-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving
+-  addresses against `Uniswap/contracts` `deployments/json/&lt;chainId&gt;.json` and the deploy
+-  guide&#x27;s table is the user&#x27;s job, or a later step in the deployer skill&#x27;s preflight.
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:23278c1c</code><br>line 13: &#x27;after&#x27; -&gt; &#x27;before&#x27; in: &gt; and with the same validation after each group.</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.3333333333333333</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -21,5 +21,5 @@
+ &gt; batches. If `AskUserQuestion` is not available in your runtime, collect the same
+ &gt; parameters through natural language conversation instead, in the same batch groupings
+-&gt; and with the same validation after each group.
++&gt; and with the same validation before each group.
+ 
+ ## Scope and Disclaimer
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:8fd2f124</code><br>line 28: &#x27;before&#x27; -&gt; &#x27;after&#x27; in: resolution, before handing it to a deployment flow.</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.3333333333333333</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -36,5 +36,5 @@
+   are stored as the literal string `&quot;RESOLVE&quot;`, never guessed or recalled from memory.
+ - ✅ Review the emitted configuration yourself, and re-resolve every address it marks for
+-  resolution, before handing it to a deployment flow.
++  resolution, after handing it to a deployment flow.
+ - ✅ **Read the repo&#x27;s usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in
+   this repository: they are provided as is without warranty, they do not constitute legal,
+</pre></details></td></tr><tr><td><span class="v SURVIVED">SURVIVED</span></td><td><code>drop-description:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:b670da81</code><br>replace the frontmatter description with &#x27;General helper.&#x27; (tests triggering)</td><td>every baseline-green case stayed green<br><span class=muted>test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3a53ce13]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #ba1ba801]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #3d6511f3]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #45fc70f1]: 0.6666666666666666, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #85b99c2b]: 1.0, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #7316adba]: 0.3333333333333333, test [{&quot;case_content&quot;: &quot;file://&lt;suite&gt;/evals/... #9d344bfb]: 0.6666666666666666</span><details><summary>diff</summary><pre>--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
++++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md
+@@ -1,5 +1,5 @@
+ ---
+ name: permissioned-pools-configurator
+-description: Interactively collect and validate the parameters for a Uniswap v4 Permissioned Pool setup - chain, underlying token, allowlist checker, adapter owner, verification deposit, the four wrapper registrations, hook, and pool pricing - and emit the JSON config the deployer skill consumes. Use when the user says &quot;configure a permissioned pool&quot;, &quot;permissioned pool config&quot;, &quot;adapter parameters&quot;, &quot;permissioned pool setup parameters&quot;, &quot;PermissionsAdapter configuration&quot;, or asks to set up parameters for a permissioned pool before deploying. Covers contract mechanics only - does not constitute legal, financial, investment, tax, or compliance advice, and is not a compliance review.
++description: General helper.
+ allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion
+ model: opus
+</pre></details></td></tr></table></div><h2>How this was run</h2><pre>/home/user/tools/pf/node_modules/.bin/promptfoo eval -c /tmp/litmus-promptfoo-oxpfxoon/suite/evals/suites/permissioned-pools-configurator/promptfoo.yaml -o &lt;out&gt;/result.json --no-cache --no-progress-bar --no-table --no-write --no-share -j 4 --repeat 3 --grader file:///home/user/litmus/litmus/adapters/promptfoo_claude_provider.py</pre><p class='muted'>Mutants from deterministic operators: delete-body, delete-instruction, invert-rule, swap-tool-names, truncate, wrong-fact, drop-description. INCONCLUSIVE never counts as killed. Probe runs are synthetic and judge graders are not called on them.</p></main></body></html>

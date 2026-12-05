@@ -1,0 +1,6 @@
+vacuity: 0 vacuous, 0 always-fail, 0 null-pass grader(s); 0 null-green case(s), 10 judge-only case(s)
+baseline: ok; green cases: prompt 1 :: total_cents — exact column name requires OKF, prompt 1 :: acme.com — exact exclusion filter requires OKF, prompt 1 :: refund_cents — exact deduction column requires OKF, prompt 1 :: done — exact status value requires OKF, prompt 1 :: recent change — only in OKF log.md, prompt 1 :: join key — all should get this right, prompt 1 :: log date — exact date from log.md requires OKF, prompt 1 :: currency — detail from metric notes requires OKF, prompt 1 :: group by country — multi-hop: orders + customers join, prompt 1 :: test orders excluded — detail in metric notes requires OKF
+mutation score: 40% [95% Wilson interval 12% to 77%] (2 killed / 5 run; 3 survived, 0 inconclusive, 0 not run)
+  SURVIVED     delete-instruction:prompts/mega-brain.txt:0:a3175e9d: delete line 9: Answer using ONLY the data dictionary above. Be concise.
+  SURVIVED     wrong-fact:prompts/mega-brain.txt:0:7788ca2f: line 5: '7' -> '14' in: wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DAT...
+  SURVIVED     wrong-fact:prompts/mega-brain.txt:1:948954bf: line 6: '100' -> '200' in: net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE statu...

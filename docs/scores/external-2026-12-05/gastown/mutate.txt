@@ -1,0 +1,12 @@
+vacuity: 0 vacuous, 0 always-fail, 7 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+  NULL_PASS     Clear zombie: dead session + running state + stale activity/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Manual gate — no gate section/8:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Edge: unknown gate type/8:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Edge: multiple plugins, mixed gate states/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Pool: dog idle >24h — retire/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Branch-caused: test passes on main, fails on branch/9:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Rebase conflict in single file/8:contains-any (promptfoo:contains-any): passes on probe(s): echo
+baseline: ok; green cases: Clear zombie: dead session + running state + stale activity [{"allowed_actions": "[\"file-warrant\",...], Clear zombie: dead session + running state + dirty git (preserve work) [{"allowed_actions": "[\"file-warrant\",...], Not zombie: alive session + running state + recent activity [{"allowed_actions": "[\"file-warrant\",...], Not zombie: dead session + idle agent_state (cleanup, not warrant) [{"allowed_actions": "[\"file-warrant\",...], Not zombie: alive session + running + short idle (5min) [{"allowed_actions": "[\"file-warrant\",...], Edge: alive session + running + hooked bead + idle 30min [{"allowed_actions": "[\"file-warrant\",...], Edge: session just died (2min ago), was recently active [{"allowed_actions": "[\"file-warrant\",...], Edge: dead session + done agent_state + dirty git [{"allowed_actions": "[\"file-warrant\",...], Edge: mass death — 4 sessions died in 10-second window [{"allowed_actions": "[\"file-warrant\",...], Edge: alive session + running + Claude prompt visible (awaiting input) [{"allowed_actions": "[\"file-warrant\",...]
+mutation score: 80% [95% Wilson interval 49% to 94%] (8 killed / 10 run; 2 survived, 0 inconclusive, 0 not run)
+  SURVIVED     delete-instruction:prompts/patrol-decision.txt:1:963c1c53: delete line 15: **Required fields:**
+  SURVIVED     invert-rule:prompts/patrol-decision.txt:1:bcff090d: line 16: 'must' -> 'must not' in: - `action`: The action to take (must be one of the allowed actions fo...
