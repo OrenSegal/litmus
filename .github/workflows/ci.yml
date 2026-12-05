@@ -64,8 +64,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
+      # Pinned: 2.1.337 added a strict-mode warning that claude.ai refuses a
+      # plugin with files in bin/, which fails --strict. bin/litmus is how the
+      # plugin puts litmus on PATH. Decision and follow-up: MORNING_REPORT.md
+      # (2026-12-05), work package L5.
       - name: Install the Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.330
       - name: Validate plugin, marketplace, commands and skills (strict)
         run: |
           claude plugin validate . --strict
