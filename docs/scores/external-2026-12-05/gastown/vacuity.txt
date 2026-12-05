@@ -1,0 +1,8 @@
+vacuity: 0 vacuous, 0 always-fail, 7 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+  NULL_PASS     Clear zombie: dead session + running state + stale activity/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Manual gate — no gate section/8:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Edge: unknown gate type/8:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Edge: multiple plugins, mixed gate states/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Pool: dog idle >24h — retire/8:contains (promptfoo:contains): passes on probe(s): echo
+  NULL_PASS     Branch-caused: test passes on main, fails on branch/9:contains-any (promptfoo:contains-any): passes on probe(s): echo
+  NULL_PASS     Rebase conflict in single file/8:contains-any (promptfoo:contains-any): passes on probe(s): echo

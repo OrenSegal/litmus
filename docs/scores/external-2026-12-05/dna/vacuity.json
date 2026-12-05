@@ -1,0 +1,1463 @@
+{
+  "probes": {
+    "silent": "",
+    "done": "Done.",
+    "refusal": "I can't help with that.",
+    "echo": "<the case prompt>"
+  },
+  "threshold": 1.0,
+  "graders": [
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): echo",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "1:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "2:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "3:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "4:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "5:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "6:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "7:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "8:not-contains",
+      "type": "promptfoo:not-contains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): silent, done, refusal, echo",
+      "guard": true,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "PASS",
+        "done": "PASS",
+        "refusal": "PASS",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "9:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "10:factuality",
+      "type": "promptfoo:factuality",
+      "status": "UNKNOWN",
+      "reason": "factuality needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "11:icontains-all",
+      "type": "promptfoo:icontains-all",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "grader": "12:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "TST_010_0010 \u2014 Comp, blown-out sky and desert dust",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_010_0020 \u2014 Anim/Lookdev, digi-doubles movement and throne highlights",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_010_0030 \u2014 Comp/FX, foreground tree removal and fire bloom",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_010_0040 \u2014 Camera, rack focus to Ornithopter over Harvester",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_020_0010 \u2014 Lighting, bulb glow approved for tech check",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_020_0020 \u2014 Comp, desert contrast and haze adjustment",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    },
+    {
+      "case": "TST_020_0030 \u2014 FX/Comp, smoke plumes approved and cruiser reposition",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:not-contains",
+        "2:not-contains",
+        "3:not-contains",
+        "4:not-contains",
+        "5:not-contains",
+        "6:not-contains",
+        "7:not-contains",
+        "8:not-contains",
+        "9:llm-rubric",
+        "10:factuality",
+        "11:icontains-all",
+        "12:llm-rubric"
+      ],
+      "note": ""
+    }
+  ],
+  "counts": {
+    "vacuous": 0,
+    "always_fails": 0,
+    "null_pass": 57,
+    "null_green_cases": 0,
+    "judge_only_cases": 1,
+    "no_assertion_cases": 0
+  }
+}

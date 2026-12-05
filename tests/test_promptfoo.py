@@ -237,6 +237,25 @@ class ParseTests(unittest.TestCase):
         self.assertFalse(parse_promptfoo_result({"x": 1}).ok)
         self.assertFalse(parse_promptfoo_result(self.doc([])).ok)
 
+    def test_tests_without_description_stay_apart_and_ignore_the_staging_root(self) -> None:
+        # Seen on a real suite: 7 tests with no description and long file:// vars that promptfoo
+        # rewrote to absolute paths in the staged copy. All 7 must stay 7 cases, with the same
+        # names in every staged copy.
+        a = PromptfooAdapter()
+
+        def names(root: str) -> List[str]:
+            a._roots = [root]
+            rows = [row("", True, vars={"case_content": f"file://{root}/evals/suites/x/cases/case-{i}.md"})
+                    for i in range(7)]
+            for r in rows:
+                r["testCase"] = {}
+            return sorted(parse_promptfoo_result(self.doc(rows), 0, a.case_name).cases)
+
+        first = names("/tmp/litmus-baseline-abcdef")
+        self.assertEqual(len(first), 7)
+        self.assertEqual(first, names("/tmp/litmus-mutant-0123456789"))
+        self.assertTrue(all("/tmp/" not in n for n in first))
+
 
 class FakePromptfoo:
     """Stands in for `promptfoo eval`: reads the staged prompt in the copy and answers like a literal model."""
