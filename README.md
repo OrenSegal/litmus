@@ -89,7 +89,30 @@ only when a key is set. Inputs, outputs and a full workflow:
 
 ## Results on suites I did not write
 
-EXTERNAL_RESULTS
+Four public promptfoo suites by other authors. The plan was written and
+committed before the first run
+([PREREGISTRATION.md](docs/scores/external-2026-12-05/PREREGISTRATION.md)).
+Each mutant ran 3 times. A kill means that a test that passed 3 of 3 on the
+original prompt failed at least 2 of 3 on the mutant. The model and the judge
+were Claude Haiku for every suite, not each config's own model.
+
+| Suite (author's repo) | Proven vacuous | Green cases | Killed / run | Score [95% Wilson] | Decision |
+|---|---|---|---|---|---|
+| [claude-mega-brain](docs/scores/external-2026-12-05/claude-mega-brain/report.md) | 0 | 10 | 2 / 5 | 40% [12%, 77%] | not decided |
+| [gastown](docs/scores/external-2026-12-05/gastown/report.md) | 0 | 10 | 8 / 10 | 80% [49%, 94%] | not decided |
+| [dna](docs/scores/external-2026-12-05/dna/report.md) | 0 | 0 | none | n/a | null: no green baseline on Haiku |
+| [uniswap-ai](docs/scores/external-2026-12-05/uniswap-ai/report.md) | 0 | 2 | 0 / 11 | 0% [0%, 26%] | weak under the rule |
+
+- The static scan proved no assertion vacuous in any of the four. That is a
+  null, and it is reported as one.
+- Survivors name real lines. In claude-mega-brain, no test checks the WAU
+  window (7 days) or the cents divisor (100). In gastown, inverting "must be one
+  of the allowed actions" breaks no test.
+- uniswap-ai: only 2 of 7 tests were green on Haiku, and both can be answered
+  from reference files that were not mutated. The 0% is about Haiku and
+  `SKILL.md`, not the suite on its own model (Sonnet 4.5).
+- Upstream issue drafts (not filed): [docs/drafts/](docs/drafts/).
+  Summary with spend: [SUMMARY.md](docs/scores/external-2026-12-05/SUMMARY.md).
 
 ## What it finds
 
@@ -234,7 +257,7 @@ that need no model.
   runs per case is about 189 agent runs.
 - **A provider override changes what is measured.** With `--provider`, a
   mutation run tests the prompt on that model, not on the config's own
-  model. The external results below used Claude Haiku for every suite.
+  model. The external results above used Claude Haiku for every suite.
 - **promptfoo `javascript` and `python` assertions are not run offline.**
   The vacuity scan proves only trivial cases (a body that is the constant
   `true`) and reports the rest as UNKNOWN.

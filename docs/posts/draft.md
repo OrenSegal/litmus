@@ -63,7 +63,12 @@ mutant ran 3 times. A kill means a test that passed 3 of 3 on the original
 failed at least 2 of 3 on the mutant. The model and the judge were Claude
 Haiku for every suite, not each config's own model, because of a spend cap.
 
-UNISWAP_TABLE
+| Suite (author's repo) | Proven vacuous | Green cases | Killed / run | Score [95% Wilson] | Decision |
+|---|---|---|---|---|---|
+| [claude-mega-brain](../scores/external-2026-12-05/claude-mega-brain/report.md) | 0 | 10 | 2 / 5 | 40% [12%, 77%] | not decided |
+| [gastown](../scores/external-2026-12-05/gastown/report.md) | 0 | 10 | 8 / 10 | 80% [49%, 94%] | not decided |
+| [dna](../scores/external-2026-12-05/dna/report.md) | 0 | 0 | none | n/a | null: no green baseline on Haiku |
+| [uniswap-ai](../scores/external-2026-12-05/uniswap-ai/report.md) | 0 | 2 | 0 / 11 | 0% [0%, 26%] | weak under the rule |
 
 What this shows, and what it does not:
 
@@ -76,9 +81,15 @@ What this shows, and what it does not:
   of the allowed actions" broke no test, because each test checks one
   expected action, not membership in the allowed list.
 - **The intervals are wide.** With 5 to 11 mutants per suite, a score of 80%
-  has a 95% interval of 49% to 94%. No suite is "robust" or "weak" under my
+  has a 95% interval of 49% to 94%. No suite reached "robust" under my
   pre-registered rule at this n. More mutants cost more model calls; the
   interval is the honest summary.
+- **0 of 11 on uniswap-ai, and why.** Only 2 of its 7 tests passed 3 of 3 on
+  Haiku. Both can be answered from reference files that the config injects
+  next to `SKILL.md`, so emptying `SKILL.md` broke neither. The tests that
+  check what the skill itself adds were not green on Haiku. The rule says
+  "weak"; the honest reading is "on Haiku, no passing test depends on
+  `SKILL.md`".
 - **A red baseline is a null.** The dna suite was written for Opus 4.6. On
   Haiku, no test passed 3 of 3, so litmus ran no mutants. That says nothing
   about the suite on its own model.
