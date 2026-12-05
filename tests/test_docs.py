@@ -22,7 +22,6 @@ class TestDocs(unittest.TestCase):
                               (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)  # type: ignore[union-attr]
         found = {
             "pyproject.toml": pyproject,
-            "package.json": _json("package.json")["description"],
             "plugin.json": _json(".claude-plugin/plugin.json")["description"],
             "marketplace.json": _json(".claude-plugin/marketplace.json")["plugins"][0]["description"],
         }
@@ -30,7 +29,6 @@ class TestDocs(unittest.TestCase):
 
     def test_one_version_everywhere(self):
         versions = {
-            "package.json": _json("package.json")["version"],
             "plugin.json": _json(".claude-plugin/plugin.json")["version"],
             "marketplace.json": _json(".claude-plugin/marketplace.json")["plugins"][0]["version"],
         }

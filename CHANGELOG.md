@@ -40,6 +40,19 @@ litmus author did not write.
   (such as v0.3.0) and refuses a branch.
 - README: Claude Code plugin install commands. The skill says how to install
   the engine when `litmus` is missing.
+- promptfoo case keys: a test with no description now gets a unique key
+  (staging root stripped, hash of the full vars), found on uniswap-ai.
+
+### Removed
+
+- `shelfie-substitution` adapter: it ran only against one private app, so
+  only the author could use it. It is in git history at `v0.3.0`.
+- The npm package `litmus-skills` (`package.json`, `bin/install.js`): it was
+  never published, and the Claude Code plugin install does the same job.
+- `gemini-extension.json`: it had no context file or commands, so Gemini CLI
+  loaded nothing from it.
+- `BUSINESS.md`: plans for revenue, not something a user needs.
+- Dependabot no longer watches npm (no `package.json`).
 
 ## 0.3.0
 

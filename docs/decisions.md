@@ -126,7 +126,7 @@ caps of $5 per run.
 **Consequences.** The 36% on cited run 3 is a first reading, not a settled
 score. The two kills that rest on one regex grader are the most exposed.
 
-**Evidence.** README "Results", "Second paid run" and "Limits"; commit
+**Evidence.** docs/dogfood.md ("Second paid run", "Third paid run"); README "Limits"; commit
 3682244; reports under `docs/scores/`.
 
 ## 6. A promptfoo adapter that stages a copy and repairs mutants
@@ -163,3 +163,37 @@ code-generated tests are not supported.
 
 **Evidence.** SPEC.md section 4.3; `litmus/adapters/promptfoo.py`;
 `tests/test_promptfoo.py`; `litmus/demo/promptfoo-demo-recordings`.
+
+## 7. Thin parts: cut, not kept as promises
+
+**Context.** In 0.4.0 the goal is a tool that engineers other than the
+author use. Four parts of the repository did not serve that goal. Each was
+reviewed with one question: does a user outside this repository get value
+from it today?
+
+**Decision.**
+
+| Part | Decision | Reason |
+|---|---|---|
+| `shelfie-substitution` adapter and its tests | Deleted | It ran only against one private app, so only the author could run it. It is in git history at `v0.3.0`. |
+| npm package `litmus-skills` (`package.json`, `bin/install.js`) | Deleted | It was never published. `claude plugin install litmus@litmus` does the same job. Dependabot no longer watches npm. |
+| `gemini-extension.json` | Deleted | It had no context file and no commands, so Gemini CLI loaded nothing from it. |
+| `BUSINESS.md` | Deleted | Revenue plans, not something a user needs. |
+| `vercel.json` | Kept | It disables Vercel deploys for this repository. Without it, a linked Vercel project builds every push. |
+| `bin/litmus` | Kept | The Claude Code plugin puts `bin/` on the Bash tool's PATH; this wrapper is how `/litmus:mutate` finds the engine. |
+
+**Alternatives considered and why rejected.**
+- Keep the parts and mark them "experimental". Rejected: a marked part
+  still costs CI time and reader attention, and it suggests support that
+  does not exist.
+- Publish the npm package. Rejected: a second installer for the same skill
+  adds a release step and no capability.
+
+**Consequences.** Claude Code CLI 2.1.337 warns in `claude plugin validate
+--strict` that claude.ai refuses plugins with files in `bin/`. CI pins the
+CLI to 2.1.330. Before that pin is removed, a person must decide: move the
+wrapper out of `bin/` (and tell users to install the engine with pip), or
+keep `bin/` and give up claude.ai plugin uploads.
+
+**Evidence.** CHANGELOG.md 0.4.0 "Removed"; SPEC.md section 4.2;
+`.github/workflows/ci.yml` (the CLI pin).

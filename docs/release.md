@@ -85,5 +85,5 @@ README from `OrenSegal/litmus@main` to `OrenSegal/litmus@v0.4.0`.
 ## Not done here
 
 - No tag was pushed. No package was uploaded. No listing was made.
-- The npm package `litmus-skills` and the Gemini extension are not
-  published (see `MORNING_REPORT.md`, work package L5).
+- The npm package `litmus-skills` and the Gemini extension were removed in
+  0.4.0 (see `MORNING_REPORT.md`, work package L5).
