@@ -25,8 +25,8 @@ The 0.2 engine, judge and examples were removed and stay in history at tag
 
 **Consequences.** litmus depends on the runner's CLI flags and result format,
 and re-implements its four deterministic grader types for the offline checks.
-A grader it cannot translate is UNKNOWN, never PASS. A promptfoo adapter is
-specified (SPEC section 4.3) and not built.
+A grader it cannot translate is UNKNOWN, never PASS. A promptfoo adapter was
+added later (decision 6).
 
 **Evidence.** [PR #13](https://github.com/OrenSegal/litmus/pull/13) (48b6b9b);
 sous [PR #8](https://github.com/OrenSegal/sous/pull/8) (retirement); CHANGELOG
@@ -128,3 +128,38 @@ score. The two kills that rest on one regex grader are the most exposed.
 
 **Evidence.** README "Results", "Second paid run" and "Limits"; commit
 3682244; reports under `docs/scores/`.
+
+## 6. A promptfoo adapter that stages a copy and repairs mutants
+
+**Context.** The only adapter that most teams could use was
+`claude plugin eval`, and few teams use it. promptfoo is the most widely used
+open eval config format. Third-party configs name providers that the person
+who runs litmus may have no key for, and many configs keep their prompt
+inline in the YAML.
+
+**Decision.** The adapter copies the config and the files it references into
+a staging directory, extracts inline prompts to files there, and can replace
+the providers (`--provider`). The user's files are never changed. A mutant
+that removes a template variable gets the variable back, and a mutant that
+breaks a chat prompt or a nunjucks block is dropped. litmus uses promptfoo's
+own pass or fail per row as the case score. A bundled Python provider runs
+prompts through `claude -p`, so a run needs no API key.
+
+**Alternatives considered and why rejected.**
+- Mutate the config YAML in place. Rejected: line operators would also hit
+  tests and assertions, and could make the YAML invalid.
+- Count a mutant that drops `{{question}}` as a normal mutant. Rejected: the
+  model then never sees its input, so nearly every case fails and the kill
+  says nothing about the instructions.
+- Use the share of passed assertions as the case score, as the old SPEC
+  section 4.3 said. Rejected: promptfoo's pass rule already applies test
+  thresholds and `weight: 0`, and a second rule would disagree with the
+  runner the user trusts.
+
+**Consequences.** The report's `suite.root` is a temporary path; the
+original path is `suite.source`. A mutation run with `--provider` measures
+the prompt on that provider, not on the config's own model. Code prompts and
+code-generated tests are not supported.
+
+**Evidence.** SPEC.md section 4.3; `litmus/adapters/promptfoo.py`;
+`tests/test_promptfoo.py`; `examples/promptfoo-demo-recordings`.

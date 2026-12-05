@@ -44,7 +44,7 @@ class ReplayRunner:
     """Replays recorded result files instead of running anything.
 
     `results_dir/<label>.json` is copied to the path the adapter asked the
-    runner to write (the argument after `--json`). A label with no recording
+    runner to write (the argument after `--json`, or after `-o` for promptfoo). A label with no recording
     behaves like a failed run (exit 2), which litmus reports INCONCLUSIVE.
     Used by tests and by the offline demo in examples/.
     """
@@ -63,7 +63,8 @@ class ReplayRunner:
         src = self.results_dir / f"{self.safe(label)}.json"
         if not src.is_file():
             return CommandResult(2, "", f"no recording for {label} at {src}")
-        out = Path(argv[argv.index("--json") + 1])
+        flag = next(f for f in ("--json", "-o", "--output") if f in argv)
+        out = Path(argv[argv.index(flag) + 1])
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         return CommandResult(0, "", "")

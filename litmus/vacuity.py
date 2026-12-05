@@ -24,6 +24,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
+from . import promptfoo_asserts as pf
 from .graders import Outcome, ProbeRun, UntranslatableRegex, evaluate, js_regex
 from .models import Case, Grader, Suite
 
@@ -47,7 +48,7 @@ class GraderFinding:
     case: str
     grader: str
     type: str
-    status: str  # VACUOUS | ALWAYS_FAILS | NULL_PASS | DISCRIMINATES | UNKNOWN
+    status: str  # VACUOUS | ALWAYS_FAILS | NULL_PASS | DISCRIMINATES | UNKNOWN | NOT_OUTPUT (promptfoo)
     reason: str = ""
     guard: bool = False
     weak_rubric: bool = False
@@ -64,12 +65,15 @@ class CaseFinding:
     status: str  # NULL_GREEN | JUDGE_ONLY | OK
     probes: Dict[str, str] = field(default_factory=dict)  # probe -> GREEN | RED | UNKNOWN
     scored: List[str] = field(default_factory=list)
+    note: str = ""
 
     def to_obj(self) -> Dict[str, Any]:
         return dict(self.__dict__)
 
 
 def _is_guard(g: Grader) -> bool:
+    if g.type.startswith(pf.PREFIX):
+        return pf.is_guard(g)
     c = g.config
     if g.type == "regex":
         m = str(c.get("match") or "contains")
@@ -90,6 +94,8 @@ def _matches_empty(pattern: str, flags: str) -> Optional[bool]:
 
 
 def _static(g: Grader) -> Optional[tuple]:
+    if g.type.startswith(pf.PREFIX):
+        return pf.static(g)
     c = g.config
     if g.type == "regex":
         match = str(c.get("match") or "contains")
@@ -112,6 +118,8 @@ def _static(g: Grader) -> Optional[tuple]:
 
 
 def _weak_rubric(g: Grader) -> bool:
+    if g.type.startswith(pf.PREFIX):
+        return pf.weak_rubric(g)
     if g.type not in ("llm", "baseline"):
         return False
     text = (g.body or "") + " " + str(g.config.get("criteria") or "")
@@ -136,7 +144,29 @@ def scored_graders(case: Case, mode: str) -> List[Grader]:
     return kept or list(case.graders)
 
 
+def _promptfoo_verdict(case: Case, outcomes: Dict[str, Outcome]) -> str:
+    """promptfoo's rule: every assertion passes, or with a test threshold, the weighted
+    mean score reaches it (a total weight of 0 scores 0). No assertions: the test passes."""
+    gs = case.graders
+    t = case.meta.get("threshold")
+    if t is None:
+        vals = {outcomes[g.name] for g in gs}
+        if Outcome.FAIL in vals:
+            return "RED"
+        return "UNKNOWN" if Outcome.UNKNOWN in vals else "GREEN"
+    total = sum(g.weight for g in gs)
+    if total <= 0:
+        return "GREEN" if 0 >= float(t) - 1e-9 else "RED"
+    lo = sum(g.weight for g in gs if outcomes[g.name] is Outcome.PASS) / total
+    hi = lo + sum(g.weight for g in gs if outcomes[g.name] is Outcome.UNKNOWN) / total
+    if lo >= float(t) - 1e-9:
+        return "GREEN"
+    return "RED" if hi < float(t) - 1e-9 else "UNKNOWN"
+
+
 def _case_verdict(scored: List[Grader], outcomes: Dict[str, Outcome], threshold: float) -> str:
+    if not scored:
+        return "GREEN"
     total = sum(g.weight for g in scored) or 1.0
     passed = sum(g.weight for g in scored if outcomes[g.name] is Outcome.PASS)
     unknown = sum(g.weight for g in scored if outcomes[g.name] is Outcome.UNKNOWN)
@@ -165,6 +195,9 @@ def analyze(suite: Suite, threshold: float = 1.0) -> Dict[str, Any]:
             outs = set(f.probes.values())
             if st:
                 f.status, f.reason = st
+            elif g.type.startswith(pf.PREFIX) and pf.base_type(g) in pf.NOT_OUTPUT:
+                f.status = "NOT_OUTPUT"
+                f.reason = f"{pf.base_type(g)} does not read the output, so it cannot show the prompt did its job"
             elif outs == {"UNKNOWN"}:
                 f.status = "UNKNOWN"
             elif "PASS" in outs:
@@ -174,13 +207,18 @@ def analyze(suite: Suite, threshold: float = 1.0) -> Dict[str, Any]:
                 f.status = "DISCRIMINATES"
                 f.reason = ""
             if f.weak_rubric and f.status == "UNKNOWN":
-                f.reason = "rubric never says what FAILs (heuristic)"
+                f.reason = ("rubric names nothing an output could get wrong (heuristic)"
+                            if g.type.startswith(pf.PREFIX) else "rubric never says what FAILs (heuristic)")
             graders.append(f)
-        for mode in ("ablation-none", "with-without"):
-            scored = scored_graders(case, mode)
+        modes = ("promptfoo",) if suite.adapter == "promptfoo" else ("ablation-none", "with-without")
+        for mode in modes:
+            scored = list(case.graders) if mode == "promptfoo" else scored_graders(case, mode)
             cf = CaseFinding(case.name, mode, "OK", scored=[g.name for g in scored])
+            if mode == "promptfoo" and not case.graders:
+                cf.note = "no assertions: promptfoo passes the test whenever the provider answers"
             for p in PROBES:
-                cf.probes[p] = _case_verdict(scored, per_probe[p], threshold)
+                cf.probes[p] = (_promptfoo_verdict(case, per_probe[p]) if mode == "promptfoo"
+                                else _case_verdict(scored, per_probe[p], threshold))
             vals = set(cf.probes.values())
             if "GREEN" in vals:
                 cf.status = "NULL_GREEN"
@@ -198,6 +236,7 @@ def analyze(suite: Suite, threshold: float = 1.0) -> Dict[str, Any]:
             "null_pass": sum(1 for g in graders if g.status == "NULL_PASS"),
             "null_green_cases": len({c.case for c in cases if c.status == "NULL_GREEN"}),
             "judge_only_cases": len({c.case for c in cases if c.status == "JUDGE_ONLY"}),
+            "no_assertion_cases": len({c.case for c in cases if c.note.startswith("no assertions")}),
         },
     }
 

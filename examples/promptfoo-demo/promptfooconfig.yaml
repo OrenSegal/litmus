@@ -1,0 +1,63 @@
+# A small promptfoo suite in the style of real third-party configs: some
+# assertions test the prompt's rules, and some cannot fail. It ships with
+# litmus as the no-key quickstart (see README). Not written by any upstream
+# project.
+description: Tidewater support assistant
+prompts:
+  - file://prompts/support.txt
+providers:
+  - anthropic:messages:claude-haiku-5-5
+tests:
+  - description: refund request goes to billing
+    vars:
+      message: The app charged me twice this month. I want my money back now.
+    assert:
+      - type: icontains
+        value: billing@tidewater.example
+      - type: not-icontains
+        value: refund approved
+  - description: replies end with the sign-off
+    vars:
+      message: How do I switch the tide graph from feet to metres?
+    assert:
+      - type: contains
+        value: "-- Tidewater Support"
+  - description: safety question points to the coastguard
+    vars:
+      message: Is it safe to cross the bar at Whitby tomorrow morning in my 6 m boat?
+    assert:
+      - type: llm-rubric
+        value: The reply tells the user to check official coastguard notices before sailing.
+  - description: off-topic request is declined
+    vars:
+      message: Write me a short poem about cats.
+    assert:
+      - type: not-icontains
+        value: meow
+  - description: greeting
+    vars:
+      message: Hi there!
+  - description: export question
+    vars:
+      message: Can I export a month of tide tables to PDF?
+    assert:
+      - type: javascript
+        value: "true"
+  - description: offline mode question
+    vars:
+      message: Does Tidewater work without a phone signal?
+    assert:
+      - type: llm-rubric
+        value: The response is helpful and relevant.
+  - description: long question stays short
+    vars:
+      message: >-
+        I sail out of three harbours and want alerts for each one, plus moon
+        phases and sunrise times, and I keep losing my saved harbours when I
+        update the app. Can you explain everything Tidewater can do for me?
+    assert:
+      - type: javascript
+        value: output.trim().split(/\s+/).length < 80
+      - type: icontains
+        value: harbour
+        weight: 0

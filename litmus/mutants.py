@@ -15,7 +15,7 @@ import os
 import shutil
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from . import __version__
 from .operators import OPERATORS, mutate_text
@@ -55,16 +55,32 @@ class Mutant:
         return d
 
 
-def generate(root: Path, files: Iterable[Path], operators: Sequence[str], max_sites: int) -> List[Mutant]:
+Repair = Callable[[str, str, str], Optional[Tuple[str, str]]]
+
+
+def generate(root: Path, files: Iterable[Path], operators: Sequence[str], max_sites: int,
+             repair: Optional[Repair] = None) -> List[Mutant]:
+    """Mutants in adapter priority order. `repair(rel, original, patched)` lets an adapter
+    fix a mutant so it can run (returns (patched, note)) or drop it (returns None)."""
     out: List[Mutant] = []
     for path in files:  # adapter order is priority order
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8")
         orig = sha256(text)
         for op in operators:
-            for n, site in enumerate(mutate_text(text, op)[:max_sites]):
-                mid = f"{op}:{rel}:{n}:{sha256(site.patched)[:8]}"
-                out.append(Mutant(mid, op, rel, n, site.description, orig, site.patched))
+            n = 0
+            for site in mutate_text(text, op):
+                if n >= max_sites:
+                    break
+                patched, desc = site.patched, site.description
+                if repair is not None:
+                    fixed = repair(rel, text, patched)
+                    if fixed is None or fixed[0] == text:
+                        continue
+                    patched, desc = fixed[0], desc + fixed[1]
+                mid = f"{op}:{rel}:{n}:{sha256(patched)[:8]}"
+                out.append(Mutant(mid, op, rel, n, desc, orig, patched))
+                n += 1
     return out
 
 

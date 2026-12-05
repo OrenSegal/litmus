@@ -23,6 +23,7 @@ from typing import List, Optional
 from . import __version__
 from .adapters import ADAPTERS, ReplayRunner
 from .adapters.claude_plugin_eval import SuiteError
+from .adapters.promptfoo import is_promptfoo_target
 from .audit import audit_result
 from .engine import MutateOptions, mutate
 from .mutants import ManifestError
@@ -38,8 +39,21 @@ def _err(msg: str) -> int:
     return EXIT_ERROR
 
 
+def _adapter_name(args: argparse.Namespace) -> str:
+    if args.adapter != "auto":
+        return str(args.adapter)
+    return "promptfoo" if is_promptfoo_target(Path(args.suite)) else "claude-plugin-eval"
+
+
 def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-def]
-    cls = ADAPTERS[args.adapter]
+    name = _adapter_name(args)
+    cls = ADAPTERS[name]
+    if name == "promptfoo":
+        return cls(runner, runs=getattr(args, "runs", 1), provider=getattr(args, "provider", None),
+                   grader=getattr(args, "grader", None), model=getattr(args, "model", None),
+                   case_glob=getattr(args, "case", None), files_glob=getattr(args, "files", None),
+                   timeout=getattr(args, "timeout", None), promptfoo_bin=getattr(args, "promptfoo_bin", None),
+                   subject_globs=getattr(args, "subject", None), promptfoo_args=getattr(args, "promptfoo_arg", None))
     return cls(runner, eval_dir=getattr(args, "eval_dir", None), runs=getattr(args, "runs", 1),
                threshold=args.threshold, model=getattr(args, "model", None),
                judge_model=getattr(args, "judge_model", None), allow_tools=getattr(args, "allow_tools", None),
@@ -96,7 +110,7 @@ def cmd_mutate(args: argparse.Namespace) -> int:
         return _err(f"unknown operator(s): {', '.join(unknown)} (see `litmus operators`)")
     runner = ReplayRunner(Path(args.replay_results)) if args.replay_results else None
     if not args.dry_run and runner is None and not args.yes:
-        return _err("a real mutation run calls `claude plugin eval` once per mutant and spends model credit. "
+        return _err("a real mutation run calls the eval runner once per mutant and spends model credit. "
                     "Run with --dry-run first to see the mutants and the estimate, then pass --yes.")
     adapter = _adapter(args, runner)
     stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -135,8 +149,22 @@ def cmd_mutate(args: argparse.Namespace) -> int:
 
 
 def _common(p: argparse.ArgumentParser) -> None:
-    p.add_argument("suite", help="plugin directory (holds .claude-plugin/plugin.json and evals/)")
-    p.add_argument("--adapter", default="claude-plugin-eval", choices=sorted(ADAPTERS))
+    p.add_argument("suite", help="a promptfoo config (or its directory), or a Claude Code plugin directory "
+                                 "(holds .claude-plugin/plugin.json and evals/)")
+    p.add_argument("--adapter", default="auto", choices=["auto"] + sorted(ADAPTERS),
+                   help="auto (default): promptfoo when SUITE is or holds a promptfoo config, else claude-plugin-eval")
+    p.add_argument("--provider", help="promptfoo: replace the config's providers with this one, e.g. "
+                                      "anthropic:messages:claude-haiku-5-5, or litmus:claude-cli[:model] to use "
+                                      "a Claude Code login through `claude -p`")
+    p.add_argument("--grader", help="promptfoo: provider for model-graded assertions (passed as --grader)")
+    p.add_argument("--subject", action="append", metavar="GLOB",
+                   help="promptfoo: also mutate referenced files that match GLOB (relative to the staged copy), "
+                        "such as a SKILL.md loaded through a var; repeatable")
+    p.add_argument("--promptfoo-arg", action="append", metavar="ARG",
+                   help="promptfoo: pass ARG to promptfoo eval, e.g. --promptfoo-arg=--filter-first-n "
+                        "--promptfoo-arg=10; repeatable")
+    p.add_argument("--promptfoo-bin", help="promptfoo: the promptfoo executable (default: promptfoo, or "
+                                           "$LITMUS_PROMPTFOO_BIN)")
     p.add_argument("--eval-dir", help="eval directory below the plugin (default: manifest value, else evals)")
     p.add_argument("--threshold", type=float, default=1.0, help="case pass threshold, as in claude plugin eval")
     p.add_argument("--case", help="only cases whose name matches this glob")

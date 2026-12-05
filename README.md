@@ -38,8 +38,8 @@ Inverting "Always" to "Never" changed nothing the suite checks. That line is unt
 litmus runs on top of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals),
 Claude Code's plugin eval runner. It does not replace it: the runner runs and
 grades, litmus asks whether those grades mean anything. The adapter interface
-is open; a promptfoo adapter is specified in SPEC section 4.3 and not built
-(see [SPEC.md](./SPEC.md)).
+is open, and a [promptfoo](https://www.promptfoo.dev/) adapter ships too
+(see [SPEC.md](./SPEC.md) section 4.3).
 
 > The rule: a mutant only counts as killed when a trusted run shows it.
 > INCONCLUSIVE (a crashed, partial or rate-limited run, a baseline that was
@@ -374,9 +374,9 @@ a kill or a survival. The two kills that rest on one regex grader
 existing tool I know of. Its PyPI page (first release 2026-06-15) describes
 mutation testing for LLM evals with promptfoo config ingestion,
 strict-majority verdicts over several runs per mutant and Wilson intervals. I
-have not run it. litmus differs in what it drives (`claude plugin eval`
-suites) and in the offline checks (`vacuity`, `audit`); it has no promptfoo
-adapter, and every score published here rests on one run per mutant.
+have not run it. Both read promptfoo configs. litmus also drives
+`claude plugin eval` suites, and adds the offline checks (`vacuity`, `audit`)
+that need no model.
 
 ## Scope
 
@@ -419,11 +419,10 @@ What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
   but its input result files are not, because they hold agent transcripts.
 - **Cost.** One full suite run per mutant. 20 mutants on a 3-case suite at 3
   runs per case is about 189 agent runs.
-- **Two adapters.** `claude plugin eval`, and `shelfie-substitution`, which
-  drives one app prompt eval through that app's own runner (SPEC section
-  4.2). The adapter is in this repo; Shelfie and its runner are private, so
-  outside its tests it only runs against my checkout. The
-  promptfoo adapter is specified in SPEC section 4.3 and not built.
+- **Three adapters.** `claude plugin eval`, `promptfoo` (SPEC section 4.3),
+  and `shelfie-substitution`, which drives one app prompt eval through that
+  app's own runner (SPEC section 4.2). Shelfie and its runner are private, so
+  outside its tests that adapter only runs against my checkout.
 
 ## Development
 

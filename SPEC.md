@@ -140,6 +140,10 @@ Vacuity probes only apply where the adapter's graders map to the four
 deterministic types; another adapter maps its own assertion types onto
 `Grader.type` or leaves them UNKNOWN.
 
+An adapter can also have `repair_mutant(rel, original, patched) -> (patched,
+note) | None`. The engine calls it on each generated mutant: the adapter can
+change the mutant so that it can run, or return None to drop it.
+
 ### 4.1 `claude-plugin-eval` (shipped)
 
 - Reads `evals/` (or `--eval-dir`, or the manifest's `experimental.evals`):
@@ -207,13 +211,97 @@ Code. It drives Shelfie's own runner and its fixed ground truth; no judge.
   UNKNOWN: litmus does not reimplement the Shelfie grader.
 - `--replay-results` does not apply: the replay runner keys on `--json`.
 
-### 4.3 Other adapters (specified, not built)
+### 4.3 `promptfoo` (shipped)
 
-- **promptfoo**: suite = `promptfooconfig.yaml`; subject = the prompt files it
-  references; run = `promptfoo eval -c <copy> -o result.json`; per-case score =
-  the share of assertions passed per test. `contains`, `icontains`, `regex`,
-  `equals` and `not-*` map onto the regex grader for vacuity probes;
-  `llm-rubric` maps to UNKNOWN.
+The adapter reads a promptfoo config and drives `promptfoo eval`. Select it
+with `--adapter promptfoo`, or let `--adapter auto` (the default) select it
+when SUITE is a promptfoo config or a directory that holds
+`promptfooconfig.yaml`. It needs PyYAML.
+
+```mermaid
+flowchart LR
+  CFG["promptfooconfig.yaml + files it references"] --> STAGE["staged copy: inline prompts to litmus-prompts/*.txt, optional provider override"]
+  STAGE --> VAC["offline vacuity: assertions on do-nothing outputs"]
+  STAGE --> MUT["operators on the prompt files, then repair_mutant"]
+  MUT --> RUN["promptfoo eval -c copy -o result.json --no-cache [--repeat N]"]
+  RUN --> MAP["rows to cases: test x prompt x provider"]
+  MAP --> SCORE["scoring.py: KILLED, SURVIVED, INCONCLUSIVE"]
+```
+
+- **Staging.** litmus does not change the user's files. `load_suite` copies
+  the config and each file it references (a code file brings its whole
+  directory; `.env` files are not copied) into a temporary directory, which
+  is the suite root. In the copy, each inline prompt goes to
+  `litmus-prompts/prompt-<n>.txt`. With `--provider`, the copy's `providers`
+  list is replaced by that one provider. The report keeps the original path in
+  `suite.source`.
+- **Subject.** Prompt files (`.txt`, `.md`, `.j2` and other text, and `.json`
+  or `.yaml` chat prompts) and the extracted inline prompts. Prompts that are
+  code (`.js`, `.py`, `file://x.py:fn`) are not mutated.
+- **Mutant repair.** If a mutant removes a template variable such as
+  `{{question}}`, litmus adds the missing variables back at the end of a text
+  prompt. Thus a mutant tests the instructions, not whether the model gets its
+  input. litmus drops a mutant that breaks a JSON or YAML chat prompt, that
+  removes a variable from a chat prompt, or that unbalances a nunjucks
+  `{% %}` block.
+- **Cases.** One case is one promptfoo row: a test (after array-valued vars
+  expand into each combination), times a prompt, times a provider. Tests come
+  from the config, from YAML, JSON, JSONL or CSV files (`__expected` columns),
+  and `defaultTest` assertions and vars are merged into each test. Tests that
+  code generates, `scenarios` and red-team configs are refused.
+- **Run.** `promptfoo eval -c <copy>/<config> -o <out>/result.json --no-cache
+  --no-progress-bar --no-table --no-write --no-share -j 4 [--repeat N]
+  [--grader G]`. `--runs N` becomes `--repeat N`. Exit 0 (all passed) and 100
+  (a test failed) are normal runs. Any other exit code, or a missing result,
+  makes the run untrusted.
+- **Score.** promptfoo decides pass or fail for each row. litmus uses that
+  decision: 1.0 for a pass, 0.0 for an assertion failure. The case score is the
+  mean over repeats, and `run_scores` holds each repeat for `--kill-rule
+  majority`. A row that promptfoo marks as an error (`failureReason` 2:
+  provider, render or grader failure) makes its case untrusted.
+- **Provider `litmus:claude-cli[:model]`.** A bundled promptfoo Python
+  provider (`litmus/adapters/promptfoo_claude_provider.py`) that sends the
+  rendered prompt to `claude -p` with no tools, no MCP servers, no settings
+  and a fixed neutral system prompt. Use it as `--provider` or `--grader` to
+  run on a Claude Code login when there is no API key. Each call writes its
+  list-price cost to a ledger, and the run's `cost_usd` is the ledger total,
+  judge calls included.
+- **Options.** `--subject GLOB` (repeatable) adds files that the config
+  loads through vars, such as a SKILL.md, to the subject; GLOB matches the
+  path relative to the staged copy. `--promptfoo-arg ARG` (repeatable)
+  passes ARG to `promptfoo eval`, for example a test filter. With a filter,
+  also restrict `--files`, or mutants of a prompt that does not run survive.
+  `--grader` also replaces `defaultTest.options.provider`, each test's
+  `options.provider` and each assertion's own `provider` in the copy and in
+  the copied YAML and JSON test files, because promptfoo prefers an
+  assertion's own provider over `--grader`.
+- **Cost estimate.** `case_run_cost_usd` is $0.002 before a baseline exists.
+
+#### Offline vacuity for promptfoo assertions
+
+Each assertion becomes a grader of type `promptfoo:<type>`. The probes are
+the four do-nothing outputs of section 3.2, but the `echo` probe repeats the
+test's vars, not the rendered template (a template that states its own
+sign-off would otherwise make every check for that sign-off pass).
+
+| Finding | Rule |
+|---|---|
+| `VACUOUS` | `weight: 0` (promptfoo forces the result to pass); `contains`, `icontains` or `starts-with` with an empty value; `contains-any` that lists an empty string; `contains-all` with an empty list; `regex` that matches the empty string; a `javascript` or `python` body that is the constant `true`. |
+| `ALWAYS_FAILS` | The inverted forms of the above, and a body that is the constant `false`. |
+| `NULL_GREEN` | A test with no assertions (promptfoo passes it when the provider answers), a test `threshold: 0`, or a test that a do-nothing output passes (for example, only `not-` assertions). |
+| `WEAK_RUBRIC` | Heuristic: an `llm-rubric` made only of generic words ("The response is helpful and relevant."). Reported; it never fails CI. |
+
+String types (`equals`, `contains`, `icontains`, `starts-with`,
+`contains-any`, `contains-all` and their `i` forms, `regex`, `is-json`) are
+graded on probes, and `{{ var }}` in a value is filled from the test's vars.
+`not-` inverts. Model-graded types (`llm-rubric`, `factuality`, `similar`,
+`g-eval` and others) are UNKNOWN. `javascript` and `python` assertions are
+never executed. `cost`, `latency` and other types that do not read the output
+pass on probes and are reported `NOT_OUTPUT`. The case rule is promptfoo's: every assertion passes, or the
+weighted mean reaches the test `threshold`.
+
+### 4.4 Other adapters (not built)
+
 - **Inspect / OpenAI evals**: same contract; subject is the system prompt or
   solver prompt file.
 
@@ -315,14 +403,15 @@ reported killed. Read `decided_score` next to `mutation_score`.
 ## 7. CLI and exit codes
 
 ```
-litmus mutate   <plugin> [--dry-run] [--yes] [--operators a,b] [--files GLOB]
+litmus mutate   <suite> [--dry-run] [--yes] [--operators a,b] [--files GLOB]
                 [--max-mutants 20] [--max-sites 5] [--mutants manifest.json]
                 [--runs 1] [--threshold 1.0] [--min-score 0.5] [--max-cost-usd X]
                 [--baseline-runs 1] [--kill-rule mean|majority]
                 [--model M] [--judge-model J] [--allow-tools ...] [--scaffold]
                 [--case GLOB] [--eval-dir D] [--out DIR] [--keep] [--timeout SECONDS] [--allow-vacuous]
-                [--replay-results DIR]
-litmus vacuity  <plugin> [--json] [--threshold T] [--case GLOB] [--eval-dir D]
+                [--replay-results DIR] [--adapter auto|promptfoo|claude-plugin-eval|...]
+                [--provider P] [--grader G] [--promptfoo-bin PATH]
+litmus vacuity  <suite> [--json] [--threshold T] [--case GLOB] [--eval-dir D]
 litmus audit    <aggregate-result.json>... [--json]
 litmus operators
 ```

@@ -75,7 +75,8 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
         source = str(opts.manifest)
     else:
         files = adapter.subject_files(suite)
-        mutants = select(generate(suite.root, files, opts.operators, opts.max_sites), opts.max_mutants)
+        repair = getattr(adapter, "repair_mutant", None)
+        mutants = select(generate(suite.root, files, opts.operators, opts.max_sites, repair), opts.max_mutants)
         source = "deterministic operators: " + ", ".join(opts.operators)
     write_manifest(out_dir / "mutants.json", suite.root, mutants)
 
@@ -87,7 +88,8 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
         "generated_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         "adapter": adapter.name,
         "suite": {"root": str(suite.root), "eval_dir": str(suite.eval_dir),
-                  "cases": [c.name for c in suite.cases]},
+                  "cases": [c.name for c in suite.cases],
+                  **({"source": str(suite.source)} if suite.source else {})},
         "threshold": opts.threshold,
         "runs_per_case": opts.runs,
         "baseline_runs": opts.baseline_runs,

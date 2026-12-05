@@ -20,11 +20,12 @@ def text_vacuity(v: Dict[str, Any]) -> List[str]:
         if g["status"] in ("VACUOUS", "ALWAYS_FAILS") or (g["status"] == "NULL_PASS" and not g["guard"]):
             out.append(f"  {g['status']:<13} {g['case']}/{g['grader']} ({g['type']}): {g['reason']}")
         elif g["weak_rubric"]:
-            out.append(f"  {'WEAK_RUBRIC':<13} {g['case']}/{g['grader']}: rubric never says what FAILs (heuristic)")
+            out.append(f"  {'WEAK_RUBRIC':<13} {g['case']}/{g['grader']}: {g['reason']}")
     for cf in v["cases"]:
         if cf["status"] == "NULL_GREEN":
             greens = ", ".join(p for p, s in cf["probes"].items() if s == "GREEN")
-            out.append(f"  NULL_GREEN    {cf['case']} [{cf['mode']}]: green on a do-nothing run ({greens})")
+            why = cf.get("note") or f"green on a do-nothing run ({greens})"
+            out.append(f"  NULL_GREEN    {cf['case']} [{cf['mode']}]: {why}")
     return out
 
 

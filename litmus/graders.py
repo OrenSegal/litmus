@@ -196,6 +196,9 @@ _EVAL = {"regex": _regex, "tool_used": _tool_used, "tool_order": _tool_order, "f
 
 
 def evaluate(g: Grader, run: ProbeRun) -> GraderResult:
+    if g.type.startswith("promptfoo:"):
+        from . import promptfoo_asserts  # imports this module, so not at the top
+        return promptfoo_asserts.evaluate(g, run)
     fn = _EVAL.get(g.type)
     if fn is None:
         return GraderResult(Outcome.UNKNOWN, f"{g.type} grader needs a judge model")

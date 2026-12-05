@@ -53,6 +53,7 @@ class Suite:
     eval_dir: Path
     cases: List[Case]
     adapter: str
+    source: Optional[Path] = None  # what the user pointed at, when root is a staged copy of it
 
 
 @dataclass
