@@ -71,7 +71,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
     from .adapters.promptfoo import PromptfooAdapter
 
     suite_dir = DEMO_DIR / "promptfoo-demo"
-    print(f"litmus demo: a promptfoo suite for a support bot ({suite_dir})")
+    print("litmus demo: a small promptfoo suite for a support bot, bundled with litmus")
     print("No model is called. Step 2 replays real recorded Claude Haiku outputs.\n")
     print("1. litmus vacuity (free, offline): assertions that cannot fail")
     try:
