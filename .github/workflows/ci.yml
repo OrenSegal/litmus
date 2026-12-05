@@ -82,3 +82,50 @@ jobs:
         run: |
           node bin/install.js --dir "$RUNNER_TEMP/skill"
           test -f "$RUNNER_TEMP/skill/SKILL.md"
+
+  action:
+    name: litmus action on the bundled promptfoo suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Vacuity gate fails on the demo's deliberate findings
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          suite: examples/promptfoo-demo
+      - name: The strict gate must have failed with exit code 1
+        env:
+          OUTCOME: ${{ steps.strict.outcome }}
+          CODE: ${{ steps.strict.outputs.vacuity-exit-code }}
+        run: |
+          test "$OUTCOME" = failure || { echo "expected the vacuity gate to fail, got $OUTCOME"; exit 1; }
+          test "$CODE" = 1
+      - name: Report-only vacuity, then a mutation gate on recorded results (no key)
+        id: gate
+        uses: ./
+        with:
+          suite: examples/promptfoo-demo
+          allow-vacuous: "true"
+          replay-results: examples/promptfoo-demo-recordings
+          max-mutants: "20"
+          min-score: "0.5"
+      - name: The mutation gate saw the recorded score
+        env:
+          SCORE: ${{ steps.gate.outputs.mutation-score }}
+        run: python -c "import sys; s=float(sys.argv[1]); assert abs(s - 8/11) < 1e-6, s" "$SCORE"
+      - name: A threshold above the score fails the job
+        id: high
+        continue-on-error: true
+        uses: ./
+        with:
+          suite: examples/promptfoo-demo
+          allow-vacuous: "true"
+          replay-results: examples/promptfoo-demo-recordings
+          max-mutants: "20"
+          min-score: "0.9"
+      - name: The high threshold must have failed
+        env:
+          OUTCOME: ${{ steps.high.outcome }}
+        run: test "$OUTCOME" = failure

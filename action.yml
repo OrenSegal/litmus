@@ -1,0 +1,190 @@
+name: "litmus: can your eval fail?"
+description: "Mutation testing for LLM eval suites (promptfoo, claude plugin eval). Free vacuity scan on every PR; optional mutation score gate."
+author: "Oren Segal"
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  suite:
+    description: "Path to a promptfoo config (or the directory that holds promptfooconfig.yaml), or a Claude Code plugin directory."
+    required: true
+  adapter:
+    description: "auto, promptfoo or claude-plugin-eval."
+    default: "auto"
+  allow-vacuous:
+    description: "true: report vacuity findings but do not fail the job on them."
+    default: "false"
+  mutate:
+    description: "auto: run the mutation step only when api-key is set. true: always (fails without a key or replay-results). false: never."
+    default: "auto"
+  api-key:
+    description: "Model API key for the mutation step, from a secret. Empty: the mutation step is skipped (mutate: auto)."
+    default: ""
+  api-key-env:
+    description: "Environment variable the key is exported as (promptfoo and Claude Code read ANTHROPIC_API_KEY; OpenAI configs read OPENAI_API_KEY)."
+    default: "ANTHROPIC_API_KEY"
+  provider:
+    description: "promptfoo: replace the config's providers with this one (for example anthropic:messages:claude-haiku-5-5). Empty: the config's own."
+    default: ""
+  grader:
+    description: "promptfoo: judge for model-graded assertions. Empty: the config's own."
+    default: ""
+  min-score:
+    description: "Fail when the mutation score is below this (0 to 1)."
+    default: "0.5"
+  max-mutants:
+    description: "Cap on mutants per run."
+    default: "10"
+  runs:
+    description: "Runs per case per mutant."
+    default: "1"
+  max-cost-usd:
+    description: "Stop launching mutants past this estimated spend."
+    default: "2"
+  extra-args:
+    description: "More arguments for `litmus mutate`, for example --files 'prompts/*' --kill-rule majority."
+    default: ""
+  replay-results:
+    description: "Directory of recorded results to replay instead of calling a model (demos and tests)."
+    default: ""
+  promptfoo-version:
+    description: "promptfoo version installed for the mutation step."
+    default: "0.127.0"
+  python-version:
+    description: "Python used to run litmus."
+    default: "3.12"
+
+outputs:
+  vacuity-exit-code:
+    description: "0 no finding, 1 a vacuity finding, 2 litmus could not read the suite."
+    value: ${{ steps.vacuity.outputs.exit-code }}
+  mutation-score:
+    description: "The mutation score (0 to 1), empty when the mutation step did not run."
+    value: ${{ steps.mutate.outputs.score }}
+  report-dir:
+    description: "Directory with report.json, report.html and mutants.json, empty when the mutation step did not run."
+    value: ${{ steps.mutate.outputs.report-dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install litmus (this action's own version)
+      shell: bash
+      run: python -m pip install --quiet "${GITHUB_ACTION_PATH}[yaml]"
+
+    - name: Vacuity scan (offline, no model, no cost)
+      id: vacuity
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        ADAPTER: ${{ inputs.adapter }}
+        ALLOW: ${{ inputs.allow-vacuous }}
+      run: |
+        set +e
+        litmus vacuity "$SUITE" --adapter "$ADAPTER" > "$RUNNER_TEMP/litmus-vacuity.txt" 2>&1
+        code=$?
+        set -e
+        cat "$RUNNER_TEMP/litmus-vacuity.txt"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        {
+          echo "### litmus vacuity: \`$SUITE\`"
+          echo '```'
+          cat "$RUNNER_TEMP/litmus-vacuity.txt"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ "$code" = 2 ]; then exit 2; fi
+        if [ "$code" = 1 ] && [ "$ALLOW" != "true" ]; then
+          echo "::error::litmus found assertions that cannot fail or tests a do-nothing output passes (set allow-vacuous: true to report only)"
+          exit 1
+        fi
+
+    - name: Decide whether to run mutants
+      id: decide
+      shell: bash
+      env:
+        MUTATE: ${{ inputs.mutate }}
+        HAS_KEY: ${{ inputs.api-key != '' }}
+        REPLAY: ${{ inputs.replay-results }}
+      run: |
+        run=false
+        if [ "$MUTATE" = "true" ]; then run=true; fi
+        if [ "$MUTATE" = "auto" ] && { [ "$HAS_KEY" = "true" ] || [ -n "$REPLAY" ]; }; then run=true; fi
+        if [ "$run" = "true" ] && [ "$HAS_KEY" != "true" ] && [ -z "$REPLAY" ]; then
+          echo "::error::mutate: true needs api-key (or replay-results)"
+          exit 2
+        fi
+        if [ "$run" = "false" ]; then
+          echo "litmus: no api-key, so the mutation step is skipped. The vacuity scan above is the free check." >> "$GITHUB_STEP_SUMMARY"
+        fi
+        echo "run=$run" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      if: steps.decide.outputs.run == 'true' && inputs.replay-results == ''
+      with:
+        node-version: "22"
+
+    - name: Install the eval runner
+      if: steps.decide.outputs.run == 'true' && inputs.replay-results == ''
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        ADAPTER: ${{ inputs.adapter }}
+        PF_VERSION: ${{ inputs.promptfoo-version }}
+      run: |
+        if [ "$ADAPTER" = "claude-plugin-eval" ] || { [ "$ADAPTER" = "auto" ] && [ -f "$SUITE/.claude-plugin/plugin.json" ]; }; then
+          npm install -g @anthropic-ai/claude-code
+        else
+          npm install -g "promptfoo@$PF_VERSION"
+        fi
+
+    - name: Mutation run
+      id: mutate
+      if: steps.decide.outputs.run == 'true'
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        ADAPTER: ${{ inputs.adapter }}
+        KEY: ${{ inputs.api-key }}
+        KEY_ENV: ${{ inputs.api-key-env }}
+        PROVIDER: ${{ inputs.provider }}
+        GRADER: ${{ inputs.grader }}
+        MIN_SCORE: ${{ inputs.min-score }}
+        MAX_MUTANTS: ${{ inputs.max-mutants }}
+        RUNS: ${{ inputs.runs }}
+        MAX_COST: ${{ inputs.max-cost-usd }}
+        EXTRA: ${{ inputs.extra-args }}
+        REPLAY: ${{ inputs.replay-results }}
+      run: |
+        if [ -n "$KEY" ]; then export "$KEY_ENV=$KEY"; fi
+        out="$RUNNER_TEMP/litmus-report"
+        args=(mutate "$SUITE" --adapter "$ADAPTER" --min-score "$MIN_SCORE" --max-mutants "$MAX_MUTANTS"
+              --runs "$RUNS" --max-cost-usd "$MAX_COST" --allow-vacuous --out "$out")
+        if [ -n "$PROVIDER" ]; then args+=(--provider "$PROVIDER"); fi
+        if [ -n "$GRADER" ]; then args+=(--grader "$GRADER"); fi
+        if [ -n "$REPLAY" ]; then args+=(--replay-results "$REPLAY"); else args+=(--yes); fi
+        # EXTRA is split like a shell command line, so quoted globs stay one argument.
+        eval "extra=($EXTRA)"
+        set +e
+        litmus "${args[@]}" "${extra[@]}" > "$RUNNER_TEMP/litmus-mutate.txt"
+        code=$?
+        set -e
+        cat "$RUNNER_TEMP/litmus-mutate.txt"
+        score=$(python -c "import json,sys; s=json.load(open(sys.argv[1]))['score']['mutation_score']; print('' if s is None else s)" "$out/report.json" 2>/dev/null || true)
+        echo "score=$score" >> "$GITHUB_OUTPUT"
+        echo "report-dir=$out" >> "$GITHUB_OUTPUT"
+        {
+          echo "### litmus mutate: \`$SUITE\`"
+          echo '```'
+          cat "$RUNNER_TEMP/litmus-mutate.txt"
+          echo '```'
+          echo "Gate: mutation score at or above $MIN_SCORE. Full report: \`$out/report.html\` (upload it with actions/upload-artifact)."
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ "$code" != 0 ]; then
+          echo "::error::litmus mutate exited $code (1: score below $MIN_SCORE; 2: could not evaluate)"
+          exit "$code"
+        fi
