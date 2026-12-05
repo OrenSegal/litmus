@@ -28,7 +28,26 @@ litmus. Step 2 replays real recorded Claude Haiku outputs, so no model is
 called. Real output:
 
 ```
-DEMO_OUTPUT
+litmus demo: a small promptfoo suite for a support bot, bundled with litmus
+No model is called. Step 2 replays real recorded Claude Haiku outputs.
+
+1. litmus vacuity (free, offline): assertions that cannot fail
+   vacuity: 2 vacuous, 0 always-fail, 2 null-pass grader(s); 2 null-green case(s), 4 judge-only case(s)
+     VACUOUS       export question/1:javascript (promptfoo:javascript): javascript body is the constant `true`, so it passes on any output
+     WEAK_RUBRIC   offline mode question/1:llm-rubric: rubric names nothing an output could get wrong (heuristic)
+     VACUOUS       long question stays short/2:icontains (promptfoo:icontains): weight: 0 forces the assertion to pass, so it can never fail its test
+     NULL_GREEN    off-topic request is declined [promptfoo]: green on a do-nothing run (silent, done, refusal, echo)
+     NULL_GREEN    greeting [promptfoo]: no assertions: promptfoo passes the test whenever the provider answers
+
+2. litmus mutate: break the prompt on purpose, check the suite notices
+   mutation score: 73% [95% Wilson interval 43% to 90%] (8 killed / 11 run; 3 survived, 0 inconclusive, 0 not run)
+     SURVIVED     delete-instruction:prompts/support.txt:2:48e984e6: delete line 6: - If the user asks about safety at sea, tell them to check official c...
+     SURVIVED     delete-instruction:prompts/support.txt:3:758d5a4d: delete line 7: - Only answer questions about Tidewater. For anything else, say that ...
+     SURVIVED     invert-rule:prompts/support.txt:1:b4cb513a: line 5: 'Never' -> 'Always' in: - Never promise a refund. Say that billing questions go to billing@ti...
+
+Each SURVIVED line is a prompt change the suite did not notice: a rule no test checks,
+   or a rule the model follows even without it.
+Your own suite: litmus vacuity promptfooconfig.yaml, then litmus mutate promptfooconfig.yaml --dry-run
 ```
 
 ## Use it on your promptfoo suite
