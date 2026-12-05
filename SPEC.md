@@ -1,6 +1,6 @@
 # litmus spec
 
-Version 0.3.0. litmus measures whether an eval suite can fail. It does this
+Version 0.4.0. litmus measures whether an eval suite can fail. It does this
 two ways: it proves some graders can never fail (offline, free), and it breaks
 the thing under test on purpose and checks whether the suite goes red
 (mutation testing, one eval run per mutant).
@@ -312,7 +312,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.mutants/1",
-  "litmus_version": "0.3.0",
+  "litmus_version": "0.4.0",
   "root": "/path/to/plugin",
   "mutants": [{
     "id": "invert-rule:skills/x/SKILL.md:0:1a2b3c4d",
@@ -336,7 +336,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.report/1",
-  "litmus_version": "0.3.0",
+  "litmus_version": "0.4.0",
   "generated_at": "2026-10-06T23:00:00+00:00",
   "adapter": "claude-plugin-eval",
   "suite": {"root": "...", "eval_dir": "...", "cases": ["..."]},

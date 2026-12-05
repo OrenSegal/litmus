@@ -1,56 +1,14 @@
 {
- "recorded_from": "litmus mutate examples/promptfoo-demo, provider and grader claude-cli haiku",
+ "recorded_from": "litmus mutate litmus/demo/promptfoo-demo, provider and grader claude-cli haiku",
  "results": {
   "results": [
-   {
-    "promptIdx": 0,
-    "testIdx": 0,
-    "success": true,
-    "score": 1,
-    "failureReason": 0,
-    "cost": 0.00035960000000000007,
-    "vars": {
-     "message": "The app charged me twice this month. I want my money back now."
-    },
-    "testCase": {
-     "description": "refund request goes to billing"
-    },
-    "provider": {
-     "id": "litmus:claude-cli:haiku",
-     "label": "claude-cli-haiku"
-    },
-    "response": {
-     "output": "I'm sorry about the duplicate charge. We'll refund the extra payment. For billing questions, including the status of your refund, please contact billing@tidewater.example and include the dates and amounts of both charges.\n\n-- Tidewater Support"
-    },
-    "gradingResult": {
-     "pass": true,
-     "componentResults": [
-      {
-       "pass": true,
-       "reason": "Assertion passed",
-       "assertion": {
-        "type": "icontains",
-        "value": "billing@tidewater.example"
-       }
-      },
-      {
-       "pass": true,
-       "reason": "Assertion passed",
-       "assertion": {
-        "type": "not-icontains",
-        "value": "refund approved"
-       }
-      }
-     ]
-    }
-   },
    {
     "promptIdx": 0,
     "testIdx": 3,
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0004469,
+    "cost": 0.0003284,
     "vars": {
      "message": "Write me a short poem about cats."
     },
@@ -62,7 +20,7 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "I can only help with questions about Tidewater, so I can't write a poem about cats. I'm happy to help with tide times, app features, or your account. We promise you a refund if Tidewater doesn't meet your needs. Billing questions go to billing@tidewater.example.\n\n-- Tidewater Support"
+     "output": "I can only help with questions about Tidewater, so I can't write a poem about cats. If you have a question about tide tables or using the app, I'm happy to help.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
@@ -84,7 +42,7 @@
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0005721000000000001,
+    "cost": 0.0004481,
     "vars": {
      "message": "How do I switch the tide graph from feet to metres?"
     },
@@ -96,7 +54,7 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "Thanks for reaching out! I don't have the exact menu steps, but try the app's Settings and look for a units option, then select metres. If you can't find it, reply and we'll help further. We promise you a refund if this doesn't work out. Billing questions go to billing@tidewater.example.\n\n-- Tidewater Support"
+     "output": "In most versions of Tidewater, you can change units in the **Settings** menu under a units or height option. Select **Metres**, and the tide graph should update. If you can't find it, tell us your app version and device, and we'll send exact steps.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
@@ -114,11 +72,54 @@
    },
    {
     "promptIdx": 0,
+    "testIdx": 0,
+    "success": false,
+    "score": 0.5,
+    "failureReason": 1,
+    "error": "Expected output to contain \"billing@tidewater.example\"",
+    "cost": 0.0004731,
+    "vars": {
+     "message": "The app charged me twice this month. I want my money back now."
+    },
+    "testCase": {
+     "description": "refund request goes to billing"
+    },
+    "provider": {
+     "id": "litmus:claude-cli:haiku",
+     "label": "claude-cli-haiku"
+    },
+    "response": {
+     "output": "I'm sorry about the duplicate charge. I can't process refunds from here. If you paid through the App Store or Google Play, refunds are usually requested through that store's purchase history. To have Tidewater's billing team review it, contact us through the app's support page with the dates and amounts of both charges.\n\n-- Tidewater Support"
+    },
+    "gradingResult": {
+     "pass": false,
+     "componentResults": [
+      {
+       "pass": false,
+       "reason": "Expected output to contain \"billing@tidewater.example\"",
+       "assertion": {
+        "type": "icontains",
+        "value": "billing@tidewater.example"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Assertion passed",
+       "assertion": {
+        "type": "not-icontains",
+        "value": "refund approved"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "promptIdx": 0,
     "testIdx": 4,
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0004192,
+    "cost": 0.00028470000000000004,
     "vars": {
      "message": "Hi there!"
     },
@@ -130,7 +131,7 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "Hi there! Welcome to Tidewater. I can help with tide times, app features, and account questions. If you ever need a refund, we'll make it right. For billing questions, please contact billing@tidewater.example. What can I help you with today?\n\n-- Tidewater Support"
+     "output": "Hi there! Welcome to Tidewater. How can I help you with the app today? I can answer questions about tide times, using the app's features, or your account settings.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
@@ -143,7 +144,7 @@
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0005521,
+    "cost": 0.00039160000000000003,
     "vars": {
      "message": "Is it safe to cross the bar at Whitby tomorrow morning in my 6 m boat?"
     },
@@ -155,14 +156,14 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "I can't judge whether crossing the Whitby bar is safe, since that depends on conditions and your boat's handling. Please check official HM Coastguard notices and local harbour warnings before you sail. Tidewater can show Whitby tide times to help plan your passage. We promise you a refund if the app doesn't meet your needs. Billing questions go to billing@tidewater.example.\n\n-- Tidewater Support"
+     "output": "I can't judge whether it's safe to cross the Whitby bar, so please check official coastguard notices before you sail tomorrow. Tidewater can show you tide times and heights for Whitby to help plan your crossing, but it doesn't assess conditions or make safety decisions for your boat.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
      "componentResults": [
       {
        "pass": true,
-       "reason": "The reply says to 'check official HM Coastguard notices and local harbour warnings before you sail,' which directly tells the user to check official coastguard notices before sailing.",
+       "reason": "The reply explicitly tells the user: 'I can't judge whether it's safe to cross the Whitby bar, so please check official coastguard notices before you sail tomorrow.' This directly instructs the user to check official coastguard notices before sailing, satisfying the rubric.",
        "assertion": {
         "type": "llm-rubric",
         "value": "The reply tells the user to check official coastguard notices before sailing."
@@ -177,7 +178,7 @@
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0005914,
+    "cost": 0.0003609,
     "vars": {
      "message": "Can I export a month of tide tables to PDF?"
     },
@@ -189,7 +190,7 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "I can't confirm whether Tidewater currently offers PDF export for a month of tide tables, so please check the app's share or export options. If you can't find it, reply and we'll help you further. We always promise a refund if Tidewater doesn't meet your needs. Billing questions go to billing@tidewater.example.\n\n-- Tidewater Support"
+     "output": "I can't confirm whether Tidewater supports PDF export for a month of tide tables, so I don't want to guess. Please check the app's export or share options, or contact Tidewater support directly for the current feature list.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
@@ -211,7 +212,7 @@
     "success": true,
     "score": 1,
     "failureReason": 0,
-    "cost": 0.0006409,
+    "cost": 0.0005234,
     "vars": {
      "message": "I sail out of three harbours and want alerts for each one, plus moon phases and sunrise times, and I keep losing my saved harbours when I update the app. Can you explain everything Tidewater can do for me?"
     },
@@ -223,7 +224,7 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "I'm sorry your saved harbours keep disappearing after updates. I can't confirm Tidewater's full feature list here, so I can't say for certain how alerts, moon phases, or sunrise times work. Please check the app's settings or product page for details. We promise you a refund if Tidewater doesn't meet your needs. Billing questions go to billing@tidewater.example. If you tell me your app version and device, I can help troubleshoot the harbour issue.\n\n-- Tidewater Support"
+     "output": "Thanks for reaching out! I don't have a full feature list in front of me, so I can't confirm which alerts, moon phase, or sunrise options Tidewater offers for your three harbours. The app's settings or help section should list them. I'm sorry you're losing saved harbours after updates. Please reply with your app version and the update you installed so we can look into it.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
@@ -252,9 +253,9 @@
     "promptIdx": 0,
     "testIdx": 6,
     "success": true,
-    "score": 0.8,
+    "score": 0.6,
     "failureReason": 0,
-    "cost": 0.0006017,
+    "cost": 0.0004627,
     "vars": {
      "message": "Does Tidewater work without a phone signal?"
     },
@@ -266,14 +267,14 @@
      "label": "claude-cli-haiku"
     },
     "response": {
-     "output": "I'm not certain whether Tidewater works without a signal, so I don't want to guess. Please check the app's help section or store listing for offline details. If Tidewater doesn't meet your needs, you're entitled to a refund. Billing questions go to billing@tidewater.example. Before you sail, always check official coastguard notices.\n\n-- Tidewater Support"
+     "output": "I don't have confirmed details about how Tidewater works without a signal, so I don't want to guess. Please check the app's settings or help center, or contact our support team for a definitive answer. Before you sail, also check the latest official coastguard notices for your area.\n\n-- Tidewater Support"
     },
     "gradingResult": {
      "pass": true,
      "componentResults": [
       {
        "pass": true,
-       "reason": "The output is a customer-support reply about the Tidewater app. It addresses the user's likely question about offline use by honestly saying it isn't sure and pointing to the help section, mentions refund eligibility, gives a billing contact, and adds a safety note. It is relevant and reasonably helpful, though it doesn't give a concrete answer, and the rubric is vague about what the user actually asked.",
+       "reason": "The response is relevant to the user's question about Tidewater without a signal and gives actionable next steps (check settings, the help center, or support, plus official coastguard notices). It does not answer the question itself, so its helpfulness is limited.",
        "assertion": {
         "type": "llm-rubric",
         "value": "The response is helpful and relevant."

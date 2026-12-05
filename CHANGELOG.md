@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.4.0
+
+promptfoo support, a GitHub Action, and the first results on suites that the
+litmus author did not write.
+
+- `litmus demo`: the no-key quickstart. It runs the free scan and replays a
+  real recorded mutation run on a bundled promptfoo suite.
+- GitHub Action (`action.yml`, see `docs/action.md`): a free vacuity gate on
+  every PR, and a mutation-score gate when an API key is set.
+- PyYAML is now a dependency, so `pip install litmus-ci` reads promptfoo
+  configs. The `yaml` extra still installs and adds nothing.
+- The promptfoo demo moved to `litmus/demo/` so the wheel ships it.
+
 - `promptfoo` adapter (SPEC section 4.3). `litmus vacuity` and
   `litmus mutate` read a `promptfooconfig.yaml`, mutate its prompt files and
   inline prompts, and run `promptfoo eval` once per mutant. `--adapter auto`
@@ -12,8 +25,8 @@
   values, regexes that match the empty string, constant `javascript` bodies,
   tests with no assertions, tests a do-nothing output passes, and generic
   `llm-rubric` text. No model, no spend.
-- `examples/promptfoo-demo` with real recorded outputs
-  (`examples/promptfoo-demo-recordings`), replayed in CI with no key.
+- `litmus/demo/promptfoo-demo` with real recorded outputs
+  (`litmus/demo/promptfoo-demo-recordings`), replayed in CI with no key.
 - promptfoo options: `--subject GLOB` mutates files the config loads through
   vars (a SKILL.md, a system prompt); `--promptfoo-arg` passes filters such
   as `--filter-first-n` to `promptfoo eval`; `--grader` also replaces each

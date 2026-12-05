@@ -162,4 +162,4 @@ the prompt on that provider, not on the config's own model. Code prompts and
 code-generated tests are not supported.
 
 **Evidence.** SPEC.md section 4.3; `litmus/adapters/promptfoo.py`;
-`tests/test_promptfoo.py`; `examples/promptfoo-demo-recordings`.
+`tests/test_promptfoo.py`; `litmus/demo/promptfoo-demo-recordings`.

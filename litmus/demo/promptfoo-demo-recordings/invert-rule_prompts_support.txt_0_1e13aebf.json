@@ -1,5 +1,5 @@
 {
- "recorded_from": "litmus mutate examples/promptfoo-demo, provider and grader claude-cli haiku",
+ "recorded_from": "litmus mutate litmus/demo/promptfoo-demo, provider and grader claude-cli haiku",
  "results": {
   "results": [
    {

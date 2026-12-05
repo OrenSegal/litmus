@@ -61,6 +61,37 @@ def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-
                max_cost_usd=None, files_glob=getattr(args, "files", None), timeout=getattr(args, "timeout", None))
 
 
+DEMO_DIR = Path(__file__).resolve().parent / "demo"
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    """The no-key quickstart: the free scan and a replayed mutation run on the bundled promptfoo suite."""
+    import tempfile
+
+    from .adapters.promptfoo import PromptfooAdapter
+
+    suite_dir = DEMO_DIR / "promptfoo-demo"
+    print(f"litmus demo: a promptfoo suite for a support bot ({suite_dir})")
+    print("No model is called. Step 2 replays real recorded Claude Haiku outputs.\n")
+    print("1. litmus vacuity (free, offline): assertions that cannot fail")
+    try:
+        suite = PromptfooAdapter().load_suite(suite_dir)
+    except ValueError as exc:
+        return _err(str(exc))
+    print("\n".join("   " + line for line in text_vacuity(analyze(suite))))
+    print("\n2. litmus mutate: break the prompt on purpose, check the suite notices")
+    with tempfile.TemporaryDirectory() as tmp:
+        rep = mutate(PromptfooAdapter(ReplayRunner(DEMO_DIR / "promptfoo-demo-recordings")), suite_dir,
+                     Path(tmp), MutateOptions())
+    lines = text_mutation(rep)
+    start = next(i for i, ln in enumerate(lines) if ln.startswith("mutation score"))
+    print("\n".join("   " + line for line in lines[start:]))
+    print("\nEach SURVIVED line is a prompt change the suite did not notice: a rule no test checks,\n   or a rule the model follows even without it.")
+    print("Your own suite: litmus vacuity promptfooconfig.yaml, then "
+          "litmus mutate promptfooconfig.yaml --dry-run")
+    return EXIT_OK
+
+
 def cmd_operators(args: argparse.Namespace) -> int:
     for name in OPERATORS:
         print(f"{name:<20} {DESCRIPTIONS[name]}")
@@ -215,6 +246,9 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("results", nargs="+")
     a.add_argument("--json", action="store_true")
     a.set_defaults(fn=cmd_audit)
+
+    dm = sub.add_parser("demo", help="no key, no spend: the free scan and a replayed run on a bundled promptfoo suite")
+    dm.set_defaults(fn=cmd_demo)
 
     o = sub.add_parser("operators", help="list mutation operators")
     o.set_defaults(fn=cmd_operators)

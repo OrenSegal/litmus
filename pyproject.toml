@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Oren Segal" }]
-keywords = ["claude-code", "skills", "llm", "eval", "mutation-testing", "prompt-engineering", "ci"]
+keywords = ["promptfoo", "claude-code", "skills", "llm", "eval", "mutation-testing", "prompt-engineering", "ci"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -27,10 +27,10 @@ classifiers = [
     "Topic :: Software Development :: Testing",
     "Typing :: Typed",
 ]
-dependencies = []
+dependencies = ["pyyaml>=6"]  # the promptfoo adapter reads YAML configs
 
 [project.optional-dependencies]
-yaml = ["pyyaml>=6"]   # optional: author cases in YAML instead of JSON
+yaml = []   # kept so `litmus-ci[yaml]` still installs; PyYAML is now a dependency
 dev = ["pytest>=7", "coverage>=7", "ruff>=0.5", "mypy>=1.8", "build>=1"]
 
 [project.urls]
@@ -49,7 +49,7 @@ version = { attr = "litmus.__version__" }
 include = ["litmus*"]
 
 [tool.setuptools.package-data]
-litmus = ["py.typed"]
+litmus = ["py.typed", "demo/*/*", "demo/*/*/*"]
 
 [tool.ruff]
 line-length = 120
