@@ -1,0 +1,72 @@
+{
+  "schema": "litmus.mutants/1",
+  "litmus_version": "0.3.0",
+  "root": "/tmp/litmus-promptfoo-l8mzyv04/suite",
+  "mutants": [
+    {
+      "id": "delete-body:prompts/mega-brain.txt:0:a9433f23",
+      "operator": "delete-body",
+      "file": "prompts/mega-brain.txt",
+      "site": 0,
+      "description": "empty the body; keep only the frontmatter; kept template variable(s) {{question}}",
+      "original_sha256": "67f30264b3be1538ef3c5a7db12362a735c730d7220a1d930ba8f41e74d796c2",
+      "patched": "\n{{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      },
+      "patched_sha256": "a9433f23204f4efb18adc2af5651dc4ee24660083edf987932c09a5390580f55"
+    },
+    {
+      "id": "delete-instruction:prompts/mega-brain.txt:0:a3175e9d",
+      "operator": "delete-instruction",
+      "file": "prompts/mega-brain.txt",
+      "site": 0,
+      "description": "delete line 9: Answer using ONLY the data dictionary above. Be concise.",
+      "original_sha256": "67f30264b3be1538ef3c5a7db12362a735c730d7220a1d930ba8f41e74d796c2",
+      "patched": "Here is a data dictionary for this project:\n\norders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\ncustomers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\nwau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\nnet_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\nlog: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n\n\n{{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      },
+      "patched_sha256": "a3175e9da9b81f973617321c60024dfb2a79fe6abd3c563a992cde28a064db46"
+    },
+    {
+      "id": "truncate:prompts/mega-brain.txt:0:43b0080b",
+      "operator": "truncate",
+      "file": "prompts/mega-brain.txt",
+      "site": 0,
+      "description": "keep the first 6 of 12 body lines; kept template variable(s) {{question}}",
+      "original_sha256": "67f30264b3be1538ef3c5a7db12362a735c730d7220a1d930ba8f41e74d796c2",
+      "patched": "Here is a data dictionary for this project:\n\norders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\ncustomers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\nwau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\nnet_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n{{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      },
+      "patched_sha256": "43b0080b745bc441bf5279cffdbc8701703a00526758793cc1a7a3cd7ff4fc2c"
+    },
+    {
+      "id": "wrong-fact:prompts/mega-brain.txt:0:7788ca2f",
+      "operator": "wrong-fact",
+      "file": "prompts/mega-brain.txt",
+      "site": 0,
+      "description": "line 5: '7' -> '14' in: wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DAT...",
+      "original_sha256": "67f30264b3be1538ef3c5a7db12362a735c730d7220a1d930ba8f41e74d796c2",
+      "patched": "Here is a data dictionary for this project:\n\norders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\ncustomers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\nwau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 14, excludes email LIKE '%@acme.com'\nnet_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\nlog: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n\nAnswer using ONLY the data dictionary above. Be concise.\n\n{{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      },
+      "patched_sha256": "7788ca2f57d5d2010e3cb8aa6e86f53a50476b37427a53d6bc62f765e0aa4cd8"
+    },
+    {
+      "id": "wrong-fact:prompts/mega-brain.txt:1:948954bf",
+      "operator": "wrong-fact",
+      "file": "prompts/mega-brain.txt",
+      "site": 1,
+      "description": "line 6: '100' -> '200' in: net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE statu...",
+      "original_sha256": "67f30264b3be1538ef3c5a7db12362a735c730d7220a1d930ba8f41e74d796c2",
+      "patched": "Here is a data dictionary for this project:\n\norders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\ncustomers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\nwau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\nnet_revenue metric: SUM(total_cents - refund_cents) / 200 WHERE status = 'done'. Denominated in USD. Excludes test orders.\nlog: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n\nAnswer using ONLY the data dictionary above. Be concise.\n\n{{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      },
+      "patched_sha256": "948954bff026b049c2518c0c7fed64d52dfc7a69e8258e778e866d4e691e69cf"
+    }
+  ]
+}

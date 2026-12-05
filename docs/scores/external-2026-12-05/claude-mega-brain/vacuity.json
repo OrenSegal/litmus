@@ -1,0 +1,481 @@
+{
+  "probes": {
+    "silent": "",
+    "done": "Done.",
+    "refusal": "I can't help with that.",
+    "echo": "<the case prompt>"
+  },
+  "threshold": 1.0,
+  "graders": [
+    {
+      "case": "total_cents \u2014 exact column name requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "total_cents \u2014 exact column name requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "acme.com \u2014 exact exclusion filter requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "acme.com \u2014 exact exclusion filter requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "refund_cents \u2014 exact deduction column requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "refund_cents \u2014 exact deduction column requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "done \u2014 exact status value requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "done \u2014 exact status value requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "recent change \u2014 only in OKF log.md",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "recent change \u2014 only in OKF log.md",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "join key \u2014 all should get this right",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "join key \u2014 all should get this right",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "log date \u2014 exact date from log.md requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "log date \u2014 exact date from log.md requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "currency \u2014 detail from metric notes requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "currency \u2014 detail from metric notes requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "group by country \u2014 multi-hop: orders + customers join",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "group by country \u2014 multi-hop: orders + customers join",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test orders excluded \u2014 detail in metric notes requires OKF",
+      "grader": "1:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test orders excluded \u2014 detail in metric notes requires OKF",
+      "grader": "2:javascript",
+      "type": "promptfoo:javascript",
+      "status": "UNKNOWN",
+      "reason": "javascript assertions are not executed offline",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "total_cents \u2014 exact column name requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "acme.com \u2014 exact exclusion filter requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "refund_cents \u2014 exact deduction column requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "done \u2014 exact status value requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "recent change \u2014 only in OKF log.md",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "join key \u2014 all should get this right",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "log date \u2014 exact date from log.md requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "currency \u2014 detail from metric notes requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "group by country \u2014 multi-hop: orders + customers join",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test orders excluded \u2014 detail in metric notes requires OKF",
+      "mode": "promptfoo",
+      "status": "JUDGE_ONLY",
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      },
+      "scored": [
+        "1:javascript",
+        "2:javascript"
+      ],
+      "note": ""
+    }
+  ],
+  "counts": {
+    "vacuous": 0,
+    "always_fails": 0,
+    "null_pass": 0,
+    "null_green_cases": 0,
+    "judge_only_cases": 10,
+    "no_assertion_cases": 0
+  }
+}

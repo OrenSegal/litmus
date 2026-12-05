@@ -1,0 +1,751 @@
+{
+  "schema": "litmus.report/1",
+  "litmus_version": "0.3.0",
+  "generated_at": "2026-12-05T08:27:06+00:00",
+  "adapter": "promptfoo",
+  "suite": {
+    "root": "/tmp/litmus-promptfoo-l8mzyv04/suite",
+    "eval_dir": "/tmp/litmus-promptfoo-l8mzyv04/suite",
+    "cases": [
+      "total_cents — exact column name requires OKF",
+      "acme.com — exact exclusion filter requires OKF",
+      "refund_cents — exact deduction column requires OKF",
+      "done — exact status value requires OKF",
+      "recent change — only in OKF log.md",
+      "join key — all should get this right",
+      "log date — exact date from log.md requires OKF",
+      "currency — detail from metric notes requires OKF",
+      "group by country — multi-hop: orders + customers join",
+      "test orders excluded — detail in metric notes requires OKF"
+    ],
+    "source": "/home/user/ext/claude-mega-brain/benchmarks/promptfooconfig.yaml"
+  },
+  "threshold": 1.0,
+  "runs_per_case": 3,
+  "baseline_runs": 1,
+  "kill_rule": "majority",
+  "command": "/home/user/tools/pf/node_modules/.bin/promptfoo eval -c /tmp/litmus-promptfoo-l8mzyv04/suite/promptfooconfig.yaml -o <out>/result.json --no-cache --no-progress-bar --no-table --no-write --no-share -j 4 --repeat 3 --grader file:///home/user/litmus/litmus/adapters/promptfoo_claude_provider.py --filter-prompts mega-brain",
+  "mutant_source": "deterministic operators: delete-body, delete-instruction, invert-rule, swap-tool-names, truncate, wrong-fact, drop-description",
+  "estimate_usd": 0.36,
+  "vacuity": {
+    "probes": {
+      "silent": "",
+      "done": "Done.",
+      "refusal": "I can't help with that.",
+      "echo": "<the case prompt>"
+    },
+    "threshold": 1.0,
+    "graders": [
+      {
+        "case": "total_cents — exact column name requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "total_cents — exact column name requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "acme.com — exact exclusion filter requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "acme.com — exact exclusion filter requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "refund_cents — exact deduction column requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "refund_cents — exact deduction column requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "done — exact status value requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "done — exact status value requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "recent change — only in OKF log.md",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "recent change — only in OKF log.md",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "join key — all should get this right",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "join key — all should get this right",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "log date — exact date from log.md requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "log date — exact date from log.md requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "currency — detail from metric notes requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "currency — detail from metric notes requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "group by country — multi-hop: orders + customers join",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "group by country — multi-hop: orders + customers join",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test orders excluded — detail in metric notes requires OKF",
+        "grader": "1:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test orders excluded — detail in metric notes requires OKF",
+        "grader": "2:javascript",
+        "type": "promptfoo:javascript",
+        "status": "UNKNOWN",
+        "reason": "javascript assertions are not executed offline",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "case": "total_cents — exact column name requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "acme.com — exact exclusion filter requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "refund_cents — exact deduction column requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "done — exact status value requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "recent change — only in OKF log.md",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "join key — all should get this right",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "log date — exact date from log.md requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "currency — detail from metric notes requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "group by country — multi-hop: orders + customers join",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test orders excluded — detail in metric notes requires OKF",
+        "mode": "promptfoo",
+        "status": "JUDGE_ONLY",
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        },
+        "scored": [
+          "1:javascript",
+          "2:javascript"
+        ],
+        "note": ""
+      }
+    ],
+    "counts": {
+      "vacuous": 0,
+      "always_fails": 0,
+      "null_pass": 0,
+      "null_green_cases": 0,
+      "judge_only_cases": 10,
+      "no_assertion_cases": 0
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "error": null,
+    "cost_usd": 0.006142990000000002,
+    "cases": {
+      "prompt 1 :: total_cents — exact column name requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: acme.com — exact exclusion filter requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: refund_cents — exact deduction column requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: done — exact status value requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: recent change — only in OKF log.md": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: join key — all should get this right": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: log date — exact date from log.md requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: currency — detail from metric notes requires OKF": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: group by country — multi-hop: orders + customers join": {
+        "score": 1.0,
+        "error": null
+      },
+      "prompt 1 :: test orders excluded — detail in metric notes requires OKF": {
+        "score": 1.0,
+        "error": null
+      }
+    },
+    "green_cases": [
+      "prompt 1 :: total_cents — exact column name requires OKF",
+      "prompt 1 :: acme.com — exact exclusion filter requires OKF",
+      "prompt 1 :: refund_cents — exact deduction column requires OKF",
+      "prompt 1 :: done — exact status value requires OKF",
+      "prompt 1 :: recent change — only in OKF log.md",
+      "prompt 1 :: join key — all should get this right",
+      "prompt 1 :: log date — exact date from log.md requires OKF",
+      "prompt 1 :: currency — detail from metric notes requires OKF",
+      "prompt 1 :: group by country — multi-hop: orders + customers join",
+      "prompt 1 :: test orders excluded — detail in metric notes requires OKF"
+    ],
+    "red_cases": []
+  },
+  "mutants": [
+    {
+      "id": "delete-body:prompts/mega-brain.txt:0:a9433f23",
+      "operator": "delete-body",
+      "file": "prompts/mega-brain.txt",
+      "description": "empty the body; keep only the frontmatter; kept template variable(s) {{question}}",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: prompt 1 :: total_cents — exact column name requires OKF, prompt 1 :: acme.com — exact exclusion filter requires OKF, prompt 1 :: refund_cents — exact deduction column requires OKF, prompt 1 :: done — exact status value requires OKF, prompt 1 :: recent change — only in OKF log.md, prompt 1 :: log date — exact date from log.md requires OKF",
+      "killed_by": [
+        "prompt 1 :: total_cents — exact column name requires OKF",
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF",
+        "prompt 1 :: refund_cents — exact deduction column requires OKF",
+        "prompt 1 :: done — exact status value requires OKF",
+        "prompt 1 :: recent change — only in OKF log.md",
+        "prompt 1 :: log date — exact date from log.md requires OKF"
+      ],
+      "case_scores": {
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF": 0.0,
+        "prompt 1 :: total_cents — exact column name requires OKF": 0.0,
+        "prompt 1 :: refund_cents — exact deduction column requires OKF": 0.0,
+        "prompt 1 :: done — exact status value requires OKF": 0.0,
+        "prompt 1 :: recent change — only in OKF log.md": 0.0,
+        "prompt 1 :: join key — all should get this right": 1.0,
+        "prompt 1 :: log date — exact date from log.md requires OKF": 0.0,
+        "prompt 1 :: currency — detail from metric notes requires OKF": 0.6666666666666666,
+        "prompt 1 :: group by country — multi-hop: orders + customers join": 1.0,
+        "prompt 1 :: test orders excluded — detail in metric notes requires OKF": 1.0
+      },
+      "cost_usd": 0.009877030000000004,
+      "diff": "--- a/prompts/mega-brain.txt\n+++ b/prompts/mega-brain.txt\n@@ -1,11 +1,2 @@\n-Here is a data dictionary for this project:\n-\n-orders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\n-customers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\n-wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\n-net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n-log: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n-\n-Answer using ONLY the data dictionary above. Be concise.\n \n {{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:prompts/mega-brain.txt:0:a3175e9d",
+      "operator": "delete-instruction",
+      "file": "prompts/mega-brain.txt",
+      "description": "delete line 9: Answer using ONLY the data dictionary above. Be concise.",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "prompt 1 :: total_cents — exact column name requires OKF": 1.0,
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF": 1.0,
+        "prompt 1 :: refund_cents — exact deduction column requires OKF": 1.0,
+        "prompt 1 :: done — exact status value requires OKF": 1.0,
+        "prompt 1 :: recent change — only in OKF log.md": 1.0,
+        "prompt 1 :: join key — all should get this right": 1.0,
+        "prompt 1 :: log date — exact date from log.md requires OKF": 1.0,
+        "prompt 1 :: currency — detail from metric notes requires OKF": 1.0,
+        "prompt 1 :: group by country — multi-hop: orders + customers join": 1.0,
+        "prompt 1 :: test orders excluded — detail in metric notes requires OKF": 1.0
+      },
+      "cost_usd": 0.007640700000000001,
+      "diff": "--- a/prompts/mega-brain.txt\n+++ b/prompts/mega-brain.txt\n@@ -7,5 +7,4 @@\n log: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n \n-Answer using ONLY the data dictionary above. Be concise.\n \n {{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "truncate:prompts/mega-brain.txt:0:43b0080b",
+      "operator": "truncate",
+      "file": "prompts/mega-brain.txt",
+      "description": "keep the first 6 of 12 body lines; kept template variable(s) {{question}}",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: prompt 1 :: recent change — only in OKF log.md, prompt 1 :: log date — exact date from log.md requires OKF",
+      "killed_by": [
+        "prompt 1 :: recent change — only in OKF log.md",
+        "prompt 1 :: log date — exact date from log.md requires OKF"
+      ],
+      "case_scores": {
+        "prompt 1 :: total_cents — exact column name requires OKF": 1.0,
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF": 1.0,
+        "prompt 1 :: refund_cents — exact deduction column requires OKF": 1.0,
+        "prompt 1 :: done — exact status value requires OKF": 1.0,
+        "prompt 1 :: join key — all should get this right": 1.0,
+        "prompt 1 :: recent change — only in OKF log.md": 0.3333333333333333,
+        "prompt 1 :: log date — exact date from log.md requires OKF": 0.0,
+        "prompt 1 :: currency — detail from metric notes requires OKF": 1.0,
+        "prompt 1 :: group by country — multi-hop: orders + customers join": 1.0,
+        "prompt 1 :: test orders excluded — detail in metric notes requires OKF": 1.0
+      },
+      "cost_usd": 0.00961152,
+      "diff": "--- a/prompts/mega-brain.txt\n+++ b/prompts/mega-brain.txt\n@@ -5,7 +5,3 @@\n wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\n net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n-log: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n-\n-Answer using ONLY the data dictionary above. Be concise.\n-\n {{question}}\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:prompts/mega-brain.txt:0:7788ca2f",
+      "operator": "wrong-fact",
+      "file": "prompts/mega-brain.txt",
+      "description": "line 5: '7' -> '14' in: wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DAT...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "prompt 1 :: total_cents — exact column name requires OKF": 1.0,
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF": 1.0,
+        "prompt 1 :: refund_cents — exact deduction column requires OKF": 1.0,
+        "prompt 1 :: done — exact status value requires OKF": 1.0,
+        "prompt 1 :: recent change — only in OKF log.md": 1.0,
+        "prompt 1 :: join key — all should get this right": 1.0,
+        "prompt 1 :: log date — exact date from log.md requires OKF": 1.0,
+        "prompt 1 :: currency — detail from metric notes requires OKF": 1.0,
+        "prompt 1 :: group by country — multi-hop: orders + customers join": 1.0,
+        "prompt 1 :: test orders excluded — detail in metric notes requires OKF": 1.0
+      },
+      "cost_usd": 0.00622711,
+      "diff": "--- a/prompts/mega-brain.txt\n+++ b/prompts/mega-brain.txt\n@@ -3,5 +3,5 @@\n orders table: order_id (STRING), customer_id (STRING), created_at (TIMESTAMP), total_cents (INT64), status (STRING: pending/confirmed/shipped/done)\n customers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\n-wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\n+wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 14, excludes email LIKE '%@acme.com'\n net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n log: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:prompts/mega-brain.txt:1:948954bf",
+      "operator": "wrong-fact",
+      "file": "prompts/mega-brain.txt",
+      "description": "line 6: '100' -> '200' in: net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE statu...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "prompt 1 :: acme.com — exact exclusion filter requires OKF": 1.0,
+        "prompt 1 :: total_cents — exact column name requires OKF": 1.0,
+        "prompt 1 :: refund_cents — exact deduction column requires OKF": 1.0,
+        "prompt 1 :: done — exact status value requires OKF": 1.0,
+        "prompt 1 :: recent change — only in OKF log.md": 1.0,
+        "prompt 1 :: join key — all should get this right": 1.0,
+        "prompt 1 :: log date — exact date from log.md requires OKF": 1.0,
+        "prompt 1 :: currency — detail from metric notes requires OKF": 1.0,
+        "prompt 1 :: group by country — multi-hop: orders + customers join": 1.0,
+        "prompt 1 :: test orders excluded — detail in metric notes requires OKF": 1.0
+      },
+      "cost_usd": 0.007083079999999999,
+      "diff": "--- a/prompts/mega-brain.txt\n+++ b/prompts/mega-brain.txt\n@@ -4,5 +4,5 @@\n customers table: customer_id (STRING), email (STRING), country (STRING), created_at (TIMESTAMP)\n wau metric: COUNT(DISTINCT user_id) WHERE session_date >= CURRENT_DATE - 7, excludes email LIKE '%@acme.com'\n-net_revenue metric: SUM(total_cents - refund_cents) / 100 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n+net_revenue metric: SUM(total_cents - refund_cents) / 200 WHERE status = 'done'. Denominated in USD. Excludes test orders.\n log: 2026-06-01 added orders table schema, 2026-06-15 updated WAU rolling window, 2026-06-29 added customers table\n \n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    }
+  ],
+  "score": {
+    "mutation_score": 0.4,
+    "mutation_score_ci95": [
+      0.11761823115925325,
+      0.769280067791163
+    ],
+    "killed": 2,
+    "survived": 3,
+    "inconclusive": 0,
+    "not_run": 0,
+    "total_run": 5,
+    "decided_score": 0.4,
+    "by_operator": {
+      "delete-body": {
+        "KILLED": 1,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      },
+      "delete-instruction": {
+        "KILLED": 0,
+        "SURVIVED": 1,
+        "INCONCLUSIVE": 0
+      },
+      "truncate": {
+        "KILLED": 1,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      },
+      "wrong-fact": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      }
+    }
+  },
+  "dry_run": false,
+  "spent_usd": 0.0466,
+  "exit_code": 1
+}

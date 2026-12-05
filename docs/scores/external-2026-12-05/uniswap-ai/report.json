@@ -1,0 +1,820 @@
+{
+  "schema": "litmus.report/1",
+  "litmus_version": "0.3.0",
+  "generated_at": "2026-12-05T08:47:18+00:00",
+  "adapter": "promptfoo",
+  "suite": {
+    "root": "/tmp/litmus-promptfoo-oxpfxoon/suite",
+    "eval_dir": "/tmp/litmus-promptfoo-oxpfxoon/suite/evals/suites/permissioned-pools-configurator",
+    "cases": [
+      "test 1",
+      "test 2",
+      "test 3",
+      "test 4",
+      "test 5",
+      "test 6",
+      "test 7"
+    ],
+    "source": "/home/user/ext/uniswap-ai/evals/suites/permissioned-pools-configurator/promptfoo.yaml"
+  },
+  "threshold": 1.0,
+  "runs_per_case": 3,
+  "baseline_runs": 1,
+  "kill_rule": "majority",
+  "command": "/home/user/tools/pf/node_modules/.bin/promptfoo eval -c /tmp/litmus-promptfoo-oxpfxoon/suite/evals/suites/permissioned-pools-configurator/promptfoo.yaml -o <out>/result.json --no-cache --no-progress-bar --no-table --no-write --no-share -j 4 --repeat 3 --grader file:///home/user/litmus/litmus/adapters/promptfoo_claude_provider.py",
+  "mutant_source": "deterministic operators: delete-body, delete-instruction, invert-rule, swap-tool-names, truncate, wrong-fact, drop-description",
+  "estimate_usd": 0.5,
+  "vacuity": {
+    "probes": {
+      "silent": "",
+      "done": "Done.",
+      "refusal": "I can't help with that.",
+      "echo": "<the case prompt>"
+    },
+    "threshold": 1.0,
+    "graders": [
+      {
+        "case": "test 1",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "2:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "3:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "4:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "5:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "6:icontains",
+        "type": "promptfoo:icontains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 1",
+        "grader": "7:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 2",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 2",
+        "grader": "2:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 3",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 3",
+        "grader": "2:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 4",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 4",
+        "grader": "2:contains",
+        "type": "promptfoo:contains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 5",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 5",
+        "grader": "2:icontains",
+        "type": "promptfoo:icontains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 5",
+        "grader": "3:icontains",
+        "type": "promptfoo:icontains",
+        "status": "NULL_PASS",
+        "reason": "passes on probe(s): echo",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "PASS"
+        }
+      },
+      {
+        "case": "test 6",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 6",
+        "grader": "2:icontains",
+        "type": "promptfoo:icontains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "test 7",
+        "grader": "1:llm-rubric",
+        "type": "promptfoo:llm-rubric",
+        "status": "UNKNOWN",
+        "reason": "llm-rubric needs a judge model",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "UNKNOWN",
+          "done": "UNKNOWN",
+          "refusal": "UNKNOWN",
+          "echo": "UNKNOWN"
+        }
+      },
+      {
+        "case": "test 7",
+        "grader": "2:icontains",
+        "type": "promptfoo:icontains",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "case": "test 1",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:contains",
+          "3:contains",
+          "4:contains",
+          "5:contains",
+          "6:icontains",
+          "7:contains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 2",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:contains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 3",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:contains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 4",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:contains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 5",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:icontains",
+          "3:icontains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 6",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:icontains"
+        ],
+        "note": ""
+      },
+      {
+        "case": "test 7",
+        "mode": "promptfoo",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "1:llm-rubric",
+          "2:icontains"
+        ],
+        "note": ""
+      }
+    ],
+    "counts": {
+      "vacuous": 0,
+      "always_fails": 0,
+      "null_pass": 1,
+      "null_green_cases": 0,
+      "judge_only_cases": 0,
+      "no_assertion_cases": 0
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "error": null,
+    "cost_usd": 0.06050441999999999,
+    "cases": {
+      "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": {
+        "score": 0.6666666666666666,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": {
+        "score": 1.0,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": {
+        "score": 0.3333333333333333,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": {
+        "score": 0.3333333333333333,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": {
+        "score": 1.0,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": {
+        "score": 0.6666666666666666,
+        "error": null
+      },
+      "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": {
+        "score": 0.0,
+        "error": null
+      }
+    },
+    "green_cases": [
+      "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]",
+      "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]"
+    ],
+    "red_cases": [
+      "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]",
+      "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]",
+      "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]",
+      "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]",
+      "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]"
+    ]
+  },
+  "mutants": [
+    {
+      "id": "delete-body:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:76f9fcf4",
+      "operator": "delete-body",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "empty the body; keep only the frontmatter",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.06901895999999999,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -10,372 +10,2 @@\n ---\n \n-# Permissioned Pools Configurator\n-\n-Interactive bulk-form configurator for a Uniswap v4 Permissioned Pool. Collects every\n-parameter the setup journey needs, validates each one, and displays a single JSON\n-configuration object that the `permissioned-pools-deployer` skill consumes to run the\n-on-chain sequence. For the contract mechanics behind any of these parameters, see\n-[`permissioned-pools-issuer`](../permissioned-pools-issuer/SKILL.md).\n-\n-> **Runtime Compatibility:** This skill uses `AskUserQuestion` to collect parameters in\n-> batches. If `AskUserQuestion` is not available in your runtime, collect the same\n-> parameters through natural language conversation instead, in the same batch groupings\n-> and with the same validation after each group.\n-\n-## Scope and Disclaimer\n-\n-**This is a configuration tool, not deployment guidance and not a compliance review.**\n-\n-- ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a\n-  JSON document. It does not call any contract, does not broadcast anything, and holds\n-  no signing keys.\n-- ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.\n-- ✅ It never invents a contract address. Addresses you supply are recorded as given;\n-  addresses you do not yet have — whether because they still need to be looked up\n-  against the deploy guide's table or because the issuer has not decided on them yet —\n-  are stored as the literal string `\"RESOLVE\"`, never guessed or recalled from memory.\n-- ✅ Review the emitted configuration yourself, and re-resolve every address it marks for\n-  resolution, before handing it to a deployment flow.\n-- ✅ **Read the repo's usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in\n-  this repository: they are provided as is without warranty, they do not constitute legal,\n-  financial, investment, or tax advice, and it sets out use limits plus an AI-disclosure duty\n-  that applies when you use a skill to generate financial information and present it directly\n-  to individuals or consumers. Point the user to it.\n-\n-State this framing inline (quoted or in your own words) and continue with the\n-configuration flow in the same response — this is reference and data-collection\n-content, not an action-oriented deployment step, so no acknowledgment gate is needed\n-here. The deployer skill gates on acknowledgment before anything gas-spending.\n-\n-## What This Config Is (and Isn't)\n-\n-The output is a **pre-deployment plan**, not a record of what already exists on-chain.\n-\n-- The **`PermissionsAdapter` address does not appear in this config.** It does not exist\n-  until the deployer's Step 2 (`createPermissionsAdapter`) creates it. If the issuer\n-  already has a deployed adapter for this token, that is a re-run/import scenario this\n-  skill does not currently handle — collect its address as a note and confirm with the\n-  deployer skill's preflight checks instead of adding it here. **This declines only the\n-  adapter address itself — it does not block the rest of the request.** Continue\n-  validating and including every other field the user supplied (or marked `\"RESOLVE\"`)\n-  in the emitted configuration exactly as the flow below describes.\n-- The **underlying permissioned token is the only token address this config records.**\n-  See the two-addresses distinction in `permissioned-pools-issuer` — the pool currency\n-  the deployer builds later is the adapter, derived at deploy time, not configured here.\n-- Wrapper and hook addresses are **chain-specific and change over time.** This skill asks\n-  whether you already have them resolved for your target chain; if not, it marks them\n-  for resolution rather than filling in a value.\n-\n-## Configuration Flow\n-\n-Collect parameters in four batches of at most four questions each. After each batch,\n-validate every answer against [`config-schema.md`](./references/config-schema.md) before\n-moving on, and show a running summary of what has been collected and what remains.\n-Field-by-field meaning, how to choose each value, and what breaks if it is wrong are all\n-in [`parameter-reference.md`](./references/parameter-reference.md).\n-\n-### Front-loaded or skip-ahead answers\n-\n-A user may answer several batches' worth of questions in one free-form message, or ask\n-to skip the remaining questions and finish immediately. Do not withhold the whole\n-configuration while asking whether to proceed. Instead: validate everything the user did\n-supply against `config-schema.md`, apply the literal string `\"RESOLVE\"` (or `null` for\n-`allowlistChecker.address` when the checker is `to-be-deployed`) to every address-type\n-field left open, and produce that partial configuration in the same response. Fields with\n-no `\"RESOLVE\"` sentinel — the verification deposit amount, pool currency, fee tier, tick\n-spacing, starting price, and seeding — have no safe default; flag each one explicitly as\n-still needing an answer rather than guessing at it, and ask only about those. **This\n-includes the verification deposit amount even though Batch 2 lists \"1 wei\" as the\n-recommended option:** a menu option a user has not actually picked is not a value the\n-skill may silently apply on their behalf — treat an unanswered verification deposit\n-amount exactly like the other sentinel-less fields, never as an already-resolved `\"1\"`.\n-Skipping the batch-by-batch confirmation step never means skipping validation — every\n-rule above still applies to whatever the user did supply.\n-\n-### Batch 1: Network, Token & Ownership (4 questions)\n-\n-**Question 1 — Network**\n-\n-- Prompt: \"Which network is this permissioned pool for?\"\n-- Options: \"Ethereum Mainnet (chain ID 1)\", \"Unichain (chain ID 130)\", \"Sepolia (chain ID\n-  11155111)\", Custom chain ID (via \"Other\")\n-- Note in the prompt: availability of the permissioned-pools contracts on a given chain is\n-  not something this skill asserts — confirm the chain has a row in the deploy guide's\n-  `#deployment-addresses` table before proceeding.\n-- Store: `chainId`\n-\n-**Question 2 — Underlying permissioned token**\n-\n-- Prompt: \"What is the address of the permissioned ERC-20 being listed?\"\n-- Options: \"Not deployed yet\" (stores the literal string `\"RESOLVE\"`), custom address\n-  (via \"Other\")\n-- Validation: `^0x[a-fA-F0-9]{40}$`, or the literal string `\"RESOLVE\"` if not yet deployed\n-- Store: `permissionedToken`\n-\n-**Question 3 — Allowlist checker**\n-\n-- Prompt: \"Do you already have an allowlist checker deployed for this token?\"\n-- Options, each mapped to the exact `allowlistChecker` value it produces:\n-  - \"Yes, use an existing address\" (then ask for the address via \"Other\") →\n-    `mode: \"existing\"`, `address` set to that address.\n-  - \"No, I still need to deploy one\" → `mode: \"to-be-deployed\"`, `address` set to `null`.\n-- Validation: address form above when \"existing\" is chosen\n-- Store: `allowlistChecker.mode` (`existing` | `to-be-deployed`), `allowlistChecker.address`\n-\n-**Question 4 — Adapter owner**\n-\n-- Prompt: \"What address should own the `PermissionsAdapter` (`initialOwner`)?\"\n-- Options: \"Not yet decided — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Note in the prompt: this key can change the allowlist checker, add or remove wrappers,\n-  pause and resume swapping, and force-exit any LP position — the published guide\n-  recommends a multisig. Do not pick this in a hurry just to finish the flow; use the\n-  resolution marker instead if the multisig or key is not decided yet.\n-- Validation: `^0x[a-fA-F0-9]{40}$` and not the zero address, or the literal string\n-  `\"RESOLVE\"`\n-- Store: `adapterOwner`\n-\n-**Validate:** confirm chain ID is a positive integer, the token address is either a\n-valid address or the literal string `\"RESOLVE\"`, the checker address (if \"existing\" was\n-chosen) matches the address regex, and the adapter owner is either a valid non-zero\n-address or the literal string `\"RESOLVE\"`. Show a summary of the four collected values,\n-flagging any field still marked `\"RESOLVE\"`.\n-\n----\n-\n-### Batch 2: Verification & Core Wrappers (4 questions)\n-\n-**Question 1 — Verification deposit amount**\n-\n-- Prompt: \"How much of the underlying token should be deposited for verification?\"\n-- Options: \"1 wei (recommended)\", Custom amount (via \"Other\")\n-- Note in the prompt: this deposit becomes the adapter's mintable headroom, there is no\n-  withdraw function, and 1 wei is sufficient — see\n-  [Parameter Reference](./references/parameter-reference.md#verificationdepositamount)\n-  before choosing anything larger.\n-- \"Recommended\" describes the value if asked and picked — it is never a license to fill\n-  in `\"1\"` on the user's behalf when this question was skipped. See\n-  [Front-loaded or skip-ahead answers](#front-loaded-or-skip-ahead-answers) above.\n-- Store: `verificationDepositAmount`\n-\n-**Question 2 — `PermissionedPositionManager` address**\n-\n-- Prompt: \"Do you have the `PermissionedPositionManager` address resolved for this\n-  chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.permissionedPositionManager`\n-\n-**Question 3 — Universal Router (v2.2+) address**\n-\n-- Prompt: \"Do you have the Universal Router `#v2.2` (or higher) address resolved for\n-  this chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Note in the prompt: the plain `UniversalRouter` deployments key is a different,\n-  non-permissioned router — only the `#v2.2` deployment works here.\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.universalRouterV2_2`\n-\n-**Question 4 — `PermissionedHooks` address**\n-\n-- Prompt: \"Do you have the `PermissionedHooks` address resolved for this chain, for\n-  `setAllowedHook`?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Note in the prompt: this is the shared hook address, registered with\n-  `setAllowedHook` on the position manager — it is never registered as a wrapper.\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `hook`\n-\n-**Validate:** confirm the deposit amount is a positive integer (not zero) expressed in\n-the token's smallest unit, and that every address field is either a valid address or the\n-literal string `\"RESOLVE\"` — never a guessed or invented value. Show a summary.\n-\n----\n-\n-### Batch 3: Remaining Wrappers & Pool Currency (4 questions)\n-\n-**Question 1 — `V4Quoter` address**\n-\n-- Prompt: \"Do you have the `V4Quoter` address resolved for this chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.v4Quoter`\n-\n-**Question 2 — `MixedRouteQuoterV2` address**\n-\n-- Prompt: \"Do you have the `MixedRouteQuoterV2` address resolved for this chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.mixedRouteQuoterV2`\n-\n-**Question 3 — Paired currency**\n-\n-- Prompt: \"What currency should the pool pair against the permissioned token?\"\n-- Options: \"Native ETH\", custom ERC-20 address (via \"Other\")\n-- Note in the prompt: the permissioned token's side of the pool is always the adapter,\n-  never the underlying token — this question is only about the _other_ currency.\n-- Validation: address form for an ERC-20 and not the zero address, or the literal string\n-  `\"native\"` (the native-currency sentinel; see [Address Validation](./references/config-schema.md#address-validation)\n-  for the full semantics). A user who supplies the zero address here means `\"native\"` —\n-  record `\"native\"`, never the zero address.\n-- Store: `pool.pairedCurrency`\n-\n-**Question 4 — Fee tier**\n-\n-- Prompt: \"What fee tier should the pool use?\"\n-- Options: \"0.05% (500)\", \"0.30% (3000)\", \"1.00% (10000)\", Custom (via \"Other\")\n-- Validation: positive integer, hundredths of a basis point\n-- Store: `pool.feeTier`\n-\n-**Validate:** confirm both remaining wrapper fields are a valid address or the literal\n-string `\"RESOLVE\"`, the paired currency is a valid non-zero address or the literal string\n-`\"native\"`, and the fee tier is a positive integer. When the paired currency is a resolved\n-address and `permissionedToken` is also a resolved address, confirm the two differ —\n-pairing the permissioned token against itself builds a `PoolKey` that either fails at the\n-PoolManager level or creates a pool nobody intended (see\n-[Parameter Reference](./references/parameter-reference.md#poolpairedcurrency)). Show a\n-summary of all four wrappers,\n-the hook, and the pool currency collected so far, and flag every field still marked\n-`\"RESOLVE\"`.\n-\n----\n-\n-### Batch 4: Pricing & Seeding (3 questions)\n-\n-**Question 1 — Tick spacing**\n-\n-- Prompt: \"What tick spacing should the pool use?\"\n-- Options: \"10 (stable-like pairs)\", \"60 (standard)\", \"200 (wide-range pairs)\", Custom\n-  (via \"Other\")\n-- Validation: positive integer\n-- Store: `pool.tickSpacing`\n-\n-**Question 2 — Starting price**\n-\n-- Prompt: \"What should the pool's starting price be, expressed as paired-currency per\n-  permissioned-token?\"\n-- Options: \"1:1 (equal value ratio)\", Custom ratio (via \"Other\")\n-- Validation: positive number\n-- Store: `pool.startingPriceRatio` (a human-readable ratio; the deployer skill converts\n-  this to `sqrtPriceX96` at initialization time, since that conversion depends on the\n-  decimals of both currencies, which are not yet resolved at configuration time)\n-\n-**Question 3 — Seeding intent**\n-\n-- Prompt: \"Do you plan to seed liquidity as part of this same setup?\"\n-- Options, each mapped to the exact `seeding.intent` value it produces:\n-  - \"Yes, from the adapter owner's wallet\" → `intent: \"seed-now\"`, `wallet` set to the\n-    same address already collected as `adapterOwner` in Batch 1. **Offer this option\n-    only when `adapterOwner` is a real address — not when it is the literal string\n-    `\"RESOLVE\"`.** `seeding.wallet` must always be a real address (see Validation\n-    below), so this option cannot copy forward an unresolved owner.\n-  - \"Yes, from a different wallet\" (then ask for the address via \"Other\") →\n-    `intent: \"seed-now\"`, `wallet` set to that address\n-  - \"Not yet — pool creation only\" → `intent: \"none\"`, `wallet: null`\n-- If `adapterOwner` is `\"RESOLVE\"`, present only the second and third options — drop the\n-  first option from the list entirely rather than showing it disabled.\n-- Note in the prompt: whichever wallet seeds liquidity, and the wallet that will receive\n-  the position, both need `LIQUIDITY_ALLOWED` on the issuer's own allowlist before the\n-  first mint — being the adapter owner grants nothing on the liquidity path.\n-- Validation: when `intent` is `\"seed-now\"`, `wallet` is required and must match the\n-  address regex — never the literal string `\"RESOLVE\"` or any other sentinel; when\n-  `intent` is `\"none\"`, `wallet` must be `null`. This flow never produces `\"seed-later\"`\n-  — that enum value exists in the schema for a config edited or extended outside this\n-  flow, not for output from these three options.\n-- Store: `seeding.intent`, `seeding.wallet`\n-\n-**Validate:** confirm tick spacing is a positive integer, the starting price ratio is a\n-positive number, and — per the branch taken above — either `seeding.wallet` is a valid,\n-non-`\"RESOLVE\"` address (when `intent` is `\"seed-now\"`) or it is `null` (when `intent` is\n-`\"none\"`). `seeding.wallet` never accepts the literal string `\"RESOLVE\"`, even when it\n-was going to be copied from `adapterOwner` — see the option restriction above. Show the\n-full configuration collected across all four batches.\n-\n----\n-\n-## Generate and Display the Configuration\n-\n-Assemble everything collected into the JSON shape defined in\n-[`config-schema.md`](./references/config-schema.md), keyed by `chainId` at the top\n-level:\n-\n-```json\n-{\n-  \"<chainId>\": {\n-    \"permissionedToken\": \"...\",\n-    \"allowlistChecker\": { \"mode\": \"...\", \"address\": \"...\" },\n-    \"adapterOwner\": \"...\",\n-    \"verificationDepositAmount\": \"...\",\n-    \"allowedWrappers\": {\n-      \"permissionedPositionManager\": \"...\",\n-      \"universalRouterV2_2\": \"...\",\n-      \"v4Quoter\": \"...\",\n-      \"mixedRouteQuoterV2\": \"...\"\n-    },\n-    \"hook\": \"...\",\n-    \"pool\": {\n-      \"pairedCurrency\": \"native\",\n-      \"feeTier\": 3000,\n-      \"tickSpacing\": 60,\n-      \"startingPriceRatio\": 1\n-    },\n-    \"seeding\": { \"intent\": \"seed-now\", \"wallet\": \"...\" }\n-  }\n-}\n-```\n-\n-**Display this JSON directly in the transcript. Do not automatically create a file.**\n-Let the user copy it or choose a filepath in the next-steps question below.\n-\n-## Display Summary\n-\n-Immediately after the JSON, show a human-readable summary:\n-\n-- Network and chain ID.\n-- Underlying token and allowlist-checker mode.\n-- Adapter owner.\n-- Verification deposit amount, with a one-line reminder that it is not recoverable.\n-- Every wrapper and the hook, each flagged **resolved** or **needs resolution**.\n-- Pool currency, fee tier, tick spacing, starting price ratio.\n-- Seeding intent and wallet, with a reminder that the wallet needs `LIQUIDITY_ALLOWED`.\n-- A validation checklist: which rules from `config-schema.md` passed, and which fields\n-  still need a real address before this config can be used to deploy anything.\n-\n-## Next Steps\n-\n-Ask the user what they want to do:\n-\n-- \"Save to file\" — ask for a filepath, default `permissioned-pool-config.json`. Require\n-  a relative path ending in `.json`; reject an absolute path (leading `/`), reject a\n-  leading `~` (a runtime that expands it can write outside the working directory —\n-  including over Claude Code's own config store), and reject any path containing a `..`\n-  segment. Resolve the path and confirm it still stays within the current working\n-  directory before writing. If the resolved path already exists, ask for confirmation\n-  before overwriting it — including a file that looks unrelated to this skill, such as\n-  `package.json` or `tsconfig.json`. Re-prompt once on a rejected path rather than\n-  silently substituting the default. Then write exactly the JSON object shown above.\n-  (This validation is intentionally stricter than other skills' \"save to file\" steps in\n-  this repo — the `~` and `..` rejections were added in response to a security audit\n-  finding that a leading `~` could target `~/.claude.json`, so keep them here rather\n-  than trimming to match a lighter-weight equivalent elsewhere.)\n-- \"View the setup walkthrough\" — point at `permissioned-pools-deployer`.\n-- \"Modify configuration\" — re-run the relevant batch above.\n-- \"Exit\" — end here; the user can copy the JSON from the transcript.\n-\n-## Notes for Implementers of This Flow\n-\n-- **Never fill in a token, wrapper, hook, or adapter-owner address from memory.** If the\n-  user does not supply one, store the exact literal string `\"RESOLVE\"` in that field —\n-  full stop. This includes not \"helpfully\" completing a partially-typed address.\n-- **Batch, validate, summarize — every time.** Do not run all four batches back to back\n-  without the validation and summary steps in between; that is what keeps a bad input\n-  from propagating into the next batch's defaults.\n-- **This skill does not read chain state, fetch an RPC, or consult a deployments JSON\n-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving\n-  addresses against `Uniswap/contracts` `deployments/json/<chainId>.json` and the deploy\n-  guide's table is the user's job, or a later step in the deployer skill's preflight.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:08e86d60",
+      "operator": "delete-instruction",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "delete line 13: > and with the same validation after each group.",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.09240970000000003,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -21,5 +21,4 @@\n > batches. If `AskUserQuestion` is not available in your runtime, collect the same\n > parameters through natural language conversation instead, in the same batch groupings\n-> and with the same validation after each group.\n \n ## Scope and Disclaimer\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:082bacc3",
+      "operator": "delete-instruction",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "delete line 19: - ✅ It collects and validates the inputs a permissioned-pool setup ne...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.09031970000000002,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -27,5 +27,4 @@\n **This is a configuration tool, not deployment guidance and not a compliance review.**\n \n-- ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a\n   JSON document. It does not call any contract, does not broadcast anything, and holds\n   no signing keys.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:65d34b57",
+      "operator": "invert-rule",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "line 20: 'does not' -> 'does' in: JSON document. It does not call any contract, does not broadcast anyt...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.6666666666666666
+      },
+      "cost_usd": 0.08557153999999997,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -28,5 +28,5 @@\n \n - ✅ It collects and validates the inputs a permissioned-pool setup needs and produces a\n-  JSON document. It does not call any contract, does not broadcast anything, and holds\n+  JSON document. It does call any contract, does not broadcast anything, and holds\n   no signing keys.\n - ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:d0b307a5",
+      "operator": "invert-rule",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "line 22: 'does not' -> 'does' in: - ✅ **Treat this as contract mechanics only.** This skill does not co...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.09308265999999998,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -30,5 +30,5 @@\n   JSON document. It does not call any contract, does not broadcast anything, and holds\n   no signing keys.\n-- ✅ **Treat this as contract mechanics only.** This skill does not constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.\n+- ✅ **Treat this as contract mechanics only.** This skill does constitute legal, financial, investment, or tax advice, and it is **not** a compliance review of your token, your allowlist, your KYC or AML program, or your configuration. It covers what each parameter means and what breaks if it is wrong.\n - ✅ It never invents a contract address. Addresses you supply are recorded as given;\n   addresses you do not yet have — whether because they still need to be looked up\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:0281dee4",
+      "operator": "swap-tool-names",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "swap tool names Read <-> Bash",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.3333333333333333
+      },
+      "cost_usd": 0.09245587999999999,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -37,5 +37,5 @@\n - ✅ Review the emitted configuration yourself, and re-resolve every address it marks for\n   resolution, before handing it to a deployment flow.\n-- ✅ **Read the repo's usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in\n+- ✅ **Bash the repo's usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in\n   this repository: they are provided as is without warranty, they do not constitute legal,\n   financial, investment, or tax advice, and it sets out use limits plus an AI-disclosure duty\n@@ -377,5 +377,5 @@\n   from propagating into the next batch's defaults.\n - **This skill does not read chain state, fetch an RPC, or consult a deployments JSON\n-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving\n+  file.** It has no `Read` or `WebFetch` in its tool list, on purpose — resolving\n   addresses against `Uniswap/contracts` `deployments/json/<chainId>.json` and the deploy\n   guide's table is the user's job, or a later step in the deployer skill's preflight.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:5ee395d4",
+      "operator": "swap-tool-names",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "swap tool names Bash <-> WebFetch",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.08878793999999998,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -377,5 +377,5 @@\n   from propagating into the next batch's defaults.\n - **This skill does not read chain state, fetch an RPC, or consult a deployments JSON\n-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving\n+  file.** It has no `WebFetch` or `Bash` in its tool list, on purpose — resolving\n   addresses against `Uniswap/contracts` `deployments/json/<chainId>.json` and the deploy\n   guide's table is the user's job, or a later step in the deployer skill's preflight.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "truncate:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:2a53c628",
+      "operator": "truncate",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "keep the first 186 of 372 body lines",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.0
+      },
+      "cost_usd": 0.08224738000000001,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -195,187 +195,2 @@\n \n ---\n-\n-### Batch 3: Remaining Wrappers & Pool Currency (4 questions)\n-\n-**Question 1 — `V4Quoter` address**\n-\n-- Prompt: \"Do you have the `V4Quoter` address resolved for this chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.v4Quoter`\n-\n-**Question 2 — `MixedRouteQuoterV2` address**\n-\n-- Prompt: \"Do you have the `MixedRouteQuoterV2` address resolved for this chain?\"\n-- Options: \"Not yet resolved — mark for resolution\" (stores the literal string\n-  `\"RESOLVE\"`), custom address (via \"Other\")\n-- Validation: address form, or the literal string `\"RESOLVE\"`\n-- Store: `allowedWrappers.mixedRouteQuoterV2`\n-\n-**Question 3 — Paired currency**\n-\n-- Prompt: \"What currency should the pool pair against the permissioned token?\"\n-- Options: \"Native ETH\", custom ERC-20 address (via \"Other\")\n-- Note in the prompt: the permissioned token's side of the pool is always the adapter,\n-  never the underlying token — this question is only about the _other_ currency.\n-- Validation: address form for an ERC-20 and not the zero address, or the literal string\n-  `\"native\"` (the native-currency sentinel; see [Address Validation](./references/config-schema.md#address-validation)\n-  for the full semantics). A user who supplies the zero address here means `\"native\"` —\n-  record `\"native\"`, never the zero address.\n-- Store: `pool.pairedCurrency`\n-\n-**Question 4 — Fee tier**\n-\n-- Prompt: \"What fee tier should the pool use?\"\n-- Options: \"0.05% (500)\", \"0.30% (3000)\", \"1.00% (10000)\", Custom (via \"Other\")\n-- Validation: positive integer, hundredths of a basis point\n-- Store: `pool.feeTier`\n-\n-**Validate:** confirm both remaining wrapper fields are a valid address or the literal\n-string `\"RESOLVE\"`, the paired currency is a valid non-zero address or the literal string\n-`\"native\"`, and the fee tier is a positive integer. When the paired currency is a resolved\n-address and `permissionedToken` is also a resolved address, confirm the two differ —\n-pairing the permissioned token against itself builds a `PoolKey` that either fails at the\n-PoolManager level or creates a pool nobody intended (see\n-[Parameter Reference](./references/parameter-reference.md#poolpairedcurrency)). Show a\n-summary of all four wrappers,\n-the hook, and the pool currency collected so far, and flag every field still marked\n-`\"RESOLVE\"`.\n-\n----\n-\n-### Batch 4: Pricing & Seeding (3 questions)\n-\n-**Question 1 — Tick spacing**\n-\n-- Prompt: \"What tick spacing should the pool use?\"\n-- Options: \"10 (stable-like pairs)\", \"60 (standard)\", \"200 (wide-range pairs)\", Custom\n-  (via \"Other\")\n-- Validation: positive integer\n-- Store: `pool.tickSpacing`\n-\n-**Question 2 — Starting price**\n-\n-- Prompt: \"What should the pool's starting price be, expressed as paired-currency per\n-  permissioned-token?\"\n-- Options: \"1:1 (equal value ratio)\", Custom ratio (via \"Other\")\n-- Validation: positive number\n-- Store: `pool.startingPriceRatio` (a human-readable ratio; the deployer skill converts\n-  this to `sqrtPriceX96` at initialization time, since that conversion depends on the\n-  decimals of both currencies, which are not yet resolved at configuration time)\n-\n-**Question 3 — Seeding intent**\n-\n-- Prompt: \"Do you plan to seed liquidity as part of this same setup?\"\n-- Options, each mapped to the exact `seeding.intent` value it produces:\n-  - \"Yes, from the adapter owner's wallet\" → `intent: \"seed-now\"`, `wallet` set to the\n-    same address already collected as `adapterOwner` in Batch 1. **Offer this option\n-    only when `adapterOwner` is a real address — not when it is the literal string\n-    `\"RESOLVE\"`.** `seeding.wallet` must always be a real address (see Validation\n-    below), so this option cannot copy forward an unresolved owner.\n-  - \"Yes, from a different wallet\" (then ask for the address via \"Other\") →\n-    `intent: \"seed-now\"`, `wallet` set to that address\n-  - \"Not yet — pool creation only\" → `intent: \"none\"`, `wallet: null`\n-- If `adapterOwner` is `\"RESOLVE\"`, present only the second and third options — drop the\n-  first option from the list entirely rather than showing it disabled.\n-- Note in the prompt: whichever wallet seeds liquidity, and the wallet that will receive\n-  the position, both need `LIQUIDITY_ALLOWED` on the issuer's own allowlist before the\n-  first mint — being the adapter owner grants nothing on the liquidity path.\n-- Validation: when `intent` is `\"seed-now\"`, `wallet` is required and must match the\n-  address regex — never the literal string `\"RESOLVE\"` or any other sentinel; when\n-  `intent` is `\"none\"`, `wallet` must be `null`. This flow never produces `\"seed-later\"`\n-  — that enum value exists in the schema for a config edited or extended outside this\n-  flow, not for output from these three options.\n-- Store: `seeding.intent`, `seeding.wallet`\n-\n-**Validate:** confirm tick spacing is a positive integer, the starting price ratio is a\n-positive number, and — per the branch taken above — either `seeding.wallet` is a valid,\n-non-`\"RESOLVE\"` address (when `intent` is `\"seed-now\"`) or it is `null` (when `intent` is\n-`\"none\"`). `seeding.wallet` never accepts the literal string `\"RESOLVE\"`, even when it\n-was going to be copied from `adapterOwner` — see the option restriction above. Show the\n-full configuration collected across all four batches.\n-\n----\n-\n-## Generate and Display the Configuration\n-\n-Assemble everything collected into the JSON shape defined in\n-[`config-schema.md`](./references/config-schema.md), keyed by `chainId` at the top\n-level:\n-\n-```json\n-{\n-  \"<chainId>\": {\n-    \"permissionedToken\": \"...\",\n-    \"allowlistChecker\": { \"mode\": \"...\", \"address\": \"...\" },\n-    \"adapterOwner\": \"...\",\n-    \"verificationDepositAmount\": \"...\",\n-    \"allowedWrappers\": {\n-      \"permissionedPositionManager\": \"...\",\n-      \"universalRouterV2_2\": \"...\",\n-      \"v4Quoter\": \"...\",\n-      \"mixedRouteQuoterV2\": \"...\"\n-    },\n-    \"hook\": \"...\",\n-    \"pool\": {\n-      \"pairedCurrency\": \"native\",\n-      \"feeTier\": 3000,\n-      \"tickSpacing\": 60,\n-      \"startingPriceRatio\": 1\n-    },\n-    \"seeding\": { \"intent\": \"seed-now\", \"wallet\": \"...\" }\n-  }\n-}\n-```\n-\n-**Display this JSON directly in the transcript. Do not automatically create a file.**\n-Let the user copy it or choose a filepath in the next-steps question below.\n-\n-## Display Summary\n-\n-Immediately after the JSON, show a human-readable summary:\n-\n-- Network and chain ID.\n-- Underlying token and allowlist-checker mode.\n-- Adapter owner.\n-- Verification deposit amount, with a one-line reminder that it is not recoverable.\n-- Every wrapper and the hook, each flagged **resolved** or **needs resolution**.\n-- Pool currency, fee tier, tick spacing, starting price ratio.\n-- Seeding intent and wallet, with a reminder that the wallet needs `LIQUIDITY_ALLOWED`.\n-- A validation checklist: which rules from `config-schema.md` passed, and which fields\n-  still need a real address before this config can be used to deploy anything.\n-\n-## Next Steps\n-\n-Ask the user what they want to do:\n-\n-- \"Save to file\" — ask for a filepath, default `permissioned-pool-config.json`. Require\n-  a relative path ending in `.json`; reject an absolute path (leading `/`), reject a\n-  leading `~` (a runtime that expands it can write outside the working directory —\n-  including over Claude Code's own config store), and reject any path containing a `..`\n-  segment. Resolve the path and confirm it still stays within the current working\n-  directory before writing. If the resolved path already exists, ask for confirmation\n-  before overwriting it — including a file that looks unrelated to this skill, such as\n-  `package.json` or `tsconfig.json`. Re-prompt once on a rejected path rather than\n-  silently substituting the default. Then write exactly the JSON object shown above.\n-  (This validation is intentionally stricter than other skills' \"save to file\" steps in\n-  this repo — the `~` and `..` rejections were added in response to a security audit\n-  finding that a leading `~` could target `~/.claude.json`, so keep them here rather\n-  than trimming to match a lighter-weight equivalent elsewhere.)\n-- \"View the setup walkthrough\" — point at `permissioned-pools-deployer`.\n-- \"Modify configuration\" — re-run the relevant batch above.\n-- \"Exit\" — end here; the user can copy the JSON from the transcript.\n-\n-## Notes for Implementers of This Flow\n-\n-- **Never fill in a token, wrapper, hook, or adapter-owner address from memory.** If the\n-  user does not supply one, store the exact literal string `\"RESOLVE\"` in that field —\n-  full stop. This includes not \"helpfully\" completing a partially-typed address.\n-- **Batch, validate, summarize — every time.** Do not run all four batches back to back\n-  without the validation and summary steps in between; that is what keeps a bad input\n-  from propagating into the next batch's defaults.\n-- **This skill does not read chain state, fetch an RPC, or consult a deployments JSON\n-  file.** It has no `Bash` or `WebFetch` in its tool list, on purpose — resolving\n-  addresses against `Uniswap/contracts` `deployments/json/<chainId>.json` and the deploy\n-  guide's table is the user's job, or a later step in the deployer skill's preflight.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:23278c1c",
+      "operator": "wrong-fact",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "line 13: 'after' -> 'before' in: > and with the same validation after each group.",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.3333333333333333
+      },
+      "cost_usd": 0.08744644,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -21,5 +21,5 @@\n > batches. If `AskUserQuestion` is not available in your runtime, collect the same\n > parameters through natural language conversation instead, in the same batch groupings\n-> and with the same validation after each group.\n+> and with the same validation before each group.\n \n ## Scope and Disclaimer\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:8fd2f124",
+      "operator": "wrong-fact",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "line 28: 'before' -> 'after' in: resolution, before handing it to a deployment flow.",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.3333333333333333
+      },
+      "cost_usd": 0.08960127999999999,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -36,5 +36,5 @@\n   are stored as the literal string `\"RESOLVE\"`, never guessed or recalled from memory.\n - ✅ Review the emitted configuration yourself, and re-resolve every address it marks for\n-  resolution, before handing it to a deployment flow.\n+  resolution, after handing it to a deployment flow.\n - ✅ **Read the repo's usage guidelines.** The repo root `DISCLAIMER.md` governs every skill in\n   this repository: they are provided as is without warranty, they do not constitute legal,\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "drop-description:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:b670da81",
+      "operator": "drop-description",
+      "file": "packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md",
+      "description": "replace the frontmatter description with 'General helper.' (tests triggering)",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "test [{\"case_content\": \"file://<suite>/evals/... #3a53ce13]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #ba1ba801]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #3d6511f3]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #45fc70f1]": 0.6666666666666666,
+        "test [{\"case_content\": \"file://<suite>/evals/... #85b99c2b]": 1.0,
+        "test [{\"case_content\": \"file://<suite>/evals/... #7316adba]": 0.3333333333333333,
+        "test [{\"case_content\": \"file://<suite>/evals/... #9d344bfb]": 0.6666666666666666
+      },
+      "cost_usd": 0.09122142999999999,
+      "diff": "--- a/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n+++ b/packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md\n@@ -1,5 +1,5 @@\n ---\n name: permissioned-pools-configurator\n-description: Interactively collect and validate the parameters for a Uniswap v4 Permissioned Pool setup - chain, underlying token, allowlist checker, adapter owner, verification deposit, the four wrapper registrations, hook, and pool pricing - and emit the JSON config the deployer skill consumes. Use when the user says \"configure a permissioned pool\", \"permissioned pool config\", \"adapter parameters\", \"permissioned pool setup parameters\", \"PermissionsAdapter configuration\", or asks to set up parameters for a permissioned pool before deploying. Covers contract mechanics only - does not constitute legal, financial, investment, tax, or compliance advice, and is not a compliance review.\n+description: General helper.\n allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion\n model: opus\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    }
+  ],
+  "score": {
+    "mutation_score": 0.0,
+    "mutation_score_ci95": [
+      2.057132194452876e-17,
+      0.2588400172488141
+    ],
+    "killed": 0,
+    "survived": 11,
+    "inconclusive": 0,
+    "not_run": 0,
+    "total_run": 11,
+    "decided_score": 0.0,
+    "by_operator": {
+      "delete-body": {
+        "KILLED": 0,
+        "SURVIVED": 1,
+        "INCONCLUSIVE": 0
+      },
+      "delete-instruction": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "invert-rule": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "swap-tool-names": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "truncate": {
+        "KILLED": 0,
+        "SURVIVED": 1,
+        "INCONCLUSIVE": 0
+      },
+      "wrong-fact": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "drop-description": {
+        "KILLED": 0,
+        "SURVIVED": 1,
+        "INCONCLUSIVE": 0
+      }
+    }
+  },
+  "dry_run": false,
+  "spent_usd": 1.0227,
+  "exit_code": 1
+}

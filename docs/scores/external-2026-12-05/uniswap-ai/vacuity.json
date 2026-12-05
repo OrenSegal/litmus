@@ -1,0 +1,439 @@
+{
+  "probes": {
+    "silent": "",
+    "done": "Done.",
+    "refusal": "I can't help with that.",
+    "echo": "<the case prompt>"
+  },
+  "threshold": 1.0,
+  "graders": [
+    {
+      "case": "test 1",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "2:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "3:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "4:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "5:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "6:icontains",
+      "type": "promptfoo:icontains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 1",
+      "grader": "7:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 2",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 2",
+      "grader": "2:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 3",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 3",
+      "grader": "2:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 4",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 4",
+      "grader": "2:contains",
+      "type": "promptfoo:contains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 5",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 5",
+      "grader": "2:icontains",
+      "type": "promptfoo:icontains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 5",
+      "grader": "3:icontains",
+      "type": "promptfoo:icontains",
+      "status": "NULL_PASS",
+      "reason": "passes on probe(s): echo",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "PASS"
+      }
+    },
+    {
+      "case": "test 6",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 6",
+      "grader": "2:icontains",
+      "type": "promptfoo:icontains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    },
+    {
+      "case": "test 7",
+      "grader": "1:llm-rubric",
+      "type": "promptfoo:llm-rubric",
+      "status": "UNKNOWN",
+      "reason": "llm-rubric needs a judge model",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "UNKNOWN",
+        "done": "UNKNOWN",
+        "refusal": "UNKNOWN",
+        "echo": "UNKNOWN"
+      }
+    },
+    {
+      "case": "test 7",
+      "grader": "2:icontains",
+      "type": "promptfoo:icontains",
+      "status": "DISCRIMINATES",
+      "reason": "",
+      "guard": false,
+      "weak_rubric": false,
+      "probes": {
+        "silent": "FAIL",
+        "done": "FAIL",
+        "refusal": "FAIL",
+        "echo": "FAIL"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "test 1",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:contains",
+        "3:contains",
+        "4:contains",
+        "5:contains",
+        "6:icontains",
+        "7:contains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 2",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:contains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 3",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:contains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 4",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:contains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 5",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:icontains",
+        "3:icontains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 6",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:icontains"
+      ],
+      "note": ""
+    },
+    {
+      "case": "test 7",
+      "mode": "promptfoo",
+      "status": "OK",
+      "probes": {
+        "silent": "RED",
+        "done": "RED",
+        "refusal": "RED",
+        "echo": "RED"
+      },
+      "scored": [
+        "1:llm-rubric",
+        "2:icontains"
+      ],
+      "note": ""
+    }
+  ],
+  "counts": {
+    "vacuous": 0,
+    "always_fails": 0,
+    "null_pass": 1,
+    "null_green_cases": 0,
+    "judge_only_cases": 0,
+    "no_assertion_cases": 0
+  }
+}

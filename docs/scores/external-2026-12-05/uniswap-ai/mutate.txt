@@ -1,0 +1,16 @@
+vacuity: 0 vacuous, 0 always-fail, 1 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+  NULL_PASS     test 5/3:icontains (promptfoo:icontains): passes on probe(s): echo
+baseline: ok; green cases: test [{"case_content": "file://<suite>/evals/... #3a53ce13], test [{"case_content": "file://<suite>/evals/... #85b99c2b]
+warning: not green on every baseline run, cannot show a kill: test [{"case_content": "file://<suite>/evals/... #ba1ba801], test [{"case_content": "file://<suite>/evals/... #3d6511f3], test [{"case_content": "file://<suite>/evals/... #45fc70f1], test [{"case_content": "file://<suite>/evals/... #7316adba], test [{"case_content": "file://<suite>/evals/... #9d344bfb]
+mutation score: 0% [95% Wilson interval 0% to 26%] (0 killed / 11 run; 11 survived, 0 inconclusive, 0 not run)
+  SURVIVED     delete-body:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:76f9fcf4: empty the body; keep only the frontmatter
+  SURVIVED     delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:08e86d60: delete line 13: > and with the same validation after each group.
+  SURVIVED     delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:082bacc3: delete line 19: - ✅ It collects and validates the inputs a permissioned-pool setup ne...
+  SURVIVED     invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:65d34b57: line 20: 'does not' -> 'does' in: JSON document. It does not call any contract, does not broadcast anyt...
+  SURVIVED     invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:d0b307a5: line 22: 'does not' -> 'does' in: - ✅ **Treat this as contract mechanics only.** This skill does not co...
+  SURVIVED     swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:0281dee4: swap tool names Read <-> Bash
+  SURVIVED     swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:5ee395d4: swap tool names Bash <-> WebFetch
+  SURVIVED     truncate:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:2a53c628: keep the first 186 of 372 body lines
+  SURVIVED     wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:23278c1c: line 13: 'after' -> 'before' in: > and with the same validation after each group.
+  SURVIVED     wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:8fd2f124: line 28: 'before' -> 'after' in: resolution, before handing it to a deployment flow.
+  SURVIVED     drop-description:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:b670da81: replace the frontmatter description with 'General helper.' (tests triggering)

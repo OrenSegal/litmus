@@ -40,6 +40,7 @@ import atexit
 import csv
 import fnmatch
 import glob as _glob
+import hashlib
 import itertools
 import json
 import os
@@ -293,6 +294,7 @@ class PromptfooAdapter:
         self.multi_prompt = False
         self.multi_provider = False
         self.case_keys: Dict[Tuple[str, str], str] = {}
+        self._roots: List[str] = []
 
     # ---- providers ---------------------------------------------------------
 
@@ -617,6 +619,7 @@ class PromptfooAdapter:
             doc = json.loads(out_json.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             return SuiteRun(ok=False, error=f"result is not JSON: {exc}")
+        self._roots = sorted({str(workdir), str(workdir.resolve())}, key=len, reverse=True)
         run = parse_promptfoo_result(doc, res.returncode, self.case_name)
         ledger_cost = _ledger_cost(ledger)
         if ledger_cost is not None:
@@ -628,9 +631,16 @@ class PromptfooAdapter:
         desc = str(tc.get("description") or "")
         raw_vars = row.get("vars") if isinstance(row.get("vars"), dict) else tc.get("vars")
         variables: Dict[str, Any] = raw_vars if isinstance(raw_vars, dict) else {}
-        name = self.case_keys.get((desc, _canon(variables)))
+        canon = _canon(variables)
+        name = self.case_keys.get((desc, canon))
         if name is None:
-            name = (desc or "test") + f" [{_short(_canon(variables), 40)}]"
+            # promptfoo can rewrite file:// vars to absolute paths in the staged copy. Strip the
+            # staging root so that the key is the same in the baseline and in every mutant run,
+            # and add a hash of the full vars so that tests with a long shared prefix stay apart.
+            for root in self._roots:
+                canon = canon.replace(root, "<suite>")
+            digest = hashlib.sha1(canon.encode("utf-8")).hexdigest()[:8]
+            name = (desc or "test") + f" [{_short(canon, 40)} #{digest}]"
         if self.multi_prompt:
             name = f"prompt {int(row.get('promptIdx', 0)) + 1} :: {name}"
         if self.multi_provider:
