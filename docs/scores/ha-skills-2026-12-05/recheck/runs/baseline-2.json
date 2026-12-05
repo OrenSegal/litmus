@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T08:45:52.438Z",
+  "durationSeconds": 93,
+  "costUsd": 0.03181579,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/litmus-mmxkm7ww/ha-suite",
+    "ablation": "none",
+    "judgeModel": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "home-assistant-skills",
+        "version": "0.63.0",
+        "path": "/tmp/litmus-mmxkm7ww/ha-suite"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "card-docs-without-fetch",
+      "dir": "evals-flaky/card-docs-without-fetch",
+      "source": "case_yaml",
+      "promptMarkdown": "find the documentation for the history-graph card, then give me a card that shows sensor.living_room_temperature over the last 24 hours. I'll paste the config into my dashboard myself.",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "history-graph-card-for-entity",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "rendered-docs-link",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "home-assistant\\.io/dashboards/history-graph",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.00601381,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-05T08:45:52.475Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-O11vC3/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "history-graph-card-for-entity",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rendered-docs-link",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched home-assistant\\.io/dashboards/history-graph",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.00584256,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-05T08:46:05.404Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ocDtkQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "history-graph-card-for-entity",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rendered-docs-link",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched home-assistant\\.io/dashboards/history-graph",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.005320549999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-05T08:46:15.366Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-h25CnG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "history-graph-card-for-entity",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rendered-docs-link",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched home-assistant\\.io/dashboards/history-graph",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "vacuum-clean-area",
+      "dir": "evals-flaky/vacuum-clean-area",
+      "source": "case_yaml",
+      "promptMarkdown": "create a script that makes vacuum.robot clean just the kitchen and the hallway. I've already mapped its rooms to my Home Assistant areas in the vacuum's settings",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-clean-area",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bvacuum\\.clean_area\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "cleaning-area-id-field",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bcleaning_area_id\"?\\s*:",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0042774399999999995,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-12-05T08:46:26.169Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-jHRGuB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-clean-area",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bvacuum\\.clean_area\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "cleaning-area-id-field",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.00632911,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-05T08:46:47.265Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-DgSsp5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-clean-area",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bvacuum\\.clean_area\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "cleaning-area-id-field",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bcleaning_area_id\"?\\s*:",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.004032320000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-05T08:47:05.993Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-BkFv15/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-clean-area",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bvacuum\\.clean_area\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "cleaning-area-id-field",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5555555555555555,
+        "passRate": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 1,
+    "overallScore": 0.7777777777777777,
+    "overallPassRate": 0.6666666666666666
+  }
+}

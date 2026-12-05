@@ -1,7 +1,7 @@
 {
   "schema": "litmus.mutants/1",
   "litmus_version": "0.3.0",
-  "root": "/tmp/claude-0/s/498588088116/scratchpad/ha-suite",
+  "root": "$WORK/ha-suite",
   "mutants": [
     {
       "id": "delete-body:skills/home-assistant-best-practices/SKILL.md:0:a6bb7911",

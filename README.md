@@ -76,6 +76,8 @@ What litmus found when I pointed it at real suites (details further down):
 | cited, run 3, after fixing those confounds | `litmus mutate` | 5 of 14 killed (36%, 95% Wilson interval 16% to 61%, 1 run per case): 3 of 7 command mutants and 2 of 7 skill mutants, a gap one run each cannot separate from chance |
 | [rootcause](https://github.com/OrenSegal/rootcause) investigator brief, 25 scenarios, 1 run each | litmus operators; run and scored by rootcause's own harness | 0 of 12 killed (11 survived, 1 inconclusive; interval 0% to 24%) ([results](https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md)) |
 | rootcause brief, rule suite (8 single-rule scenarios) | litmus operators; run and scored by rootcause's own harness | 2 of 14 killed (11 survived, 1 inconclusive; interval 4% to 40%) ([results](https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-11-06-rule-suite.md)) |
+| [homeassistant-ai/skills](https://github.com/homeassistant-ai/skills) (third-party, pre-registered; 3 runs per arm) | `claude plugin eval` two-arm + `litmus audit` | 5 of 21 green cases stayed green with the skill removed (interval 11% to 45%; 27 of 32 cases completed under the cost cap) ([results](docs/scores/ha-skills-2026-12-05/RESULTS.md)) |
+| homeassistant-ai/skills, 11 regex-only cases, 1 run each | `litmus mutate`, 12 pre-registered `SKILL.md` mutants | 4 of 9 non-equivalent mutants survived; an equivalent-mutant control was "killed" 2 of 3 times by two flaky cases, and without those cases 0 of 6 line-level mutants were killed ([results](docs/scores/ha-skills-2026-12-05/RESULTS.md)) |
 
 The two rootcause rows were not produced by `litmus mutate`: rootcause
 generates the mutants with litmus's operators, then runs and scores them with

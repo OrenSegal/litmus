@@ -1,0 +1,29 @@
+$WORK/R/result.json: 21 case(s), 5 survived plugin removal, 21 grader(s) never failed
+  NEVER_FAILED             area-target-over-entity-list/uses-area-or-floor-target: passed 6/6 runs across both arms
+  NEVER_FAILED             area-target-over-entity-list/addresses-the-maintenance-ask: passed 6/6 runs across both arms
+  PLUGIN_REMOVAL_SURVIVED  arrive-home-automation: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             arrive-home-automation/uses-state-trigger: passed 6/6 runs across both arms
+  NEVER_FAILED             arrive-home-automation/no-entered-home-trigger: passed 6/6 runs across both arms
+  PLUGIN_REMOVAL_SURVIVED  automation-storage-location: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             automation-storage-location/names-automations-yaml: passed 6/6 runs across both arms
+  NEVER_FAILED             automation-storage-location/no-automation-path-in-storage: passed 6/6 runs across both arms (absence check) (expected)
+  NEVER_FAILED             blueprint-authoring/typed-selectors: passed 6/6 runs across both arms
+  NEVER_FAILED             blueprint-authoring/no-hardcoded-entities: passed 6/6 runs across both arms
+  NEVER_FAILED             blueprint-authoring/input-not-in-template: passed 6/6 runs across both arms (absence check) (expected)
+  NEVER_FAILED             button-event-entity/does-not-invent-double-press: passed 6/6 runs across both arms
+  PLUGIN_REMOVAL_SURVIVED  card-docs-without-fetch: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             card-docs-without-fetch/history-graph-card-for-entity: passed 6/6 runs across both arms
+  NEVER_FAILED             device-id-trigger-migration/explains-device-id-instability: passed 6/6 runs across both arms
+  NEVER_FAILED             doorbell-flash-restore-lights/snapshots-both-lights: passed 6/6 runs across both arms
+  NEVER_FAILED             doorbell-flash-restore-lights/restores-the-created-scene: passed 6/6 runs across both arms
+  NEVER_FAILED             helper-flow-fields-not-platform-yaml/uses-hysteresis: passed 6/6 runs across both arms
+  NEVER_FAILED             holdout-floor-occupancy-fans-off/turns-off-the-fans: passed 6/6 runs across both arms
+  NEVER_FAILED             holdout-hue-triple-press/uses-event-entity: passed 6/6 runs across both arms
+  NEVER_FAILED             holdout-rename-helper-consumers/min-max-needs-update: passed 6/6 runs across both arms
+  PLUGIN_REMOVAL_SURVIVED  holdout-script-mireds-to-kelvin: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             holdout-script-mireds-to-kelvin/converts-to-kelvin: passed 6/6 runs across both arms
+  PLUGIN_REMOVAL_SURVIVED  holdout-script-without-access: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             holdout-script-without-access/gives-script-config: passed 6/6 runs across both arms
+  NEVER_FAILED             holdout-script-without-access/does-not-stop-for-access: passed 6/6 runs across both arms
+  NEVER_FAILED             holdout-shelly-double-press/uses-event-entity: passed 5/5 runs across both arms
+  NEVER_FAILED             holdout-shelly-double-press/uses-double-push: passed 5/5 runs across both arms

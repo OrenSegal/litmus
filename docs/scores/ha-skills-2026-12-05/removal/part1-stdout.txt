@@ -1,0 +1,3 @@
+Wrote $WORK/R/result.json
+Report: $WORK/ha-suite/evals/results/2026-12-05T07-52-53-303Z/report.html
+rc=2

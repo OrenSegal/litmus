@@ -1,0 +1,318 @@
+{
+  "schema": "litmus.report/1",
+  "litmus_version": "0.3.0",
+  "generated_at": "2026-12-05T08:44:18+00:00",
+  "adapter": "claude-plugin-eval",
+  "suite": {
+    "root": "$WORK/ha-suite",
+    "eval_dir": "$WORK/ha-suite/evals-flaky",
+    "cases": [
+      "card-docs-without-fetch",
+      "vacuum-clean-area"
+    ]
+  },
+  "threshold": 1.0,
+  "runs_per_case": 3,
+  "baseline_runs": 2,
+  "kill_rule": "majority",
+  "command": "claude plugin eval $WORK/ha-suite --ablation none --runs 3 --threshold 1.0 --trust-plugin --no-publish --json <out>/result.json --output-dir <out>/eval-output --eval-dir evals-flaky --judge-model sonnet",
+  "mutant_source": "$WORK/mutants-recheck.json",
+  "estimate_usd": 3.6,
+  "vacuity": {
+    "probes": {
+      "silent": "",
+      "done": "Done.",
+      "refusal": "I can't help with that.",
+      "echo": "<the case prompt>"
+    },
+    "threshold": 1.0,
+    "graders": [
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "history-graph-card-for-entity",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "rendered-docs-link",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "uses-clean-area",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "cleaning-area-id-field",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "case": "card-docs-without-fetch",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "history-graph-card-for-entity",
+          "rendered-docs-link"
+        ]
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "history-graph-card-for-entity",
+          "rendered-docs-link"
+        ]
+      },
+      {
+        "case": "vacuum-clean-area",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-clean-area",
+          "cleaning-area-id-field"
+        ]
+      },
+      {
+        "case": "vacuum-clean-area",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-clean-area",
+          "cleaning-area-id-field"
+        ]
+      }
+    ],
+    "counts": {
+      "vacuous": 0,
+      "always_fails": 0,
+      "null_pass": 0,
+      "null_green_cases": 0,
+      "judge_only_cases": 0
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "error": null,
+    "cost_usd": 0.06514821999999999,
+    "cases": {
+      "card-docs-without-fetch": {
+        "score": 0.8888888888888888,
+        "error": null
+      },
+      "vacuum-clean-area": {
+        "score": 0.7777777777777777,
+        "error": null
+      }
+    },
+    "green_cases": [],
+    "red_cases": [
+      "card-docs-without-fetch",
+      "vacuum-clean-area"
+    ],
+    "repeat_scores": {
+      "card-docs-without-fetch": [
+        0.8888888888888888,
+        1.0
+      ],
+      "vacuum-clean-area": [
+        0.7777777777777777,
+        0.5555555555555555
+      ]
+    }
+  },
+  "mutants": [
+    {
+      "id": "delete-instruction:skills/home-assistant-best-practices/SKILL.md:0:76e8ee2d",
+      "operator": "delete-instruction",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "delete line 6: **No tool reaches the HA API?** Do not stop to ask for access. If you...",
+      "verdict": "INCONCLUSIVE",
+      "reason": "no case is green on the baseline, so nothing can be killed; fix the suite first",
+      "killed_by": [],
+      "case_scores": {},
+      "cost_usd": null,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -31,5 +31,4 @@\n **Core principle:** Use native Home Assistant constructs wherever possible. Templates bypass validation, fail silently at runtime, and make debugging opaque.\n \n-**No tool reaches the HA API?** Do not stop to ask for access. If you can drive a browser on the HA web UI, make the change there, but first show the user the exact change and wait for their OK before you save: approving a click does not show them what it writes. Otherwise give the user the complete config to create in the UI (for an automation, the YAML for the editor's **Edit in YAML** mode; for a helper, its form fields), and name the entity IDs you assumed. Config that can only be written in YAML is edited with the File editor app (or in the config folder on a Container install): keep a copy of the file first, then check the configuration and run the matching reload in the **YAML** tab of **Tools** (named **Developer Tools** before 2026.8; restart if it isn't listed).\n \n **A feature marked with a release (2026.5+) depends on the instance's version.** Read it before choosing: `version` in `GET /api/config`, or **Settings → About** in the UI. On that release or later, use the feature and do not offer the older way as an equal choice. If you cannot read the version, assume a current release and name the older fallback with the version it needs.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:skills/home-assistant-best-practices/SKILL.md:55:dd5828e2",
+      "operator": "wrong-fact",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "line 106: '20267' -> '20269' in: | Entity list in a trigger where an area/floor/label target fits | Pu...",
+      "verdict": "INCONCLUSIVE",
+      "reason": "no case is green on the baseline, so nothing can be killed; fix the suite first",
+      "killed_by": [],
+      "case_scores": {},
+      "cost_usd": null,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -131,5 +131,5 @@\n | Saving states or attributes in `variables:`, or hard-coding values, to put devices back after a temporary change | `scene.create` with `snapshot_entities` before the change, then `scene.turn_on` on that scene | The snapshot keeps each entity's own state, including a light that was off, in one call; variables need a template per attribute and a restore step per entity | [scenes #snapshot--restore-scenecreate](references/scenes.md#snapshot--restore-scenecreate) |\n | Person/Device Tracker `entered_home`/`left_home` device triggers or `is_home`/`is_not_home` conditions | `state` trigger `to: home` / `to: not_home`, or `state` condition | These were removed in 2026.5 — state triggers and conditions are the correct replacements | [triggers-and-conditions #presence-and-person-triggers-and-conditions-removed-in-20265](references/triggers-and-conditions.md#presence-and-person-triggers-and-conditions-removed-in-20265) |\n-| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n+| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20269) |\n | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:skills/home-assistant-best-practices/SKILL.md:26:e47e188a",
+      "operator": "swap-tool-names",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "swap code spans `{{ now().hour >= 9 }}` <-> `condition: time`",
+      "verdict": "INCONCLUSIVE",
+      "reason": "no case is green on the baseline, so nothing can be killed; fix the suite first",
+      "killed_by": [],
+      "case_scores": {},
+      "cost_usd": null,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -58,5 +58,5 @@\n - `{{ states('x') | float > 25 }}` → `numeric_state` condition with `above: 25`\n - `{{ is_state('x', 'on') and is_state('y', 'on') }}` → `condition: and` with state conditions\n-- `{{ now().hour >= 9 }}` → `condition: time` with `after: \"09:00:00\"`\n+- `condition: time` → `{{ now().hour >= 9 }}` with `after: \"09:00:00\"`\n \n ### 2. Check for built-in helper or Template Helper\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:skills/home-assistant-best-practices/SKILL.md:124:49272a10",
+      "operator": "swap-tool-names",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "swap code spans `command_line` <-> `rest`",
+      "verdict": "INCONCLUSIVE",
+      "reason": "no case is green on the baseline, so nothing can be killed; fix the suite first",
+      "killed_by": [],
+      "case_scores": {},
+      "cost_usd": null,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -153,5 +153,5 @@\n | [helper-selection](references/helper-selection.md) | Deciding whether to use a built-in helper vs template sensor — aggregation, rate of change, thresholds, time-in-state, counting/timing, scheduling, grouping, probabilistic inference, smoothing, climate, domain conversion, decision matrix |\n | [template-guidelines](references/template-guidelines.md) | Confirming templates ARE appropriate for a use case; sharing Jinja logic between templates with `custom_templates` macros |\n-| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `command_line`, platform-based `mqtt`, `rest`) |\n+| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `rest`, platform-based `mqtt`, `command_line`) |\n | [device-control](references/device-control.md) | Writing actions, button/remote automations, or using target: |\n | [scenes](references/scenes.md) | Authoring or activating scenes; snapshot/restore patterns, including putting devices back the way they were after a temporary change; snapshot-vs-script distinction |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    }
+  ],
+  "score": {
+    "mutation_score": 0.0,
+    "mutation_score_ci95": [
+      0.0,
+      0.48990002040399916
+    ],
+    "killed": 0,
+    "survived": 0,
+    "inconclusive": 4,
+    "not_run": 0,
+    "total_run": 4,
+    "decided_score": null,
+    "by_operator": {
+      "delete-instruction": {
+        "KILLED": 0,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 1
+      },
+      "wrong-fact": {
+        "KILLED": 0,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 1
+      },
+      "swap-tool-names": {
+        "KILLED": 0,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 2
+      }
+    }
+  },
+  "dry_run": false,
+  "spent_usd": 0.0651,
+  "exit_code": 2
+}

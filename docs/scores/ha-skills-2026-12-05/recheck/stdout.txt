@@ -1,0 +1,16 @@
+baseline: running 2 case(s) x 3 run(s) on the unmutated copy
+warning: not green on every baseline run, so these case(s) cannot show a kill: card-docs-without-fetch, vacuum-clean-area
+vacuity: 0 vacuous, 0 always-fail, 0 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+baseline: ok; green cases: none
+warning: not green on every baseline run, cannot show a kill: card-docs-without-fetch, vacuum-clean-area
+mutation score: 0% [95% Wilson interval 0% to 49%] (0 killed / 4 run; 0 survived, 4 inconclusive, 0 not run)
+  INCONCLUSIVE delete-instruction:skills/home-assistant-best-practices/SKILL.md:0:76e8ee2d: delete line 6: **No tool reaches the HA API?** Do not stop to ask for access. If you...
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE wrong-fact:skills/home-assistant-best-practices/SKILL.md:55:dd5828e2: line 106: '20267' -> '20269' in: | Entity list in a trigger where an area/floor/label target fits | Pu...
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE swap-tool-names:skills/home-assistant-best-practices/SKILL.md:26:e47e188a: swap code spans `{{ now().hour >= 9 }}` <-> `condition: time`
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE swap-tool-names:skills/home-assistant-best-practices/SKILL.md:124:49272a10: swap code spans `command_line` <-> `rest`
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+report: $WORK/M2/report.json and $WORK/M2/report.html
+litmus: the baseline must run cleanly with at least one green case before mutants mean anything

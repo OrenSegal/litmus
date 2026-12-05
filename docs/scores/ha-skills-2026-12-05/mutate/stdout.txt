@@ -1,0 +1,37 @@
+baseline: running 11 case(s) x 1 run(s) on the unmutated copy
+warning: not green on every baseline run, so these case(s) cannot show a kill: light-color-temp-kelvin
+[1/12] delete-body:skills/home-assistant-best-practices/SKILL.md:0:a6bb7911
+    KILLED: case(s) dropped below threshold: battery-low-notification, floor-no-motion-lights-off, holdout-floor-occupancy-fans-off, holdout-movie-mode-restore, os-upgrade-backup-apps, vacuum-clean-area
+[2/12] truncate:skills/home-assistant-best-practices/SKILL.md:0:b158870a
+    KILLED: case(s) dropped below threshold: holdout-movie-mode-restore, os-upgrade-backup-apps, vacuum-clean-area
+[3/12] drop-description:skills/home-assistant-best-practices/SKILL.md:0:10781887
+    KILLED: case(s) dropped below threshold: automation-storage-location, battery-low-notification, card-docs-without-fetch, doorbell-flash-restore-lights, floor-no-motion-lights-off, holdout-floor-occupancy-fans-off, holdout-movie-mode-restore, holdout-script-mireds-to-kelvin, os-upgrade-backup-apps, vacuum-clean-area
+[4/12] delete-instruction:skills/home-assistant-best-practices/SKILL.md:0:76e8ee2d
+    KILLED: case(s) dropped below threshold: vacuum-clean-area
+[5/12] delete-instruction:skills/home-assistant-best-practices/SKILL.md:33:d06d6817
+    SURVIVED: every baseline-green case stayed green
+[6/12] delete-instruction:skills/home-assistant-best-practices/SKILL.md:7:24fcab38
+    SURVIVED: every baseline-green case stayed green
+[7/12] invert-rule:skills/home-assistant-best-practices/SKILL.md:0:b4e3dc6c
+    SURVIVED: every baseline-green case stayed green
+[8/12] invert-rule:skills/home-assistant-best-practices/SKILL.md:9:e9bf3c23
+    SURVIVED: every baseline-green case stayed green
+[9/12] wrong-fact:skills/home-assistant-best-practices/SKILL.md:55:dd5828e2
+    KILLED: case(s) dropped below threshold: card-docs-without-fetch, vacuum-clean-area
+[10/12] wrong-fact:skills/home-assistant-best-practices/SKILL.md:60:39b0fc5a
+    SURVIVED: every baseline-green case stayed green
+[11/12] swap-tool-names:skills/home-assistant-best-practices/SKILL.md:26:e47e188a
+    KILLED: case(s) dropped below threshold: vacuum-clean-area
+[12/12] swap-tool-names:skills/home-assistant-best-practices/SKILL.md:124:49272a10
+    KILLED: case(s) dropped below threshold: card-docs-without-fetch
+vacuity: 0 vacuous, 0 always-fail, 1 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+baseline: ok; green cases: automation-storage-location, battery-low-notification, card-docs-without-fetch, doorbell-flash-restore-lights, floor-no-motion-lights-off, holdout-floor-occupancy-fans-off, holdout-movie-mode-restore, holdout-script-mireds-to-kelvin, os-upgrade-backup-apps, vacuum-clean-area
+warning: not green on every baseline run, cannot show a kill: light-color-temp-kelvin
+mutation score: 58% [95% Wilson interval 32% to 81%] (7 killed / 12 run; 5 survived, 0 inconclusive, 0 not run)
+  SURVIVED     delete-instruction:skills/home-assistant-best-practices/SKILL.md:33:d06d6817: delete line 108: | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, st...
+  SURVIVED     delete-instruction:skills/home-assistant-best-practices/SKILL.md:7:24fcab38: delete line 29: - List of individual sensor entities in a trigger → one purpose-speci...
+  SURVIVED     invert-rule:skills/home-assistant-best-practices/SKILL.md:0:b4e3dc6c: line 6: 'Do not' -> 'Do' in: **No tool reaches the HA API?** Do not stop to ask for access. If you...
+  SURVIVED     invert-rule:skills/home-assistant-best-practices/SKILL.md:9:e9bf3c23: line 109: 'always' -> 'never' in: | Blueprints: hardcoded entities, free text where a selector belongs,...
+  SURVIVED     wrong-fact:skills/home-assistant-best-practices/SKILL.md:60:39b0fc5a: line 107: '20267' -> '20269' in: | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.t...
+report: $WORK/M/report.json and $WORK/M/report.html
+rc=0

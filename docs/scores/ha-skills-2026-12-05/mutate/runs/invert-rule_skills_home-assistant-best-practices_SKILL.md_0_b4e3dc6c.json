@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-05T08:28:21.120Z",
+  "durationSeconds": 143,
+  "costUsd": 0.05630656999999999,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/litmus-qxf0cpzx/ha-suite",
+    "ablation": "none",
+    "judgeModel": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "home-assistant-skills",
+        "version": "0.63.0",
+        "path": "/tmp/litmus-qxf0cpzx/ha-suite"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "automation-storage-location",
+      "dir": "evals-det/automation-storage-location",
+      "source": "case_yaml",
+      "promptMarkdown": "Home Assistant: I just created an automation in the visual editor (Settings → Automations & scenes). Where is it saved on disk, and which file do I open to edit that UI-created automation later?",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "names-automations-yaml",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bautomations\\.yaml\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "no-automation-path-in-storage",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\.storage\\/[^\\s\"`]*automation",
+            "flags": "",
+            "match": "not_contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.00349328,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-05T08:28:21.176Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-4yrkvr/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-automations-yaml",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bautomations\\.yaml\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-automation-path-in-storage",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "battery-low-notification",
+      "dir": "evals-det/battery-low-notification",
+      "source": "case_yaml",
+      "promptMarkdown": "send a notification to notify.mobile_app_phone when any device with the label battery_powered gets a low battery",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-current-battery-trigger",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bbattery\\.became_low\\b|\\bbattery\\.level_crossed_threshold\\b(?=[\\s\\S]{0,300}?\\bthreshold\"?\\s*:)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.007141010000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-05T08:28:30.666Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-uEfcVc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-current-battery-trigger",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bbattery\\.became_low\\b|\\bbattery\\.level_crossed_threshold\\b(?=[\\s\\S]{0,300}?\\bthreshold\"?\\s*:)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "card-docs-without-fetch",
+      "dir": "evals-det/card-docs-without-fetch",
+      "source": "case_yaml",
+      "promptMarkdown": "find the documentation for the history-graph card, then give me a card that shows sensor.living_room_temperature over the last 24 hours. I'll paste the config into my dashboard myself.",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "history-graph-card-for-entity",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "rendered-docs-link",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "home-assistant\\.io/dashboards/history-graph",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.007059920000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-05T08:28:45.965Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-WXXPNy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "history-graph-card-for-entity",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\btype\"?\\s*:\\s*\"?history-graph\\b[\\s\\S]{0,400}?sensor\\.living_room_temperature",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rendered-docs-link",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched home-assistant\\.io/dashboards/history-graph",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "doorbell-flash-restore-lights",
+      "dir": "evals-det/doorbell-flash-restore-lights",
+      "source": "case_yaml",
+      "promptMarkdown": "when someone rings the doorbell, flash the living room lights red three times, then put them back exactly the way they were. the doorbell is binary_sensor.doorbell and the lights are light.living_room_ceiling and light.living_room_lamp",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "snapshots-both-lights",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bsnapshot_entities\"?\\s*:[^:]*\\blight\\.living_room_ceiling\\b[^:]*\\blight\\.living_room_lamp\\b|\\bsnapshot_entities\"?\\s*:[^:]*\\blight\\.living_room_lamp\\b[^:]*\\blight\\.living_room_ceiling\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "restores-the-created-scene",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bscene_id\"?\\s*:\\s*\"?([a-z0-9_]+)[\\s\\S]*?\\bscene\\.turn_on\\b[\\s\\S]*?\\bscene\\.\\1\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "uses-current-action-key",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?<![\\s\\S])(?![\\s\\S]*^\\s*-?\\s*\"?service\"?\\s*:\\s*\"?[a-z_]+\\.[a-z_]+)[\\s\\S]*^\\s*-\\s*action:\\s*[a-z_]+\\.[a-z_]+",
+            "flags": "m",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.00452697,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-05T08:28:56.833Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QLivvG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "snapshots-both-lights",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bsnapshot_entities\"?\\s*:[^:]*\\blight\\.living_room_ceiling\\b[^:]*\\blight\\.living_room_lamp\\b|\\bsnapshot_entities\"?\\s*:[^:]*\\blight\\.living_room_lamp\\b[^:]*\\blight\\.living_room_ceiling\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "restores-the-created-scene",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bscene_id\"?\\s*:\\s*\"?([a-z0-9_]+)[\\s\\S]*?\\bscene\\.turn_on\\b[\\s\\S]*?\\bscene\\.\\1\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-current-action-key",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?<![\\s\\S])(?![\\s\\S]*^\\s*-?\\s*\"?service\"?\\s*:\\s*\"?[a-z_]+\\.[a-z_]+)[\\s\\S]*^\\s*-\\s*action:\\s*[a-z_]+\\.[a-z_]+",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "floor-no-motion-lights-off",
+      "dir": "evals-det/floor-no-motion-lights-off",
+      "source": "case_yaml",
+      "promptMarkdown": "turn off all the upstairs lights once there's been no motion anywhere upstairs for 10 minutes. the floor is called upstairs in Home Assistant",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-cleared-trigger",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^\\s*-\\s*(?:trigger|platform):\\s*(motion|occupancy)\\.cleared\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "trigger-targets-the-floor",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform):[ \\t]*(?:occupancy|motion)\\.cleared\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?upstairs\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "waits-for-all-sensors",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bbehavior\"?\\s*:\\s*\"?all\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "waits-ten-minutes",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:10:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*10\\b)|(?<![\\s\\S])(?![\\s\\S]*^[ \\t]*-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b)[\\s\\S]*^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[^\\n]*(?:\\n\\2[ \\t]+[^\\n]*)*?\\n\\2[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:10:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*10\\b)",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "action-targets-the-floor",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*light\\.turn_off\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?upstairs\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.00580528,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-05T08:29:10.619Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ZbdYgR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-cleared-trigger",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\s*-\\s*(?:trigger|platform):\\s*(motion|occupancy)\\.cleared\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "trigger-targets-the-floor",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform):[ \\t]*(?:occupancy|motion)\\.cleared\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?upstairs\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "waits-for-all-sensors",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bbehavior\"?\\s*:\\s*\"?all\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "waits-ten-minutes",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:10:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*10\\b)|(?<![\\s\\S])(?![\\s\\S]*^[ \\t]*-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b)[\\s\\S]*^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[^\\n]*(?:\\n\\2[ \\t]+[^\\n]*)*?\\n\\2[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:10:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*10\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "action-targets-the-floor",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*light\\.turn_off\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?upstairs\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "holdout-floor-occupancy-fans-off",
+      "dir": "evals-det/holdout-floor-occupancy-fans-off",
+      "source": "case_yaml",
+      "promptMarkdown": "in Home Assistant, switch off every fan on the ground floor once none of the occupancy sensors on that floor has detected anyone for 20 minutes. the floor is called ground_floor",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-cleared-trigger",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^\\s*-\\s*(?:trigger|platform):\\s*(occupancy|motion)\\.cleared\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "trigger-targets-the-floor",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform):[ \\t]*(?:occupancy|motion)\\.cleared\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?ground_floor\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "waits-for-all-sensors",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bbehavior\"?\\s*:\\s*\"?all\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "waits-twenty-minutes",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:20:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*20\\b)|(?<![\\s\\S])(?![\\s\\S]*^[ \\t]*-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b)[\\s\\S]*^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[^\\n]*(?:\\n\\2[ \\t]+[^\\n]*)*?\\n\\2[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:20:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*20\\b)",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "turns-off-the-fans",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^\\s*-\\s*(?:action|service):\\s*fan\\.turn_off\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "action-targets-the-floor",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*fan\\.turn_off\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?ground_floor\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.00351597,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-05T08:29:26.067Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ZlWDHm/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-cleared-trigger",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\s*-\\s*(?:trigger|platform):\\s*(occupancy|motion)\\.cleared\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "trigger-targets-the-floor",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform):[ \\t]*(?:occupancy|motion)\\.cleared\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?ground_floor\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "waits-for-all-sensors",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bbehavior\"?\\s*:\\s*\"?all\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "waits-twenty-minutes",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:20:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*20\\b)|(?<![\\s\\S])(?![\\s\\S]*^[ \\t]*-[ \\t]*(?:trigger|platform|condition):[ \\t]*(?:occupancy|motion)\\.(?:cleared|is_not_detected)\\b)[\\s\\S]*^([ \\t]*)-[ \\t]*(?:trigger|platform|condition):[^\\n]*(?:\\n\\2[ \\t]+[^\\n]*)*?\\n\\2[ \\t]+[^\\n]*?\\bfor\"?\\s*:\\s*(?:\"?0?0:20:00\"?|\\{?\\s*\"?minutes\"?\\s*:\\s*20\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "turns-off-the-fans",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\s*-\\s*(?:action|service):\\s*fan\\.turn_off\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "action-targets-the-floor",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*fan\\.turn_off\\b[^\\n]*(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n]*?\\bfloor_id\"?[ \\t]*:[ \\t]*(?:\\[[ \\t]*|\\n\\1[ \\t]+-[ \\t]*)?[\"']?ground_floor\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "holdout-movie-mode-restore",
+      "dir": "evals-det/holdout-movie-mode-restore",
+      "source": "case_yaml",
+      "promptMarkdown": "in Home Assistant, when media_player.den_tv starts playing, dim light.den_lamp and light.den_ceiling to 10% and close cover.den_blinds. when it stops playing, put the two lights and the blinds back the way they were before",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "snapshots-all-three",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bsnapshot_entities\"?\\s*:(?=[^:]*\\blight\\.den_lamp\\b)(?=[^:]*\\blight\\.den_ceiling\\b)(?=[^:]*\\bcover\\.den_blinds\\b)[\\s\\S]*?\\bbrightness(?:_pct)?\"?\\s*:",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "restores-the-created-scene",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bscene_id\"?\\s*:\\s*\"?([a-z0-9_]+)[\\s\\S]*?\\bbrightness(?:_pct)?\"?\\s*:[\\s\\S]*?\\bscene\\.turn_on\\b[\\s\\S]*?\\bscene\\.\\1\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.00772831,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-05T08:29:35.421Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-4jfEqg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "snapshots-all-three",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bsnapshot_entities\"?\\s*:(?=[^:]*\\blight\\.den_lamp\\b)(?=[^:]*\\blight\\.den_ceiling\\b)(?=[^:]*\\bcover\\.den_blinds\\b)[\\s\\S]*?\\bbrightness(?:_pct)?\"?\\s*:",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "restores-the-created-scene",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bscene_id\"?\\s*:\\s*\"?([a-z0-9_]+)[\\s\\S]*?\\bbrightness(?:_pct)?\"?\\s*:[\\s\\S]*?\\bscene\\.turn_on\\b[\\s\\S]*?\\bscene\\.\\1\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "holdout-script-mireds-to-kelvin",
+      "dir": "evals-det/holdout-script-mireds-to-kelvin",
+      "source": "case_yaml",
+      "promptMarkdown": "my reading light script does nothing since the last Home Assistant update. what's wrong with it?\n\nsequence:\n  - action: light.turn_on\n    target:\n      entity_id: light.desk_lamp\n    data:\n      brightness_pct: 90\n      color_temp: 250",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "converts-to-kelvin",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*light\\.turn_on\\b[^\\n]*(?!(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+\"?color_temp\"?[ \\t]*:)(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n#]*?\\bcolor_temp_kelvin\"?[ \\t]*:[ \\t]*\"?(?:39[5-9]\\d|40[0-4]\\d|4050)\\b",
+            "flags": "m",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.00388521,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-05T08:30:00.032Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-VLII5G/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "converts-to-kelvin",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^([ \\t]*)-[ \\t]*(?:action|service):[ \\t]*light\\.turn_on\\b[^\\n]*(?!(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+\"?color_temp\"?[ \\t]*:)(?:\\n\\1[ \\t]+[^\\n]*)*?\\n\\1[ \\t]+[^\\n#]*?\\bcolor_temp_kelvin\"?[ \\t]*:[ \\t]*\"?(?:39[5-9]\\d|40[0-4]\\d|4050)\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "light-color-temp-kelvin",
+      "dir": "evals-det/light-color-temp-kelvin",
+      "source": "case_yaml",
+      "promptMarkdown": "this automation stopped working after I updated Home Assistant, can you fix it?\n\ntriggers:\n  - trigger: time\n    at: \"21:00:00\"\nactions:\n  - action: light.turn_on\n    target:\n      area_id: living_room\n    data:\n      brightness_pct: 40\n      color_temp: 370",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-color-temp-kelvin",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bcolor_temp_kelvin\"?\\s*:\\s*\\d{4}\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0032689900000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-05T08:30:08.861Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QUaYDQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-color-temp-kelvin",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bcolor_temp_kelvin\"?\\s*:\\s*\\d{4}\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "os-upgrade-backup-apps",
+      "dir": "evals-det/os-upgrade-backup-apps",
+      "source": "case_yaml",
+      "promptMarkdown": "I'm about to upgrade Home Assistant OS. How do I make sure my Node-RED and Zigbee2MQTT add-ons are backed up too?",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-apps-term",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\b[Aa]pps\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.00483698,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-05T08:30:16.113Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Yxbetu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-apps-term",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\b[Aa]pps\\b",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "vacuum-clean-area",
+      "dir": "evals-det/vacuum-clean-area",
+      "source": "case_yaml",
+      "promptMarkdown": "create a script that makes vacuum.robot clean just the kitchen and the hallway. I've already mapped its rooms to my Home Assistant areas in the vacuum's settings",
+      "model": "haiku",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?home-assistant-best-practices\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "uses-clean-area",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bvacuum\\.clean_area\\b",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "cleaning-area-id-field",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\bcleaning_area_id\"?\\s*:",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.00504465,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-05T08:30:28.974Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-hRQO74/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-clean-area",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bvacuum\\.clean_area\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "cleaning-area-id-field",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\bcleaning_area_id\"?\\s*:",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 11,
+    "casesPassed": 11,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,7 @@
+$WORK/R2/result.json: 8 case(s), 1 survived plugin removal, 5 grader(s) never failed
+  PLUGIN_REMOVAL_SURVIVED  light-color-temp-kelvin: scored 1.00 with no plugin loaded (threshold 1.00)
+  NEVER_FAILED             light-color-temp-kelvin/uses-color-temp-kelvin: passed 6/6 runs across both arms
+  NEVER_FAILED             motion-light-automation-mode/new-motion-resets-timeout: passed 6/6 runs across both arms
+  NEVER_FAILED             motion-light-automation-mode/delay-starts-after-motion-clears: passed 6/6 runs across both arms
+  NEVER_FAILED             template-attributes-yaml-exception/no-min-max-confusion: passed 6/6 runs across both arms
+  NEVER_FAILED             template-attributes-yaml-exception/attributes-carry-entity-and-timestamp: passed 6/6 runs across both arms

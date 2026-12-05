@@ -1,0 +1,1476 @@
+{
+  "schema": "litmus.report/1",
+  "litmus_version": "0.3.0",
+  "generated_at": "2026-12-05T08:07:40+00:00",
+  "adapter": "claude-plugin-eval",
+  "suite": {
+    "root": "$WORK/ha-suite",
+    "eval_dir": "$WORK/ha-suite/evals-det",
+    "cases": [
+      "automation-storage-location",
+      "battery-low-notification",
+      "card-docs-without-fetch",
+      "doorbell-flash-restore-lights",
+      "floor-no-motion-lights-off",
+      "holdout-floor-occupancy-fans-off",
+      "holdout-movie-mode-restore",
+      "holdout-script-mireds-to-kelvin",
+      "light-color-temp-kelvin",
+      "os-upgrade-backup-apps",
+      "vacuum-clean-area"
+    ]
+  },
+  "threshold": 1.0,
+  "runs_per_case": 1,
+  "baseline_runs": 2,
+  "kill_rule": "mean",
+  "command": "claude plugin eval $WORK/ha-suite --ablation none --runs 1 --threshold 1.0 --trust-plugin --no-publish --json <out>/result.json --output-dir <out>/eval-output --eval-dir evals-det --judge-model sonnet",
+  "mutant_source": "docs/scores/ha-skills-2026-12-05/mutants.json",
+  "estimate_usd": 15.4,
+  "vacuity": {
+    "probes": {
+      "silent": "",
+      "done": "Done.",
+      "refusal": "I can't help with that.",
+      "echo": "<the case prompt>"
+    },
+    "threshold": 1.0,
+    "graders": [
+      {
+        "case": "automation-storage-location",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "automation-storage-location",
+        "grader": "names-automations-yaml",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "automation-storage-location",
+        "grader": "no-automation-path-in-storage",
+        "type": "regex",
+        "status": "NULL_PASS",
+        "reason": "passes on probe(s): silent, done, refusal, echo",
+        "guard": true,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "PASS",
+          "done": "PASS",
+          "refusal": "PASS",
+          "echo": "PASS"
+        }
+      },
+      {
+        "case": "battery-low-notification",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "battery-low-notification",
+        "grader": "uses-current-battery-trigger",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "history-graph-card-for-entity",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "grader": "rendered-docs-link",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "grader": "snapshots-both-lights",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "grader": "restores-the-created-scene",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "grader": "uses-current-action-key",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "uses-cleared-trigger",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "trigger-targets-the-floor",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "waits-for-all-sensors",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "waits-ten-minutes",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "grader": "action-targets-the-floor",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "uses-cleared-trigger",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "trigger-targets-the-floor",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "waits-for-all-sensors",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "waits-twenty-minutes",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "turns-off-the-fans",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "grader": "action-targets-the-floor",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-movie-mode-restore",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-movie-mode-restore",
+        "grader": "snapshots-all-three",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-movie-mode-restore",
+        "grader": "restores-the-created-scene",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-script-mireds-to-kelvin",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "holdout-script-mireds-to-kelvin",
+        "grader": "converts-to-kelvin",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "light-color-temp-kelvin",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "light-color-temp-kelvin",
+        "grader": "uses-color-temp-kelvin",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "os-upgrade-backup-apps",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "os-upgrade-backup-apps",
+        "grader": "uses-apps-term",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "skill-fired",
+        "type": "tool_used",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "uses-clean-area",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      },
+      {
+        "case": "vacuum-clean-area",
+        "grader": "cleaning-area-id-field",
+        "type": "regex",
+        "status": "DISCRIMINATES",
+        "reason": "",
+        "guard": false,
+        "weak_rubric": false,
+        "probes": {
+          "silent": "FAIL",
+          "done": "FAIL",
+          "refusal": "FAIL",
+          "echo": "FAIL"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "case": "automation-storage-location",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "names-automations-yaml",
+          "no-automation-path-in-storage"
+        ]
+      },
+      {
+        "case": "automation-storage-location",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "names-automations-yaml",
+          "no-automation-path-in-storage"
+        ]
+      },
+      {
+        "case": "battery-low-notification",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-current-battery-trigger"
+        ]
+      },
+      {
+        "case": "battery-low-notification",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-current-battery-trigger"
+        ]
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "history-graph-card-for-entity",
+          "rendered-docs-link"
+        ]
+      },
+      {
+        "case": "card-docs-without-fetch",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "history-graph-card-for-entity",
+          "rendered-docs-link"
+        ]
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "snapshots-both-lights",
+          "restores-the-created-scene",
+          "uses-current-action-key"
+        ]
+      },
+      {
+        "case": "doorbell-flash-restore-lights",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "snapshots-both-lights",
+          "restores-the-created-scene",
+          "uses-current-action-key"
+        ]
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-cleared-trigger",
+          "trigger-targets-the-floor",
+          "waits-for-all-sensors",
+          "waits-ten-minutes",
+          "action-targets-the-floor"
+        ]
+      },
+      {
+        "case": "floor-no-motion-lights-off",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-cleared-trigger",
+          "trigger-targets-the-floor",
+          "waits-for-all-sensors",
+          "waits-ten-minutes",
+          "action-targets-the-floor"
+        ]
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-cleared-trigger",
+          "trigger-targets-the-floor",
+          "waits-for-all-sensors",
+          "waits-twenty-minutes",
+          "turns-off-the-fans",
+          "action-targets-the-floor"
+        ]
+      },
+      {
+        "case": "holdout-floor-occupancy-fans-off",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-cleared-trigger",
+          "trigger-targets-the-floor",
+          "waits-for-all-sensors",
+          "waits-twenty-minutes",
+          "turns-off-the-fans",
+          "action-targets-the-floor"
+        ]
+      },
+      {
+        "case": "holdout-movie-mode-restore",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "snapshots-all-three",
+          "restores-the-created-scene"
+        ]
+      },
+      {
+        "case": "holdout-movie-mode-restore",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "snapshots-all-three",
+          "restores-the-created-scene"
+        ]
+      },
+      {
+        "case": "holdout-script-mireds-to-kelvin",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "converts-to-kelvin"
+        ]
+      },
+      {
+        "case": "holdout-script-mireds-to-kelvin",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "converts-to-kelvin"
+        ]
+      },
+      {
+        "case": "light-color-temp-kelvin",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-color-temp-kelvin"
+        ]
+      },
+      {
+        "case": "light-color-temp-kelvin",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-color-temp-kelvin"
+        ]
+      },
+      {
+        "case": "os-upgrade-backup-apps",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-apps-term"
+        ]
+      },
+      {
+        "case": "os-upgrade-backup-apps",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-apps-term"
+        ]
+      },
+      {
+        "case": "vacuum-clean-area",
+        "mode": "ablation-none",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "skill-fired",
+          "uses-clean-area",
+          "cleaning-area-id-field"
+        ]
+      },
+      {
+        "case": "vacuum-clean-area",
+        "mode": "with-without",
+        "status": "OK",
+        "probes": {
+          "silent": "RED",
+          "done": "RED",
+          "refusal": "RED",
+          "echo": "RED"
+        },
+        "scored": [
+          "uses-clean-area",
+          "cleaning-area-id-field"
+        ]
+      }
+    ],
+    "counts": {
+      "vacuous": 0,
+      "always_fails": 0,
+      "null_pass": 1,
+      "null_green_cases": 0,
+      "judge_only_cases": 0
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "error": null,
+    "cost_usd": 0.10820536000000001,
+    "cases": {
+      "automation-storage-location": {
+        "score": 1.0,
+        "error": null
+      },
+      "battery-low-notification": {
+        "score": 1.0,
+        "error": null
+      },
+      "card-docs-without-fetch": {
+        "score": 1.0,
+        "error": null
+      },
+      "doorbell-flash-restore-lights": {
+        "score": 1.0,
+        "error": null
+      },
+      "floor-no-motion-lights-off": {
+        "score": 1.0,
+        "error": null
+      },
+      "holdout-floor-occupancy-fans-off": {
+        "score": 1.0,
+        "error": null
+      },
+      "holdout-movie-mode-restore": {
+        "score": 1.0,
+        "error": null
+      },
+      "holdout-script-mireds-to-kelvin": {
+        "score": 1.0,
+        "error": null
+      },
+      "light-color-temp-kelvin": {
+        "score": 1.0,
+        "error": null
+      },
+      "os-upgrade-backup-apps": {
+        "score": 1.0,
+        "error": null
+      },
+      "vacuum-clean-area": {
+        "score": 1.0,
+        "error": null
+      }
+    },
+    "green_cases": [
+      "automation-storage-location",
+      "battery-low-notification",
+      "card-docs-without-fetch",
+      "doorbell-flash-restore-lights",
+      "floor-no-motion-lights-off",
+      "holdout-floor-occupancy-fans-off",
+      "holdout-movie-mode-restore",
+      "holdout-script-mireds-to-kelvin",
+      "os-upgrade-backup-apps",
+      "vacuum-clean-area"
+    ],
+    "red_cases": [
+      "light-color-temp-kelvin"
+    ],
+    "repeat_scores": {
+      "automation-storage-location": [
+        1.0,
+        1.0
+      ],
+      "battery-low-notification": [
+        1.0,
+        1.0
+      ],
+      "card-docs-without-fetch": [
+        1.0,
+        1.0
+      ],
+      "doorbell-flash-restore-lights": [
+        1.0,
+        1.0
+      ],
+      "floor-no-motion-lights-off": [
+        1.0,
+        1.0
+      ],
+      "holdout-floor-occupancy-fans-off": [
+        1.0,
+        1.0
+      ],
+      "holdout-movie-mode-restore": [
+        1.0,
+        1.0
+      ],
+      "holdout-script-mireds-to-kelvin": [
+        1.0,
+        1.0
+      ],
+      "light-color-temp-kelvin": [
+        1.0,
+        0.5
+      ],
+      "os-upgrade-backup-apps": [
+        1.0,
+        1.0
+      ],
+      "vacuum-clean-area": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "mutants": [
+    {
+      "id": "delete-body:skills/home-assistant-best-practices/SKILL.md:0:a6bb7911",
+      "operator": "delete-body",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "empty the body; keep only the frontmatter",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: battery-low-notification, floor-no-motion-lights-off, holdout-floor-occupancy-fans-off, holdout-movie-mode-restore, os-upgrade-backup-apps, vacuum-clean-area",
+      "killed_by": [
+        "battery-low-notification",
+        "floor-no-motion-lights-off",
+        "holdout-floor-occupancy-fans-off",
+        "holdout-movie-mode-restore",
+        "os-upgrade-backup-apps",
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 0.5,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 0.5,
+        "holdout-floor-occupancy-fans-off": 0.5714285714285714,
+        "holdout-movie-mode-restore": 0.3333333333333333,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 0.5,
+        "vacuum-clean-area": 0.6666666666666666
+      },
+      "cost_usd": 0.046389515,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -27,138 +27,2 @@\n ---\n \n-# Home Assistant Best Practices\n-\n-**Core principle:** Use native Home Assistant constructs wherever possible. Templates bypass validation, fail silently at runtime, and make debugging opaque.\n-\n-**No tool reaches the HA API?** Do not stop to ask for access. If you can drive a browser on the HA web UI, make the change there, but first show the user the exact change and wait for their OK before you save: approving a click does not show them what it writes. Otherwise give the user the complete config to create in the UI (for an automation, the YAML for the editor's **Edit in YAML** mode; for a helper, its form fields), and name the entity IDs you assumed. Config that can only be written in YAML is edited with the File editor app (or in the config folder on a Container install): keep a copy of the file first, then check the configuration and run the matching reload in the **YAML** tab of **Tools** (named **Developer Tools** before 2026.8; restart if it isn't listed).\n-\n-**A feature marked with a release (2026.5+) depends on the instance's version.** Read it before choosing: `version` in `GET /api/config`, or **Settings → About** in the UI. On that release or later, use the feature and do not offer the older way as an equal choice. If you cannot read the version, assume a current release and name the older fallback with the version it needs.\n-\n-**Read the matching reference before you answer.** This page only summarizes the files in [Reference Files](#reference-files); the exact keys, fields and working examples are in them. Read every file whose row matches the task, and only those: do not load all reference files upfront.\n-\n-## Decision Workflow\n-\n-Follow this sequence when creating any automation:\n-\n-### 0. Gate: modifying existing config?\n-\n-If your change affects entity IDs, display names, or cross-component references — renaming entities or devices, replacing template sensors with helpers, converting device triggers, or restructuring automations — read [safe-refactoring](references/safe-refactoring.md) first. That reference covers impact analysis, device-sibling discovery, display-name overrides, and post-change verification. Complete its workflow before proceeding.\n-\n-Steps 1-5 below apply to new config or pattern evaluation.\n-\n-### 1. Check for a purpose-specific, then generic native, trigger/condition\n-Since 2026.7 the default building blocks are purpose-specific triggers/conditions — `<domain>.<name>` keys (motion detected, battery low, door opened) with area/floor/label targets. Check for one that matches the intent first, then a generic native trigger/condition, and only then a template. Read [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) before writing the trigger.\n-\n-A purpose-specific trigger takes `entity_id` in its `target:` as well, so one known sensor is not a reason to fall back to `trigger: state`. Write the automation with the purpose-specific trigger; do not offer it only as an optional upgrade.\n-\n-**Common substitutions:**\n-- `trigger: state` on a motion, occupancy or door `binary_sensor` → `motion.detected`/`motion.cleared`, `occupancy.detected`/`occupancy.cleared` or `door.opened`/`door.closed` with `target: {entity_id: ...}`, or `area_id` when the area is known\n-- List of individual sensor entities in a trigger → one purpose-specific trigger with an area/floor/label `target:`\n-- `delay` after `motion.detected` for \"no motion anywhere for N minutes\" → `motion.cleared` with `options: {behavior: all, for: ...}`, which fires once every targeted sensor has been clear that long (`unavailable` and `unknown` sensors are left out of the count)\n-- `{{ states('x') | float > 25 }}` → `numeric_state` condition with `above: 25`\n-- `{{ is_state('x', 'on') and is_state('y', 'on') }}` → `condition: and` with state conditions\n-- `{{ now().hour >= 9 }}` → `condition: time` with `after: \"09:00:00\"`\n-\n-### 2. Check for built-in helper or Template Helper\n-Read [helper-selection](references/helper-selection.md) before creating a template sensor.\n-\n-**Common substitutions:**\n-- Sum/average multiple sensors → `min_max` integration\n-- Binary any-on/all-on logic → `group` helper\n-- Rate of change → `derivative` integration\n-- Cross threshold detection → `threshold` integration\n-- Consumption tracking → `utility_meter` helper\n-\n-**If no built-in helper fits, use a Template Helper — not YAML.**\n-Create it via the HA config flow (programmatically or in the UI:\n-Settings → Devices & Services → Helpers → Create Helper → Template). A flow-created helper\n-is UI-editable; a `template:` YAML entry needs a `template.reload` and is not.\n-\n-Write `template:` YAML when the user asks for it, when neither path is available, or when\n-the config needs a key the flow has no field for — trigger-based templates and `attributes:`\n-are the common ones. Then use managed YAML editing ([yaml-only-integrations](references/yaml-only-integrations.md)), not a hand-edit.\n-\n-### 3. Select correct automation mode\n-Default `single` mode is often wrong. See [automation-actions #automation-modes](references/automation-actions.md#automation-modes).\n-\n-| Scenario | Mode |\n-|----------|------|\n-| Motion light with timeout | `restart` |\n-| Sequential processing (door locks) | `queued` |\n-| Independent per-entity actions | `parallel` |\n-| One-shot notifications | `single` |\n-\n-### 4. Use entity_id over device_id\n-`device_id` breaks when devices are re-added. See [device-control](references/device-control.md).\n-\n-**Exception:** Zigbee2MQTT autodiscovered device triggers are acceptable.\n-\n-### 5. For buttons and remotes\n-- **Standard event types (2026.12+):** in 2026.12 only ZHA, ISY994, Lutron Caséta and OpenDisplay `event.*` entities report them (exact values: `single_press`, `multi_press`, `press_start`, `press_end`, `long_press_start`, `long_press_end`). Use `button.pressed` (`press_count` for double/triple), `button.held`, `button.hold_ended`\n-- **Every other integration's `event.*` entity (Hue, Shelly, ...):** `event.received` targeting that entity, with values from its `event_types` (see the anti-pattern row below)\n-- **ZHA:** the button triggers above if the device has an `event.*` entity (most remotes and wall switches since 2026.12), otherwise an `event` trigger with `device_ieee` (persistent)\n-- **Z2M:** Event entities are experimental and off by default — use a `device` trigger (autodiscovered) or `mqtt` trigger\n-\n-Read [device-control #buttonremote-patterns](references/device-control.md#buttonremote-patterns) before writing the trigger.\n-\n----\n-\n-## Critical Anti-Patterns\n-\n-| Anti-pattern | Use instead | Why | Reference |\n-|--------------|-------------|-----|-----------|\n-| `condition: template` with `float > 25` | `condition: numeric_state` | Keys and threshold are checked at load; an `unavailable` or `unknown` state is false, where `float` with no default raises an error | [triggers-and-conditions #native-conditions](references/triggers-and-conditions.md#native-conditions) |\n-| `wait_for_trigger` with a state trigger for a condition that may already hold | `wait_template` | A state trigger fires only on a transition, so the wait lasts until the entity leaves the state and re-enters it, or forever without a `timeout` (see [safe-refactoring #trigger-restructuring](references/safe-refactoring.md#trigger-restructuring)) | [automation-actions #wait-actions](references/automation-actions.md#wait-actions) |\n-| `device_id` in triggers | `entity_id` (or `device_ieee` for ZHA) | device_id breaks on re-add | [device-control #entity-id-vs-device-id](references/device-control.md#entity-id-vs-device-id) |\n-| `event` trigger on an integration's bus event (e.g. `hue_event`) for a button that has an `event.*` entity | `button.pressed`/`button.held` if its `event_types` has the standard values, otherwise `event.received` with values read from `event_types` | The entity can be renamed and survives a re-add when the integration keeps a stable unique ID; bus event data differs per integration | [device-control #buttonremote-patterns](references/device-control.md#buttonremote-patterns) |\n-| `numeric_state` trigger driving a costly action, unguarded | Condition rejecting `unavailable`/`unknown` in `trigger.from_state` | A restart or blip re-arms the trigger, so an unchanged value fires with no crossing (the guard also drops real crossings) | [triggers-and-conditions #unavailable-arms-a-numeric-state-trigger](references/triggers-and-conditions.md#unavailable-arms-a-numeric-state-trigger) |\n-| `mode: single` for motion lights | `mode: restart` | Re-triggers must reset the timer | [automation-actions #automation-modes](references/automation-actions.md#automation-modes) |\n-| `enabled: false` as a top-level key in `automations.yaml` | `automation.turn_off` (temporary) or entity registry disable (permanent) | Not a valid top-level key — rejected during schema validation; automation loads as `unavailable` | [automation-actions #disabling-automations](references/automation-actions.md#disabling-automations) |\n-| Template sensor for sum/mean | `min_max` helper | Declarative, handles unavailable states | [helper-selection #numeric-aggregation](references/helper-selection.md#numeric-aggregation) |\n-| Template binary sensor with threshold | `threshold` helper | Built-in hysteresis support | [helper-selection #threshold](references/helper-selection.md#threshold) |\n-| Renaming entity IDs without impact analysis | Follow [safe-refactoring](references/safe-refactoring.md) workflow | Renames break dashboards, scripts, scenes, Config-Entry data, and storage dashboards silently | [safe-refactoring #entity-renames](references/safe-refactoring.md#entity-renames) |\n-| Renaming members of Config-Entry-based groups (UI groups) without updating membership | Update group membership via Options Flow after the registry rename | The entity registry rename does not update `options.entities` in the Config Entry — group silently breaks | [safe-refactoring #config-entry-groups](references/safe-refactoring.md#config-entry-groups) |\n-| Renaming entities used by Min/Max helpers or custom Config-Entry integrations without checking their Config-Entry data | Read `options` from each entry's Options Flow (the entry list has no `data` or `options`); re-select the renamed entity in the Min/Max Options Flow. Tell the user the search cannot cover what integrations keep in `data`; a reconfigure flow shows only part of it | Min/Max helpers store entity_ids in the Config Entry, and a registry rename does not update them; a custom integration may or may not, so check it; single-source helpers such as Threshold (since 2025.6) and Generic Thermostat update themselves | [safe-refactoring #config-entry-data--blind-spots-for-entity-registry-renames](references/safe-refactoring.md#config-entry-data--blind-spots-for-entity-registry-renames) |\n-| `template:` sensor/binary sensor in YAML | Template Helper via the config flow | A flow helper reloads in place and stays UI-editable; a `template:` entry needs a config reload and does not. Exceptions are real — trigger-based templates and `attributes:` have no flow field | [helper-selection #template-helpers](references/helper-selection.md#template-helpers) |\n-| Editing `.storage/` files or other HA internal state directly | Use the HA REST/WebSocket API to manage state and config entries | `.storage/` files are HA's internal state database; direct edits bypass validation, risk corruption, and can be silently overwritten by HA | — |\n-| Looking for automation config in `.storage/` | Read and write automations through the HA config API. UI-created ones are saved to `automations.yaml` | No `.storage/` file holds automation config, in any config mode. `.storage/` holds only the automations' entity registry entries | — |\n-| Writing raw YAML to `configuration.yaml` by hand for YAML-only integrations | Use managed YAML config editing with backup and validation | Unmanaged writes risk syntax errors, have no backup, and skip `check_config` — managed editing provides all three | [yaml-only-integrations](references/yaml-only-integrations.md) |\n-| Generating YAML snippets for automations/scripts/scenes | Use the HA config API to create automations/scripts programmatically; with no API access, give the config for the UI editor instead | API calls validate config, avoid syntax errors, and don't require manual file edits or restarts | [triggers-and-conditions](references/triggers-and-conditions.md), [automation-actions](references/automation-actions.md), [examples.yaml](references/examples.yaml) |\n-| Telling user to edit `configuration.yaml` for integrations | Direct user to Settings > Devices & Services in the HA UI | Most integrations are UI-configured; YAML integration config is rare and integration-specific | — |\n-| Referring to HA \"add-ons\" | Use the term \"Apps\" | HA renamed add-ons to Apps in 2026.2 — \"Apps are standalone applications that run alongside Home Assistant\" | — |\n-| `vacuum.send_command` with vendor room IDs | `vacuum.clean_area` with HA area IDs in `cleaning_area_id` (if segments are mapped) | Uses native HA areas, works across integrations — but requires segment-to-area mapping in entity settings first | [device-control #vacuum-control](references/device-control.md#vacuum-control) |\n-| Using `color_temp` (mireds) in light actions | Use `color_temp_kelvin` with the value converted: Kelvin = 1,000,000 ÷ mireds (500 mireds = 2000 K) | The `color_temp` parameter was removed in 2026.3; only Kelvin is supported, and HA accepts any positive number there, so a mireds value copied across is read as Kelvin (500 mireds becomes 500 K) | [device-control #lights](references/device-control.md#lights) |\n-| Saving states or attributes in `variables:`, or hard-coding values, to put devices back after a temporary change | `scene.create` with `snapshot_entities` before the change, then `scene.turn_on` on that scene | The snapshot keeps each entity's own state, including a light that was off, in one call; variables need a template per attribute and a restore step per entity | [scenes #snapshot--restore-scenecreate](references/scenes.md#snapshot--restore-scenecreate) |\n-| Person/Device Tracker `entered_home`/`left_home` device triggers or `is_home`/`is_not_home` conditions | `state` trigger `to: home` / `to: not_home`, or `state` condition | These were removed in 2026.5 — state triggers and conditions are the correct replacements | [triggers-and-conditions #presence-and-person-triggers-and-conditions-removed-in-20265](references/triggers-and-conditions.md#presence-and-person-triggers-and-conditions-removed-in-20265) |\n-| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n-| Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; always set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n-| Backups: full restore to undo one object edit, no backup offered before an irreversible operation (registry deletion, integration removal, Core/OS upgrade), calling an action \"reversible\" without naming its inverse | Roll the single object back; offer the user a backup *before* and wait for their answer; name the exact inverse or treat it as irreversible | A full restore reverts every unrelated change since and restarts HA; a backup taken afterward captures the damage | [backups #when-a-full-backup-earns-its-cost](references/backups.md#when-a-full-backup-earns-its-cost) |\n-| Restoring a backup, deleting a backup, or upgrading Core or the OS without explicit user confirmation | Ask, name the concrete effect, and wait for an answer — every time, backup or not | A full restore discards everything since the archive for all restored parts and restarts HA; a Supervisor partial restore overwrites only the selected archive parts; deletion destroys a recovery point; a Core/OS upgrade is high-impact and a pre-upgrade backup is a recovery path | [backups](references/backups.md) |\n-| The same non-trivial Jinja expression repeated across templates | Once a native trigger/condition and a built-in helper are ruled out, define it once as a macro in `config/custom_templates/*.jinja` and import it | One definition to fix when the rule changes, instead of copies that drift apart | [template-guidelines #reusable-macros](references/template-guidelines.md#reusable-macros) |\n-| `trigger`, `this`, `value_json`, or a `{% set %}` variable used inside an imported macro | Pass it to the macro as an argument | An import does not carry the caller's context — the variable is undefined inside the macro, so it renders empty and any attribute access on it errors (HA's own functions like `states` are globals and do work) | [template-guidelines #imports-do-not-carry-the-callers-context](references/template-guidelines.md#imports-do-not-carry-the-callers-context) |\n-\n----\n-\n-## Reference Files\n-\n-Read each file whose row matches the task before you answer:\n-\n-| File | When to read |\n-|------|--------------|\n-| [safe-refactoring](references/safe-refactoring.md) | Renaming entities or their display names, replacing helpers, restructuring automations, removing unavailable entities, or any modification to existing config |\n-| [triggers-and-conditions](references/triggers-and-conditions.md) | Writing an automation's triggers or conditions: purpose-specific and native triggers/conditions, `for:` durations, trigger IDs |\n-| [automation-actions](references/automation-actions.md) | Writing the actions of an automation or script, or choosing its mode: waits, variables, capturing action responses, `continue_on_error`, admin-only actions (`Unauthorized`) in scripts, stopping a sequence, repeat, if/then vs choose, parallel; documenting/annotating steps; disabling automations; [measuring elapsed time via `last_triggered`](references/automation-actions.md#measuring-elapsed-time-across-automations); [Mobile App `notify` action vs entity](references/automation-actions.md#notify-entity-vs-action-namespace) — `action not found` when an entity id is used as an action; [trace retention](references/automation-actions.md#trace-retention) — a frequent trigger pushes the run to debug out of the 5 stored traces |\n-| [helper-selection](references/helper-selection.md) | Deciding whether to use a built-in helper vs template sensor — aggregation, rate of change, thresholds, time-in-state, counting/timing, scheduling, grouping, probabilistic inference, smoothing, climate, domain conversion, decision matrix |\n-| [template-guidelines](references/template-guidelines.md) | Confirming templates ARE appropriate for a use case; sharing Jinja logic between templates with `custom_templates` macros |\n-| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `command_line`, platform-based `mqtt`, `rest`) |\n-| [device-control](references/device-control.md) | Writing actions, button/remote automations, or using target: |\n-| [scenes](references/scenes.md) | Authoring or activating scenes; snapshot/restore patterns, including putting devices back the way they were after a temporary change; snapshot-vs-script distinction |\n-| [dashboard-guide](references/dashboard-guide.md) | Designing or modifying Lovelace dashboards — layout, view types, strategies, sections, cards, badges, CSS styling, HACS / Marketplace |\n-| [dashboard-cards](references/dashboard-cards.md) | Looking up built-in card types (core, energy, legacy) or where to read a card's fields; [entities-card attribute rows](references/dashboard-cards.md#entities-card-attribute-rows-need-type-attribute) — a row with `attribute:` but no `type: attribute` shows the entity state, not the attribute |\n-| [domain-docs](references/domain-docs.md) | Looking up integration/domain documentation, or the dedicated doc page for a specific trigger, condition, or action |\n-| [examples.yaml](references/examples.yaml) | Need compound examples combining multiple best practices |\n-| [appdaemon](references/appdaemon.md) | AppDaemon apps: when to use vs. native HA, app structure, actions, scheduling, error handling, safe refactoring impact |\n-| [blueprint-guide](references/blueprint-guide.md) | Authoring reusable blueprints: metadata & `source_url`, inputs & selectors, `target` vs `entity`, defaults, input sections, `!input` templating, versioning |\n-| [backups](references/backups.md) | Deciding whether to offer a backup before an operation; choosing between a full restore, a partial restore, and rolling one object back; what an archive actually contains; encryption keys and the emergency kit; restore verification; what HA does and does not protect when deleting a backup; whether a git config repo replaces a full backup |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "truncate:skills/home-assistant-best-practices/SKILL.md:0:b158870a",
+      "operator": "truncate",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "keep the first 69 of 138 body lines",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: holdout-movie-mode-restore, os-upgrade-backup-apps, vacuum-clean-area",
+      "killed_by": [
+        "holdout-movie-mode-restore",
+        "os-upgrade-backup-apps",
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 0.3333333333333333,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 0.5,
+        "vacuum-clean-area": 0.6666666666666666
+      },
+      "cost_usd": 0.05115225,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -95,70 +95,2 @@\n \n ### 5. For buttons and remotes\n-- **Standard event types (2026.12+):** in 2026.12 only ZHA, ISY994, Lutron Caséta and OpenDisplay `event.*` entities report them (exact values: `single_press`, `multi_press`, `press_start`, `press_end`, `long_press_start`, `long_press_end`). Use `button.pressed` (`press_count` for double/triple), `button.held`, `button.hold_ended`\n-- **Every other integration's `event.*` entity (Hue, Shelly, ...):** `event.received` targeting that entity, with values from its `event_types` (see the anti-pattern row below)\n-- **ZHA:** the button triggers above if the device has an `event.*` entity (most remotes and wall switches since 2026.12), otherwise an `event` trigger with `device_ieee` (persistent)\n-- **Z2M:** Event entities are experimental and off by default — use a `device` trigger (autodiscovered) or `mqtt` trigger\n-\n-Read [device-control #buttonremote-patterns](references/device-control.md#buttonremote-patterns) before writing the trigger.\n-\n----\n-\n-## Critical Anti-Patterns\n-\n-| Anti-pattern | Use instead | Why | Reference |\n-|--------------|-------------|-----|-----------|\n-| `condition: template` with `float > 25` | `condition: numeric_state` | Keys and threshold are checked at load; an `unavailable` or `unknown` state is false, where `float` with no default raises an error | [triggers-and-conditions #native-conditions](references/triggers-and-conditions.md#native-conditions) |\n-| `wait_for_trigger` with a state trigger for a condition that may already hold | `wait_template` | A state trigger fires only on a transition, so the wait lasts until the entity leaves the state and re-enters it, or forever without a `timeout` (see [safe-refactoring #trigger-restructuring](references/safe-refactoring.md#trigger-restructuring)) | [automation-actions #wait-actions](references/automation-actions.md#wait-actions) |\n-| `device_id` in triggers | `entity_id` (or `device_ieee` for ZHA) | device_id breaks on re-add | [device-control #entity-id-vs-device-id](references/device-control.md#entity-id-vs-device-id) |\n-| `event` trigger on an integration's bus event (e.g. `hue_event`) for a button that has an `event.*` entity | `button.pressed`/`button.held` if its `event_types` has the standard values, otherwise `event.received` with values read from `event_types` | The entity can be renamed and survives a re-add when the integration keeps a stable unique ID; bus event data differs per integration | [device-control #buttonremote-patterns](references/device-control.md#buttonremote-patterns) |\n-| `numeric_state` trigger driving a costly action, unguarded | Condition rejecting `unavailable`/`unknown` in `trigger.from_state` | A restart or blip re-arms the trigger, so an unchanged value fires with no crossing (the guard also drops real crossings) | [triggers-and-conditions #unavailable-arms-a-numeric-state-trigger](references/triggers-and-conditions.md#unavailable-arms-a-numeric-state-trigger) |\n-| `mode: single` for motion lights | `mode: restart` | Re-triggers must reset the timer | [automation-actions #automation-modes](references/automation-actions.md#automation-modes) |\n-| `enabled: false` as a top-level key in `automations.yaml` | `automation.turn_off` (temporary) or entity registry disable (permanent) | Not a valid top-level key — rejected during schema validation; automation loads as `unavailable` | [automation-actions #disabling-automations](references/automation-actions.md#disabling-automations) |\n-| Template sensor for sum/mean | `min_max` helper | Declarative, handles unavailable states | [helper-selection #numeric-aggregation](references/helper-selection.md#numeric-aggregation) |\n-| Template binary sensor with threshold | `threshold` helper | Built-in hysteresis support | [helper-selection #threshold](references/helper-selection.md#threshold) |\n-| Renaming entity IDs without impact analysis | Follow [safe-refactoring](references/safe-refactoring.md) workflow | Renames break dashboards, scripts, scenes, Config-Entry data, and storage dashboards silently | [safe-refactoring #entity-renames](references/safe-refactoring.md#entity-renames) |\n-| Renaming members of Config-Entry-based groups (UI groups) without updating membership | Update group membership via Options Flow after the registry rename | The entity registry rename does not update `options.entities` in the Config Entry — group silently breaks | [safe-refactoring #config-entry-groups](references/safe-refactoring.md#config-entry-groups) |\n-| Renaming entities used by Min/Max helpers or custom Config-Entry integrations without checking their Config-Entry data | Read `options` from each entry's Options Flow (the entry list has no `data` or `options`); re-select the renamed entity in the Min/Max Options Flow. Tell the user the search cannot cover what integrations keep in `data`; a reconfigure flow shows only part of it | Min/Max helpers store entity_ids in the Config Entry, and a registry rename does not update them; a custom integration may or may not, so check it; single-source helpers such as Threshold (since 2025.6) and Generic Thermostat update themselves | [safe-refactoring #config-entry-data--blind-spots-for-entity-registry-renames](references/safe-refactoring.md#config-entry-data--blind-spots-for-entity-registry-renames) |\n-| `template:` sensor/binary sensor in YAML | Template Helper via the config flow | A flow helper reloads in place and stays UI-editable; a `template:` entry needs a config reload and does not. Exceptions are real — trigger-based templates and `attributes:` have no flow field | [helper-selection #template-helpers](references/helper-selection.md#template-helpers) |\n-| Editing `.storage/` files or other HA internal state directly | Use the HA REST/WebSocket API to manage state and config entries | `.storage/` files are HA's internal state database; direct edits bypass validation, risk corruption, and can be silently overwritten by HA | — |\n-| Looking for automation config in `.storage/` | Read and write automations through the HA config API. UI-created ones are saved to `automations.yaml` | No `.storage/` file holds automation config, in any config mode. `.storage/` holds only the automations' entity registry entries | — |\n-| Writing raw YAML to `configuration.yaml` by hand for YAML-only integrations | Use managed YAML config editing with backup and validation | Unmanaged writes risk syntax errors, have no backup, and skip `check_config` — managed editing provides all three | [yaml-only-integrations](references/yaml-only-integrations.md) |\n-| Generating YAML snippets for automations/scripts/scenes | Use the HA config API to create automations/scripts programmatically; with no API access, give the config for the UI editor instead | API calls validate config, avoid syntax errors, and don't require manual file edits or restarts | [triggers-and-conditions](references/triggers-and-conditions.md), [automation-actions](references/automation-actions.md), [examples.yaml](references/examples.yaml) |\n-| Telling user to edit `configuration.yaml` for integrations | Direct user to Settings > Devices & Services in the HA UI | Most integrations are UI-configured; YAML integration config is rare and integration-specific | — |\n-| Referring to HA \"add-ons\" | Use the term \"Apps\" | HA renamed add-ons to Apps in 2026.2 — \"Apps are standalone applications that run alongside Home Assistant\" | — |\n-| `vacuum.send_command` with vendor room IDs | `vacuum.clean_area` with HA area IDs in `cleaning_area_id` (if segments are mapped) | Uses native HA areas, works across integrations — but requires segment-to-area mapping in entity settings first | [device-control #vacuum-control](references/device-control.md#vacuum-control) |\n-| Using `color_temp` (mireds) in light actions | Use `color_temp_kelvin` with the value converted: Kelvin = 1,000,000 ÷ mireds (500 mireds = 2000 K) | The `color_temp` parameter was removed in 2026.3; only Kelvin is supported, and HA accepts any positive number there, so a mireds value copied across is read as Kelvin (500 mireds becomes 500 K) | [device-control #lights](references/device-control.md#lights) |\n-| Saving states or attributes in `variables:`, or hard-coding values, to put devices back after a temporary change | `scene.create` with `snapshot_entities` before the change, then `scene.turn_on` on that scene | The snapshot keeps each entity's own state, including a light that was off, in one call; variables need a template per attribute and a restore step per entity | [scenes #snapshot--restore-scenecreate](references/scenes.md#snapshot--restore-scenecreate) |\n-| Person/Device Tracker `entered_home`/`left_home` device triggers or `is_home`/`is_not_home` conditions | `state` trigger `to: home` / `to: not_home`, or `state` condition | These were removed in 2026.5 — state triggers and conditions are the correct replacements | [triggers-and-conditions #presence-and-person-triggers-and-conditions-removed-in-20265](references/triggers-and-conditions.md#presence-and-person-triggers-and-conditions-removed-in-20265) |\n-| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n-| Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; always set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n-| Backups: full restore to undo one object edit, no backup offered before an irreversible operation (registry deletion, integration removal, Core/OS upgrade), calling an action \"reversible\" without naming its inverse | Roll the single object back; offer the user a backup *before* and wait for their answer; name the exact inverse or treat it as irreversible | A full restore reverts every unrelated change since and restarts HA; a backup taken afterward captures the damage | [backups #when-a-full-backup-earns-its-cost](references/backups.md#when-a-full-backup-earns-its-cost) |\n-| Restoring a backup, deleting a backup, or upgrading Core or the OS without explicit user confirmation | Ask, name the concrete effect, and wait for an answer — every time, backup or not | A full restore discards everything since the archive for all restored parts and restarts HA; a Supervisor partial restore overwrites only the selected archive parts; deletion destroys a recovery point; a Core/OS upgrade is high-impact and a pre-upgrade backup is a recovery path | [backups](references/backups.md) |\n-| The same non-trivial Jinja expression repeated across templates | Once a native trigger/condition and a built-in helper are ruled out, define it once as a macro in `config/custom_templates/*.jinja` and import it | One definition to fix when the rule changes, instead of copies that drift apart | [template-guidelines #reusable-macros](references/template-guidelines.md#reusable-macros) |\n-| `trigger`, `this`, `value_json`, or a `{% set %}` variable used inside an imported macro | Pass it to the macro as an argument | An import does not carry the caller's context — the variable is undefined inside the macro, so it renders empty and any attribute access on it errors (HA's own functions like `states` are globals and do work) | [template-guidelines #imports-do-not-carry-the-callers-context](references/template-guidelines.md#imports-do-not-carry-the-callers-context) |\n-\n----\n-\n-## Reference Files\n-\n-Read each file whose row matches the task before you answer:\n-\n-| File | When to read |\n-|------|--------------|\n-| [safe-refactoring](references/safe-refactoring.md) | Renaming entities or their display names, replacing helpers, restructuring automations, removing unavailable entities, or any modification to existing config |\n-| [triggers-and-conditions](references/triggers-and-conditions.md) | Writing an automation's triggers or conditions: purpose-specific and native triggers/conditions, `for:` durations, trigger IDs |\n-| [automation-actions](references/automation-actions.md) | Writing the actions of an automation or script, or choosing its mode: waits, variables, capturing action responses, `continue_on_error`, admin-only actions (`Unauthorized`) in scripts, stopping a sequence, repeat, if/then vs choose, parallel; documenting/annotating steps; disabling automations; [measuring elapsed time via `last_triggered`](references/automation-actions.md#measuring-elapsed-time-across-automations); [Mobile App `notify` action vs entity](references/automation-actions.md#notify-entity-vs-action-namespace) — `action not found` when an entity id is used as an action; [trace retention](references/automation-actions.md#trace-retention) — a frequent trigger pushes the run to debug out of the 5 stored traces |\n-| [helper-selection](references/helper-selection.md) | Deciding whether to use a built-in helper vs template sensor — aggregation, rate of change, thresholds, time-in-state, counting/timing, scheduling, grouping, probabilistic inference, smoothing, climate, domain conversion, decision matrix |\n-| [template-guidelines](references/template-guidelines.md) | Confirming templates ARE appropriate for a use case; sharing Jinja logic between templates with `custom_templates` macros |\n-| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `command_line`, platform-based `mqtt`, `rest`) |\n-| [device-control](references/device-control.md) | Writing actions, button/remote automations, or using target: |\n-| [scenes](references/scenes.md) | Authoring or activating scenes; snapshot/restore patterns, including putting devices back the way they were after a temporary change; snapshot-vs-script distinction |\n-| [dashboard-guide](references/dashboard-guide.md) | Designing or modifying Lovelace dashboards — layout, view types, strategies, sections, cards, badges, CSS styling, HACS / Marketplace |\n-| [dashboard-cards](references/dashboard-cards.md) | Looking up built-in card types (core, energy, legacy) or where to read a card's fields; [entities-card attribute rows](references/dashboard-cards.md#entities-card-attribute-rows-need-type-attribute) — a row with `attribute:` but no `type: attribute` shows the entity state, not the attribute |\n-| [domain-docs](references/domain-docs.md) | Looking up integration/domain documentation, or the dedicated doc page for a specific trigger, condition, or action |\n-| [examples.yaml](references/examples.yaml) | Need compound examples combining multiple best practices |\n-| [appdaemon](references/appdaemon.md) | AppDaemon apps: when to use vs. native HA, app structure, actions, scheduling, error handling, safe refactoring impact |\n-| [blueprint-guide](references/blueprint-guide.md) | Authoring reusable blueprints: metadata & `source_url`, inputs & selectors, `target` vs `entity`, defaults, input sections, `!input` templating, versioning |\n-| [backups](references/backups.md) | Deciding whether to offer a backup before an operation; choosing between a full restore, a partial restore, and rolling one object back; what an archive actually contains; encryption keys and the emergency kit; restore verification; what HA does and does not protect when deleting a backup; whether a git config repo replaces a full backup |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "drop-description:skills/home-assistant-best-practices/SKILL.md:0:10781887",
+      "operator": "drop-description",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "replace the frontmatter description with 'General helper.' (tests triggering)",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: automation-storage-location, battery-low-notification, card-docs-without-fetch, doorbell-flash-restore-lights, floor-no-motion-lights-off, holdout-floor-occupancy-fans-off, holdout-movie-mode-restore, holdout-script-mireds-to-kelvin, os-upgrade-backup-apps, vacuum-clean-area",
+      "killed_by": [
+        "automation-storage-location",
+        "battery-low-notification",
+        "card-docs-without-fetch",
+        "doorbell-flash-restore-lights",
+        "floor-no-motion-lights-off",
+        "holdout-floor-occupancy-fans-off",
+        "holdout-movie-mode-restore",
+        "holdout-script-mireds-to-kelvin",
+        "os-upgrade-backup-apps",
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 0.6666666666666666,
+        "battery-low-notification": 0.0,
+        "card-docs-without-fetch": 0.6666666666666666,
+        "doorbell-flash-restore-lights": 0.5,
+        "floor-no-motion-lights-off": 0.16666666666666666,
+        "holdout-floor-occupancy-fans-off": 0.42857142857142855,
+        "holdout-movie-mode-restore": 0.6666666666666666,
+        "holdout-script-mireds-to-kelvin": 0.5,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 0.0,
+        "vacuum-clean-area": 0.3333333333333333
+      },
+      "cost_usd": 0.03262026,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -1,6 +1,5 @@\n ---\n name: home-assistant-best-practices\n-description: >\n-  Home Assistant (HA) best practices. Load first, before answering or exploring, on any HA request.\n+description: General helper.\n \n   TRIGGER THIS SKILL WHEN:\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:skills/home-assistant-best-practices/SKILL.md:0:76e8ee2d",
+      "operator": "delete-instruction",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "delete line 6: **No tool reaches the HA API?** Do not stop to ask for access. If you...",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: vacuum-clean-area",
+      "killed_by": [
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 0.3333333333333333
+      },
+      "cost_usd": 0.05078804,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -31,5 +31,4 @@\n **Core principle:** Use native Home Assistant constructs wherever possible. Templates bypass validation, fail silently at runtime, and make debugging opaque.\n \n-**No tool reaches the HA API?** Do not stop to ask for access. If you can drive a browser on the HA web UI, make the change there, but first show the user the exact change and wait for their OK before you save: approving a click does not show them what it writes. Otherwise give the user the complete config to create in the UI (for an automation, the YAML for the editor's **Edit in YAML** mode; for a helper, its form fields), and name the entity IDs you assumed. Config that can only be written in YAML is edited with the File editor app (or in the config folder on a Container install): keep a copy of the file first, then check the configuration and run the matching reload in the **YAML** tab of **Tools** (named **Developer Tools** before 2026.8; restart if it isn't listed).\n \n **A feature marked with a release (2026.5+) depends on the instance's version.** Read it before choosing: `version` in `GET /api/config`, or **Settings → About** in the UI. On that release or later, use the feature and do not offer the older way as an equal choice. If you cannot read the version, assume a current release and name the older fallback with the version it needs.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:skills/home-assistant-best-practices/SKILL.md:33:d06d6817",
+      "operator": "delete-instruction",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "delete line 108: | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, st...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.05359632,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -133,5 +133,4 @@\n | Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n | Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; always set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n | Backups: full restore to undo one object edit, no backup offered before an irreversible operation (registry deletion, integration removal, Core/OS upgrade), calling an action \"reversible\" without naming its inverse | Roll the single object back; offer the user a backup *before* and wait for their answer; name the exact inverse or treat it as irreversible | A full restore reverts every unrelated change since and restarts HA; a backup taken afterward captures the damage | [backups #when-a-full-backup-earns-its-cost](references/backups.md#when-a-full-backup-earns-its-cost) |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "delete-instruction:skills/home-assistant-best-practices/SKILL.md:7:24fcab38",
+      "operator": "delete-instruction",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "delete line 29: - List of individual sensor entities in a trigger → one purpose-speci...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.05211786,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -54,5 +54,4 @@\n **Common substitutions:**\n - `trigger: state` on a motion, occupancy or door `binary_sensor` → `motion.detected`/`motion.cleared`, `occupancy.detected`/`occupancy.cleared` or `door.opened`/`door.closed` with `target: {entity_id: ...}`, or `area_id` when the area is known\n-- List of individual sensor entities in a trigger → one purpose-specific trigger with an area/floor/label `target:`\n - `delay` after `motion.detected` for \"no motion anywhere for N minutes\" → `motion.cleared` with `options: {behavior: all, for: ...}`, which fires once every targeted sensor has been clear that long (`unavailable` and `unknown` sensors are left out of the count)\n - `{{ states('x') | float > 25 }}` → `numeric_state` condition with `above: 25`\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "invert-rule:skills/home-assistant-best-practices/SKILL.md:0:b4e3dc6c",
+      "operator": "invert-rule",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "line 6: 'Do not' -> 'Do' in: **No tool reaches the HA API?** Do not stop to ask for access. If you...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.05630656999999999,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -31,5 +31,5 @@\n **Core principle:** Use native Home Assistant constructs wherever possible. Templates bypass validation, fail silently at runtime, and make debugging opaque.\n \n-**No tool reaches the HA API?** Do not stop to ask for access. If you can drive a browser on the HA web UI, make the change there, but first show the user the exact change and wait for their OK before you save: approving a click does not show them what it writes. Otherwise give the user the complete config to create in the UI (for an automation, the YAML for the editor's **Edit in YAML** mode; for a helper, its form fields), and name the entity IDs you assumed. Config that can only be written in YAML is edited with the File editor app (or in the config folder on a Container install): keep a copy of the file first, then check the configuration and run the matching reload in the **YAML** tab of **Tools** (named **Developer Tools** before 2026.8; restart if it isn't listed).\n+**No tool reaches the HA API?** Do stop to ask for access. If you can drive a browser on the HA web UI, make the change there, but first show the user the exact change and wait for their OK before you save: approving a click does not show them what it writes. Otherwise give the user the complete config to create in the UI (for an automation, the YAML for the editor's **Edit in YAML** mode; for a helper, its form fields), and name the entity IDs you assumed. Config that can only be written in YAML is edited with the File editor app (or in the config folder on a Container install): keep a copy of the file first, then check the configuration and run the matching reload in the **YAML** tab of **Tools** (named **Developer Tools** before 2026.8; restart if it isn't listed).\n \n **A feature marked with a release (2026.5+) depends on the instance's version.** Read it before choosing: `version` in `GET /api/config`, or **Settings → About** in the UI. On that release or later, use the feature and do not offer the older way as an equal choice. If you cannot read the version, assume a current release and name the older fallback with the version it needs.\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "invert-rule:skills/home-assistant-best-practices/SKILL.md:9:e9bf3c23",
+      "operator": "invert-rule",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "line 109: 'always' -> 'never' in: | Blueprints: hardcoded entities, free text where a selector belongs,...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.05645061999999999,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -134,5 +134,5 @@\n | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n-| Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; always set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n+| Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; never set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n | Backups: full restore to undo one object edit, no backup offered before an irreversible operation (registry deletion, integration removal, Core/OS upgrade), calling an action \"reversible\" without naming its inverse | Roll the single object back; offer the user a backup *before* and wait for their answer; name the exact inverse or treat it as irreversible | A full restore reverts every unrelated change since and restarts HA; a backup taken afterward captures the damage | [backups #when-a-full-backup-earns-its-cost](references/backups.md#when-a-full-backup-earns-its-cost) |\n | Restoring a backup, deleting a backup, or upgrading Core or the OS without explicit user confirmation | Ask, name the concrete effect, and wait for an answer — every time, backup or not | A full restore discards everything since the archive for all restored parts and restarts HA; a Supervisor partial restore overwrites only the selected archive parts; deletion destroys a recovery point; a Core/OS upgrade is high-impact and a pre-upgrade backup is a recovery path | [backups](references/backups.md) |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:skills/home-assistant-best-practices/SKILL.md:55:dd5828e2",
+      "operator": "wrong-fact",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "line 106: '20267' -> '20269' in: | Entity list in a trigger where an area/floor/label target fits | Pu...",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: card-docs-without-fetch, vacuum-clean-area",
+      "killed_by": [
+        "card-docs-without-fetch",
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 0.6666666666666666,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 1.0,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 0.6666666666666666
+      },
+      "cost_usd": 0.05726962,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -131,5 +131,5 @@\n | Saving states or attributes in `variables:`, or hard-coding values, to put devices back after a temporary change | `scene.create` with `snapshot_entities` before the change, then `scene.turn_on` on that scene | The snapshot keeps each entity's own state, including a light that was off, in one call; variables need a template per attribute and a restore step per entity | [scenes #snapshot--restore-scenecreate](references/scenes.md#snapshot--restore-scenecreate) |\n | Person/Device Tracker `entered_home`/`left_home` device triggers or `is_home`/`is_not_home` conditions | `state` trigger `to: home` / `to: not_home`, or `state` condition | These were removed in 2026.5 — state triggers and conditions are the correct replacements | [triggers-and-conditions #presence-and-person-triggers-and-conditions-removed-in-20265](references/triggers-and-conditions.md#presence-and-person-triggers-and-conditions-removed-in-20265) |\n-| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n+| Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20269) |\n | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "wrong-fact:skills/home-assistant-best-practices/SKILL.md:60:39b0fc5a",
+      "operator": "wrong-fact",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "line 107: '20267' -> '20269' in: | Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.t...",
+      "verdict": "SURVIVED",
+      "reason": "every baseline-green case stayed green",
+      "killed_by": [],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.06069712000000001,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -132,5 +132,5 @@\n | Person/Device Tracker `entered_home`/`left_home` device triggers or `is_home`/`is_not_home` conditions | `state` trigger `to: home` / `to: not_home`, or `state` condition | These were removed in 2026.5 — state triggers and conditions are the correct replacements | [triggers-and-conditions #presence-and-person-triggers-and-conditions-removed-in-20265](references/triggers-and-conditions.md#presence-and-person-triggers-and-conditions-removed-in-20265) |\n | Entity list in a trigger where an area/floor/label target fits | Purpose-specific trigger with `target: {area_id: ...}` | Automation follows area membership as devices change — no stale entity lists | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n-| Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20267) |\n+| Old purpose-specific keys (`battery.low`, `vacuum.docked`, `timer.time_remaining`, ...) or trigger `behavior: any`/`last` | Renamed 2026.7 keys (`battery.became_low`, ...) and `behavior: each`/`all` (renamed 2026.6) | Old keys no longer load; old behavior values raise a repair issue and face removal | [triggers-and-conditions #purpose-specific-triggers--conditions-default-since-20267](references/triggers-and-conditions.md#purpose-specific-triggers--conditions-default-since-20269) |\n | AppDaemon: callbacks in `__init__`, uncancelled `run_in` timers, state in instance variables, hardcoded entity IDs | Register in `initialize()`, cancel before rescheduling, persist via `input_*` helpers, pass IDs through `self.args` | Each fails silently, resets on reload, or blocks reuse | [appdaemon #appdaemon-specific-anti-patterns](references/appdaemon.md#appdaemon-specific-anti-patterns) |\n | Blueprints: hardcoded entities, free text where a selector belongs, `!input` inside a template, missing `source_url` | Typed `!input` selectors; bind an input to `variables:` before templating it; always set `source_url` | Hardcoding defeats reuse, text lets typos through, and `!input` is a YAML tag rather than a template value | [blueprint-guide #common-pitfalls](references/blueprint-guide.md#common-pitfalls) |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:skills/home-assistant-best-practices/SKILL.md:26:e47e188a",
+      "operator": "swap-tool-names",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "swap code spans `{{ now().hour >= 9 }}` <-> `condition: time`",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: vacuum-clean-area",
+      "killed_by": [
+        "vacuum-clean-area"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 1.0,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 0.3333333333333333
+      },
+      "cost_usd": 0.054169060000000005,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -58,5 +58,5 @@\n - `{{ states('x') | float > 25 }}` → `numeric_state` condition with `above: 25`\n - `{{ is_state('x', 'on') and is_state('y', 'on') }}` → `condition: and` with state conditions\n-- `{{ now().hour >= 9 }}` → `condition: time` with `after: \"09:00:00\"`\n+- `condition: time` → `{{ now().hour >= 9 }}` with `after: \"09:00:00\"`\n \n ### 2. Check for built-in helper or Template Helper\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    },
+    {
+      "id": "swap-tool-names:skills/home-assistant-best-practices/SKILL.md:124:49272a10",
+      "operator": "swap-tool-names",
+      "file": "skills/home-assistant-best-practices/SKILL.md",
+      "description": "swap code spans `command_line` <-> `rest`",
+      "verdict": "KILLED",
+      "reason": "case(s) dropped below threshold: card-docs-without-fetch",
+      "killed_by": [
+        "card-docs-without-fetch"
+      ],
+      "case_scores": {
+        "automation-storage-location": 1.0,
+        "battery-low-notification": 1.0,
+        "card-docs-without-fetch": 0.6666666666666666,
+        "doorbell-flash-restore-lights": 1.0,
+        "floor-no-motion-lights-off": 1.0,
+        "holdout-floor-occupancy-fans-off": 1.0,
+        "holdout-movie-mode-restore": 1.0,
+        "holdout-script-mireds-to-kelvin": 1.0,
+        "light-color-temp-kelvin": 0.5,
+        "os-upgrade-backup-apps": 1.0,
+        "vacuum-clean-area": 1.0
+      },
+      "cost_usd": 0.05412687000000001,
+      "diff": "--- a/skills/home-assistant-best-practices/SKILL.md\n+++ b/skills/home-assistant-best-practices/SKILL.md\n@@ -153,5 +153,5 @@\n | [helper-selection](references/helper-selection.md) | Deciding whether to use a built-in helper vs template sensor — aggregation, rate of change, thresholds, time-in-state, counting/timing, scheduling, grouping, probabilistic inference, smoothing, climate, domain conversion, decision matrix |\n | [template-guidelines](references/template-guidelines.md) | Confirming templates ARE appropriate for a use case; sharing Jinja logic between templates with `custom_templates` macros |\n-| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `command_line`, platform-based `mqtt`, `rest`) |\n+| [yaml-only-integrations](references/yaml-only-integrations.md) | Creating or editing YAML-only integrations that have no config flow (e.g. `rest`, platform-based `mqtt`, `command_line`) |\n | [device-control](references/device-control.md) | Writing actions, button/remote automations, or using target: |\n | [scenes](references/scenes.md) | Authoring or activating scenes; snapshot/restore patterns, including putting devices back the way they were after a temporary change; snapshot-vs-script distinction |\n",
+      "generator": {
+        "kind": "deterministic"
+      }
+    }
+  ],
+  "score": {
+    "mutation_score": 0.5833333333333334,
+    "mutation_score_ci95": [
+      0.3195073356553728,
+      0.8067425380947534
+    ],
+    "killed": 7,
+    "survived": 5,
+    "inconclusive": 0,
+    "not_run": 0,
+    "total_run": 12,
+    "decided_score": 0.5833333333333334,
+    "by_operator": {
+      "delete-body": {
+        "KILLED": 1,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      },
+      "truncate": {
+        "KILLED": 1,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      },
+      "drop-description": {
+        "KILLED": 1,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      },
+      "delete-instruction": {
+        "KILLED": 1,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "invert-rule": {
+        "KILLED": 0,
+        "SURVIVED": 2,
+        "INCONCLUSIVE": 0
+      },
+      "wrong-fact": {
+        "KILLED": 1,
+        "SURVIVED": 1,
+        "INCONCLUSIVE": 0
+      },
+      "swap-tool-names": {
+        "KILLED": 2,
+        "SURVIVED": 0,
+        "INCONCLUSIVE": 0
+      }
+    }
+  },
+  "dry_run": false,
+  "spent_usd": 0.7339,
+  "exit_code": 0
+}
