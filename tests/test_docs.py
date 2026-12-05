@@ -50,6 +50,13 @@ class TestDocs(unittest.TestCase):
                     "skills/litmus/SKILL.md", "commands/mutate.md"):
             self.assertNotIn("—", (ROOT / rel).read_text(encoding="utf-8"), rel)
 
+    def test_readme_links_are_absolute(self):
+        # PyPI shows README.md as the project page and cannot resolve a relative link or image.
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        relative = [m.group(1) for m in re.finditer(r"\]\(([^)\s]+)\)", readme)
+                    if not m.group(1).startswith(("https://", "http://", "#", "mailto:"))]
+        self.assertEqual(relative, [])
+
     def test_mutate_command_passes_only_the_plugin_dir_to_vacuity(self):
         text = (ROOT / "commands/mutate.md").read_text(encoding="utf-8")
         vacuity = [ln for ln in text.splitlines() if "/bin/litmus\" vacuity" in ln]

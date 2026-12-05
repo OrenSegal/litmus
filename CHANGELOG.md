@@ -2,9 +2,17 @@
 
 ## Unreleased
 
-- `publish.yml` uploads a tagged release to PyPI as `litmus-ci` through
-  trusted publishing. It can also be run by hand against an existing tag
-  (such as v0.3.0) and refuses a branch.
+## 0.3.1
+
+- First release on PyPI: `pip install litmus-ci`. README, skill and plugin
+  wrapper now point there. `pip install git+https://github.com/OrenSegal/litmus`
+  still installs unreleased changes from main.
+- `publish.yml` builds the sdist and wheel once, checks that the wheel installs
+  and runs in a clean venv, then uploads the same files to PyPI through trusted
+  publishing and attaches them to the GitHub Release. A hand run uploads to
+  TestPyPI as a dry run. It replaces `release.yml`.
+- README links are absolute, so the PyPI project page shows the score badge
+  and its links work.
 - README: Claude Code plugin install commands. The skill says how to install
   the engine when `litmus` is missing.
 

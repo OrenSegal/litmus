@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,14 +8,14 @@ dynamic = ["version"]
 description = "Mutation testing for LLM and agent eval suites. Can your eval fail? Breaks the skill on purpose and checks the evals notice."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Oren Segal" }]
 keywords = ["claude-code", "skills", "llm", "eval", "mutation-testing", "prompt-engineering", "ci"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -35,6 +35,7 @@ dev = ["pytest>=7", "coverage>=7", "ruff>=0.5", "mypy>=1.8", "build>=1"]
 
 [project.urls]
 Homepage = "https://github.com/OrenSegal/litmus"
+Documentation = "https://orensegal.github.io/litmus/"
 Repository = "https://github.com/OrenSegal/litmus"
 Issues = "https://github.com/OrenSegal/litmus/issues"
 Changelog = "https://github.com/OrenSegal/litmus/blob/main/CHANGELOG.md"

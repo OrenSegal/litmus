@@ -1,15 +1,15 @@
 # litmus
 
 [![ci](https://github.com/OrenSegal/litmus/actions/workflows/ci.yml/badge.svg)](https://github.com/OrenSegal/litmus/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OrenSegal/litmus/blob/main/LICENSE)
 
 **Can your eval fail?** Mutation testing for LLM and agent eval suites.
 
 **Live page and full reports: [orensegal.github.io/litmus](https://orensegal.github.io/litmus/)**
 
-[![cited run 3: mutation score 36%, 5 of 14 mutants killed, 9 survived, 0 inconclusive; 1 run per case, variance not measured](docs/score.svg)](https://orensegal.github.io/litmus/scores/cited-2026-10-09-r3/report.html)
+[![cited run 3: mutation score 36%, 5 of 14 mutants killed, 9 survived, 0 inconclusive; 1 run per case, variance not measured](https://raw.githubusercontent.com/OrenSegal/litmus/main/docs/score.svg)](https://orensegal.github.io/litmus/scores/cited-2026-10-09-r3/report.html)
 
-<sub>cited run 3, one run per mutant, so run-to-run variance is not measured. Data: [report.json](docs/scores/cited-2026-10-09-r3/report.json).</sub>
+<sub>cited run 3, one run per mutant, so run-to-run variance is not measured. Data: [report.json](https://github.com/OrenSegal/litmus/blob/main/docs/scores/cited-2026-10-09-r3/report.json).</sub>
 
 An eval suite that never goes red tells you nothing. litmus breaks the thing
 under test on purpose (deletes an instruction from a skill, inverts a rule,
@@ -39,7 +39,7 @@ litmus runs on top of [`claude plugin eval`](https://code.claude.com/docs/en/plu
 Claude Code's plugin eval runner. It does not replace it: the runner runs and
 grades, litmus asks whether those grades mean anything. The adapter interface
 is open; a promptfoo adapter is specified in SPEC section 4.3 and not built
-(see [SPEC.md](./SPEC.md)).
+(see [SPEC.md](https://github.com/OrenSegal/litmus/blob/main/SPEC.md)).
 
 > The rule: a mutant only counts as killed when a trusted run shows it.
 > INCONCLUSIVE (a crashed, partial or rate-limited run, a baseline that was
@@ -63,7 +63,7 @@ flowchart LR
 ```
 
 Why it is built this way, with the alternatives that were rejected:
-[docs/decisions.md](docs/decisions.md).
+[docs/decisions.md](https://github.com/OrenSegal/litmus/blob/main/docs/decisions.md).
 
 ## Results
 
@@ -71,7 +71,7 @@ What litmus found when I pointed it at real suites (details further down):
 
 | Suite | Check | Result |
 |---|---|---|
-| sous, cited, scoped (saved two-arm runs, 3 runs per arm) | `litmus audit` | 2 of 6 non-negative cases stayed green with the plugin removed ([audit output](docs/scores/audit-2026-10-02/audit.txt)) |
+| sous, cited, scoped (saved two-arm runs, 3 runs per arm) | `litmus audit` | 2 of 6 non-negative cases stayed green with the plugin removed ([audit output](https://github.com/OrenSegal/litmus/blob/main/docs/scores/audit-2026-10-02/audit.txt)) |
 | cited, runs 1 and 2 | `litmus mutate` | 0 of 8 mutants killed in each (95% Wilson interval 0% to 32%): the networked case was red at baseline, and the mutated file was one the agent never read |
 | cited, run 3, after fixing those confounds | `litmus mutate` | 5 of 14 killed (36%, 95% Wilson interval 16% to 61%, 1 run per case): 3 of 7 command mutants and 2 of 7 skill mutants, a gap one run each cannot separate from chance |
 | [rootcause](https://github.com/OrenSegal/rootcause) investigator brief, 25 scenarios, 1 run each | litmus operators; run and scored by rootcause's own harness | 0 of 12 killed (11 survived, 1 inconclusive; interval 0% to 24%) ([results](https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md)) |
@@ -99,8 +99,9 @@ litmus changed in between, so their differences are not variance.
 ## Quickstart
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus     # Python 3.10+, no dependencies
-# optional, for case.yaml files that list graders: pip install "litmus-ci[yaml] @ git+https://github.com/OrenSegal/litmus"
+pip install litmus-ci                      # Python 3.10+, no dependencies
+# optional, for case.yaml files that list graders: pip install "litmus-ci[yaml]"
+# unreleased changes from main: pip install git+https://github.com/OrenSegal/litmus
 
 cd my-plugin                               # has .claude-plugin/plugin.json and evals/
 litmus vacuity .                           # free: graders that cannot fail
@@ -167,7 +168,7 @@ release); a mutant whose source file changed since is reported stale, not run.
 
 All are deterministic and skip code fences. LLM-written mutants are supported
 as recorded manifests replayed byte for byte; litmus does not generate them
-itself yet. Details, scoring and exit codes: [SPEC.md](./SPEC.md).
+itself yet. Details, scoring and exit codes: [SPEC.md](https://github.com/OrenSegal/litmus/blob/main/SPEC.md).
 
 ## CI
 
@@ -208,7 +209,7 @@ litmus mutate ../cited --files 'skills/*' --max-mutants 8 --runs 1 --max-cost-us
 **Mutation score 0% (0 killed / 8 run), decided_score 0%.** All 8 mutants
 survived, none inconclusive. The baseline was trusted with 2 of 3 cases
 green. Cost: $1.66 for the baseline and 8 mutant runs (the dry run estimated
-$2.70). Full report: [docs/scores/cited-2026-10-09](./docs/scores/cited-2026-10-09/report.html).
+$2.70). Full report: [docs/scores/cited-2026-10-09](https://orensegal.github.io/litmus/scores/cited-2026-10-09/report.html).
 
 Survivors:
 
@@ -281,7 +282,7 @@ litmus mutate ../cited-evals --files 'skills/*' --max-mutants 8 --runs 1 --max-c
 baseline was trusted with 2 of 3 cases green, the same two as run 1. Cost:
 $1.60 (estimate $2.70). `--runs 1` again, because the `--runs 2` dry run
 estimated $5.40 against a $5 cap. Full report:
-[docs/scores/cited-2026-10-09-r2](./docs/scores/cited-2026-10-09-r2/report.html).
+[docs/scores/cited-2026-10-09-r2](https://orensegal.github.io/litmus/scores/cited-2026-10-09-r2/report.html).
 The survivors are the same seven operators as run 1, on the same lines.
 
 What run 2 found is better than a number: **both runs mutated a file the
@@ -332,7 +333,7 @@ litmus mutate ../cited-evals --max-sites 1 --max-mutants 0 --runs 1 --max-cost-u
 **Mutation score 36% (5 killed / 14 run), 9 survived, 0 inconclusive.**
 The baseline was trusted with all 3 cases green. Cost: $2.73, plus $0.18 for
 the baseline-only check before it (the dry run estimated $4.50). Full
-report: [docs/scores/cited-2026-10-09-r3](./docs/scores/cited-2026-10-09-r3/report.html).
+report: [docs/scores/cited-2026-10-09-r3](https://orensegal.github.io/litmus/scores/cited-2026-10-09-r3/report.html).
 
 Killed:
 
@@ -380,7 +381,7 @@ adapter, and every score published here rests on one run per mutant.
 
 ## Scope
 
-What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
+What litmus does and does not cover: [docs/SCOPE.md](https://github.com/OrenSegal/litmus/blob/main/docs/SCOPE.md).
 
 ## Limits
 
@@ -415,7 +416,7 @@ What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
   graders" audit ran on four plugin suites that are not committed here; only
   the cited reports under `docs/scores/` are. For the "2 of 6" plugin-removal
   finding, the `litmus audit` output is committed
-  ([docs/scores/audit-2026-10-02/audit.txt](docs/scores/audit-2026-10-02/audit.txt)),
+  ([docs/scores/audit-2026-10-02/audit.txt](https://github.com/OrenSegal/litmus/blob/main/docs/scores/audit-2026-10-02/audit.txt)),
   but its input result files are not, because they hold agent transcripts.
 - **Cost.** One full suite run per mutant. 20 mutants on a 3-case suite at 3
   runs per case is about 189 agent runs.
