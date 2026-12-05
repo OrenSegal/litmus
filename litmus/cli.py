@@ -52,7 +52,8 @@ def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-
         return cls(runner, runs=getattr(args, "runs", 1), provider=getattr(args, "provider", None),
                    grader=getattr(args, "grader", None), model=getattr(args, "model", None),
                    case_glob=getattr(args, "case", None), files_glob=getattr(args, "files", None),
-                   timeout=getattr(args, "timeout", None), promptfoo_bin=getattr(args, "promptfoo_bin", None))
+                   timeout=getattr(args, "timeout", None), promptfoo_bin=getattr(args, "promptfoo_bin", None),
+                   subject_globs=getattr(args, "subject", None), promptfoo_args=getattr(args, "promptfoo_arg", None))
     return cls(runner, eval_dir=getattr(args, "eval_dir", None), runs=getattr(args, "runs", 1),
                threshold=args.threshold, model=getattr(args, "model", None),
                judge_model=getattr(args, "judge_model", None), allow_tools=getattr(args, "allow_tools", None),
@@ -156,6 +157,12 @@ def _common(p: argparse.ArgumentParser) -> None:
                                       "anthropic:messages:claude-haiku-5-5, or litmus:claude-cli[:model] to use "
                                       "a Claude Code login through `claude -p`")
     p.add_argument("--grader", help="promptfoo: provider for model-graded assertions (passed as --grader)")
+    p.add_argument("--subject", action="append", metavar="GLOB",
+                   help="promptfoo: also mutate referenced files that match GLOB (relative to the staged copy), "
+                        "such as a SKILL.md loaded through a var; repeatable")
+    p.add_argument("--promptfoo-arg", action="append", metavar="ARG",
+                   help="promptfoo: pass ARG to promptfoo eval, e.g. --promptfoo-arg=--filter-first-n "
+                        "--promptfoo-arg=10; repeatable")
     p.add_argument("--promptfoo-bin", help="promptfoo: the promptfoo executable (default: promptfoo, or "
                                            "$LITMUS_PROMPTFOO_BIN)")
     p.add_argument("--eval-dir", help="eval directory below the plugin (default: manifest value, else evals)")

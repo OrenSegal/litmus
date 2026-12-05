@@ -150,8 +150,8 @@ def _expand(base: Path, ref: str) -> List[Path]:
     path, _fn = _split_fn(_strip_file(ref))
     p = Path(path) if Path(path).is_absolute() else base / path
     if any(ch in path for ch in "*?["):
-        return sorted(Path(x) for x in _glob.glob(str(p), recursive=True))
-    return [p]
+        return sorted(Path(os.path.normpath(x)) for x in _glob.glob(str(p), recursive=True))
+    return [Path(os.path.normpath(p))]
 
 
 # ---- prompts ---------------------------------------------------------------
@@ -271,7 +271,9 @@ class PromptfooAdapter:
     def __init__(self, runner: Optional[CommandRunner] = None, *, runs: int = 1, provider: Optional[str] = None,
                  grader: Optional[str] = None, model: Optional[str] = None, case_glob: Optional[str] = None,
                  timeout: Optional[float] = None, promptfoo_bin: Optional[str] = None,
-                 files_glob: Optional[str] = None, max_concurrency: int = 4, **_unused: Any) -> None:
+                 files_glob: Optional[str] = None, max_concurrency: int = 4,
+                 subject_globs: Optional[List[str]] = None, promptfoo_args: Optional[List[str]] = None,
+                 **_unused: Any) -> None:
         # **_unused: the CLI passes every adapter the claude-plugin-eval options.
         self.runner = runner or subprocess_runner
         self.runs = runs
@@ -282,6 +284,9 @@ class PromptfooAdapter:
         self.timeout = timeout
         self.promptfoo_bin = promptfoo_bin or os.environ.get("LITMUS_PROMPTFOO_BIN") or "promptfoo"
         self.files_glob = files_glob
+        self.subject_globs = list(subject_globs or [])
+        self.promptfoo_args = list(promptfoo_args or [])
+        self.graders_overridden = 0
         self.max_concurrency = max_concurrency
         self.prompts: List[PromptEntry] = []
         self.config_rel = ""
@@ -336,6 +341,8 @@ class PromptfooAdapter:
         if self.provider:
             cfg.pop("targets", None)
             cfg["providers"] = [self.provider_spec(self.provider)]
+        if self.grader:
+            cfg = self._override_graders(cfg, scfg_dir)
         providers = cfg.get("providers", cfg.get("targets"))
         self.multi_provider = isinstance(providers, list) and len(providers) > 1
         staged_config = stage / self.config_rel
@@ -350,6 +357,51 @@ class PromptfooAdapter:
         if not cases:
             raise PromptfooError(f"{config_path}: no tests found")
         return Suite(root=stage, eval_dir=scfg_dir, cases=cases, adapter=self.name, source=config_path)
+
+    def _override_graders(self, cfg: Dict[str, Any], cdir: Path) -> Dict[str, Any]:
+        """With `--grader`, every judge in the copy is that grader: `defaultTest.options.provider`,
+        each test's `options.provider` and each assertion's own `provider`, which promptfoo
+        prefers over `--grader`. Test files (YAML, JSON) in the copy are rewritten the same way."""
+        spec = self.provider_spec(str(self.grader))
+
+        def walk(obj: Any) -> Any:
+            if isinstance(obj, list):
+                return [walk(x) for x in obj]
+            if not isinstance(obj, dict):
+                return obj
+            out = {k: walk(v) for k, v in obj.items()}
+            if "provider" in out:
+                if out["provider"] != spec:
+                    self.graders_overridden += 1
+                out["provider"] = spec
+            return out
+
+        cfg = dict(cfg)
+        dt = cfg.get("defaultTest")
+        if isinstance(dt, dict):
+            dt = walk(dt)
+            dt.setdefault("options", {})
+            if isinstance(dt["options"], dict):
+                dt["options"]["provider"] = spec
+            cfg["defaultTest"] = dt
+        else:
+            cfg["defaultTest"] = {"options": {"provider": spec}} if dt is None else dt
+        tests = cfg.get("tests")
+        if isinstance(tests, list):
+            cfg["tests"] = [walk(t) if isinstance(t, dict) else t for t in tests]
+            files = [p for t in tests if isinstance(t, str)
+                     for p in _expand(cdir, t if t.startswith("file://") else "file://" + t)]
+        elif isinstance(tests, str):
+            files = _expand(cdir, tests if tests.startswith("file://") else "file://" + tests)
+        else:
+            files = []
+        for f in files:
+            if f.is_file() and f.suffix in (".yaml", ".yml", ".json"):
+                data = walk(_load_data(f))
+                text = (json.dumps(data, indent=2, ensure_ascii=False) if f.suffix == ".json"
+                        else _yaml().safe_dump(data, sort_keys=False, allow_unicode=True, width=10 ** 6))
+                f.write_text(text, encoding="utf-8")
+        return cfg
 
     @staticmethod
     def _copy_refs(base: Path, stage: Path, config_path: Path, refs: List[Path]) -> None:
@@ -485,6 +537,13 @@ class PromptfooAdapter:
                 if p.is_file() and p not in files:
                     if not self.files_glob or fnmatch.fnmatch(rel, self.files_glob):
                         files.append(p)
+        # --subject: files the config loads through vars (a SKILL.md, a system prompt) are subject too.
+        for pattern in self.subject_globs:
+            for p in sorted(suite.root.rglob("*")):
+                rel = p.relative_to(suite.root).as_posix()
+                if p.is_file() and fnmatch.fnmatch(rel, pattern) and p not in files and not rel.startswith(INLINE_DIR):
+                    if not self.files_glob or fnmatch.fnmatch(rel, self.files_glob):
+                        files.append(p)
         return files
 
     def results_rel(self, suite: Suite) -> Optional[str]:
@@ -529,7 +588,7 @@ class PromptfooAdapter:
         g = self._grader_arg()
         if g:
             argv += ["--grader", g]
-        return argv
+        return argv + self.promptfoo_args
 
     def describe_command(self, target: Path) -> str:
         return " ".join(self.command(target, Path("<out>/result.json")))

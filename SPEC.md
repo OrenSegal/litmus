@@ -266,6 +266,15 @@ flowchart LR
   run on a Claude Code login when there is no API key. Each call writes its
   list-price cost to a ledger, and the run's `cost_usd` is the ledger total,
   judge calls included.
+- **Options.** `--subject GLOB` (repeatable) adds files that the config
+  loads through vars, such as a SKILL.md, to the subject; GLOB matches the
+  path relative to the staged copy. `--promptfoo-arg ARG` (repeatable)
+  passes ARG to `promptfoo eval`, for example a test filter. With a filter,
+  also restrict `--files`, or mutants of a prompt that does not run survive.
+  `--grader` also replaces `defaultTest.options.provider`, each test's
+  `options.provider` and each assertion's own `provider` in the copy and in
+  the copied YAML and JSON test files, because promptfoo prefers an
+  assertion's own provider over `--grader`.
 - **Cost estimate.** `case_run_cost_usd` is $0.002 before a baseline exists.
 
 #### Offline vacuity for promptfoo assertions
@@ -288,7 +297,7 @@ graded on probes, and `{{ var }}` in a value is filled from the test's vars.
 `not-` inverts. Model-graded types (`llm-rubric`, `factuality`, `similar`,
 `g-eval` and others) are UNKNOWN. `javascript` and `python` assertions are
 never executed. `cost`, `latency` and other types that do not read the output
-pass on probes. The case rule is promptfoo's: every assertion passes, or the
+pass on probes and are reported `NOT_OUTPUT`. The case rule is promptfoo's: every assertion passes, or the
 weighted mean reaches the test `threshold`.
 
 ### 4.4 Other adapters (not built)

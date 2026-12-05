@@ -323,6 +323,44 @@ tests:
 
 
 @unittest.skipUnless(HAVE_YAML, "the promptfoo adapter needs PyYAML")
+class OptionTests(unittest.TestCase):
+    def test_subject_glob_args_and_grader_override(self) -> None:
+        with TempDir() as d:
+            write(d, "skills/x/SKILL.md", "---\nname: x\n---\nAlways cite the source.\nNever guess.\n")
+            write(d, "evals/cases.yaml", "- vars: {q: a}\n  assert:\n    - type: llm-rubric\n"
+                                         "      value: Cites the source.\n      provider: openai:gpt-4o\n")
+            write(d, "evals/promptfooconfig.yaml", """
+prompts: ["{{skill}}\\n{{q}}"]
+providers: [openai:gpt-4o-mini]
+defaultTest:
+  vars: {skill: file://../skills/x/SKILL.md}
+  assert:
+    - type: llm-rubric
+      value: Does not guess.
+      provider: openai:gpt-4o
+tests: file://cases.yaml
+""")
+            a = PromptfooAdapter(grader="litmus:claude-cli:haiku", subject_globs=["*SKILL.md"],
+                                 promptfoo_args=["--filter-first-n", "1"])
+            suite = a.load_suite(d / "evals")
+            subj = [p.relative_to(suite.root).as_posix() for p in a.subject_files(suite)]
+            self.assertEqual(subj, ["evals/litmus-prompts/prompt-1.txt", "skills/x/SKILL.md"])
+            self.assertEqual(a.graders_overridden, 2)
+            staged = (suite.root / "evals" / "promptfooconfig.yaml").read_text(encoding="utf-8")
+            self.assertNotIn("gpt-4o\n", staged)
+            self.assertIn("promptfoo_claude_provider.py", (suite.root / "evals" / "cases.yaml").read_text())
+            self.assertEqual(a.command(suite.root, Path("o.json"))[-2:], ["--filter-first-n", "1"])
+            self.assertIn("openai:gpt-4o", (d / "evals" / "cases.yaml").read_text())  # originals untouched
+
+    def test_cost_and_latency_are_not_output_checks(self) -> None:
+        with TempDir() as d:
+            write(d, "promptfooconfig.yaml", "prompts: ['{{q}}']\ntests:\n  - vars: {q: a}\n    assert:\n"
+                                             "      - {type: latency, threshold: 100}\n      - {type: contains, value: z}\n")
+            v = analyze(PromptfooAdapter().load_suite(d))
+        self.assertEqual([x["status"] for x in v["graders"]], ["NOT_OUTPUT", "DISCRIMINATES"])
+
+
+@unittest.skipUnless(HAVE_YAML, "the promptfoo adapter needs PyYAML")
 class CliTests(unittest.TestCase):
     def test_auto_adapter_vacuity_and_replay(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):

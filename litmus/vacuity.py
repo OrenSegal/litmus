@@ -48,7 +48,7 @@ class GraderFinding:
     case: str
     grader: str
     type: str
-    status: str  # VACUOUS | ALWAYS_FAILS | NULL_PASS | DISCRIMINATES | UNKNOWN
+    status: str  # VACUOUS | ALWAYS_FAILS | NULL_PASS | DISCRIMINATES | UNKNOWN | NOT_OUTPUT (promptfoo)
     reason: str = ""
     guard: bool = False
     weak_rubric: bool = False
@@ -195,6 +195,9 @@ def analyze(suite: Suite, threshold: float = 1.0) -> Dict[str, Any]:
             outs = set(f.probes.values())
             if st:
                 f.status, f.reason = st
+            elif g.type.startswith(pf.PREFIX) and pf.base_type(g) in pf.NOT_OUTPUT:
+                f.status = "NOT_OUTPUT"
+                f.reason = f"{pf.base_type(g)} does not read the output, so it cannot show the prompt did its job"
             elif outs == {"UNKNOWN"}:
                 f.status = "UNKNOWN"
             elif "PASS" in outs:

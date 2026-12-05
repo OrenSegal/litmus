@@ -14,6 +14,11 @@
   `llm-rubric` text. No model, no spend.
 - `examples/promptfoo-demo` with real recorded outputs
   (`examples/promptfoo-demo-recordings`), replayed in CI with no key.
+- promptfoo options: `--subject GLOB` mutates files the config loads through
+  vars (a SKILL.md, a system prompt); `--promptfoo-arg` passes filters such
+  as `--filter-first-n` to `promptfoo eval`; `--grader` also replaces each
+  assertion's own `provider` and the `defaultTest.options.provider` judge in
+  the copy. `cost` and `latency` assertions are reported `NOT_OUTPUT`.
 - Engine: an adapter may repair or drop a mutant before it runs
   (`repair_mutant`). `Suite.source` keeps the user's path when the adapter
   stages a copy. `ReplayRunner` also replays `-o` output paths.
