@@ -1,0 +1,29 @@
+vacuity: 0 vacuous, 0 always-fail, 1 null-pass grader(s); 0 null-green case(s), 0 judge-only case(s)
+  NULL_PASS     test 5/3:icontains (promptfoo:icontains): passes on probe(s): echo
+baseline: ok; green cases: none
+warning: not green on every baseline run, cannot show a kill: test [{"case_content": "file:///tmp/litmus-bc...]
+mutation score: 0% [95% Wilson interval 0% to 26%] (0 killed / 11 run; 0 survived, 11 inconclusive, 0 not run)
+  INCONCLUSIVE delete-body:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:76f9fcf4: empty the body; keep only the frontmatter
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:08e86d60: delete line 13: > and with the same validation after each group.
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE delete-instruction:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:082bacc3: delete line 19: - ✅ It collects and validates the inputs a permissioned-pool setup ne...
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:65d34b57: line 20: 'does not' -> 'does' in: JSON document. It does not call any contract, does not broadcast anyt...
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE invert-rule:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:d0b307a5: line 22: 'does not' -> 'does' in: - ✅ **Treat this as contract mechanics only.** This skill does not co...
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:0281dee4: swap tool names Read <-> Bash
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE swap-tool-names:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:5ee395d4: swap tool names Bash <-> WebFetch
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE truncate:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:2a53c628: keep the first 186 of 372 body lines
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:23278c1c: line 13: 'after' -> 'before' in: > and with the same validation after each group.
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE wrong-fact:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:1:8fd2f124: line 28: 'before' -> 'after' in: resolution, before handing it to a deployment flow.
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+  INCONCLUSIVE drop-description:packages/plugins/uniswap-permissioned-pools/skills/permissioned-pools-configurator/SKILL.md:0:b670da81: replace the frontmatter description with 'General helper.' (tests triggering)
+               no case is green on the baseline, so nothing can be killed; fix the suite first
+report: /home/user/runs/uniswap/report.json and /home/user/runs/uniswap/report.html
+exit=2
