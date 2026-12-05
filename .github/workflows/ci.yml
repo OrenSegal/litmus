@@ -79,10 +79,6 @@ jobs:
           claude plugin validate commands --strict
           claude plugin validate skills --strict
           claude plugin validate examples/demo-plugin --strict
-      - name: npm installer still copies the skill
-        run: |
-          node bin/install.js --dir "$RUNNER_TEMP/skill"
-          test -f "$RUNNER_TEMP/skill/SKILL.md"
 
   action:
     name: litmus action on the bundled promptfoo suite

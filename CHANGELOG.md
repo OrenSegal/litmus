@@ -15,6 +15,16 @@ litmus author did not write.
   configs. The `yaml` extra still installs and adds nothing.
 - The promptfoo demo moved to `litmus/demo/` so the wheel ships it.
 
+### Removed
+
+- `shelfie-substitution` adapter: it ran only against one private app, so
+  only the author could use it. It is in git history at `v0.3.0`.
+- The npm package `litmus-skills` (`package.json`, `bin/install.js`): it was
+  never published, and the Claude Code plugin install does the same job.
+- `gemini-extension.json`: it had no context file or commands, so Gemini CLI
+  loaded nothing from it.
+- `BUSINESS.md`: plans for revenue, not something a user needs.
+
 - `promptfoo` adapter (SPEC section 4.3). `litmus vacuity` and
   `litmus mutate` read a `promptfooconfig.yaml`, mutate its prompt files and
   inline prompts, and run `promptfoo eval` once per mutant. `--adapter auto`

@@ -48,7 +48,7 @@ Tag `vX.Y.Z` on `main`. The release workflow checks the tag against
 GitHub Release. The same tag runs the publish workflow, which uploads them to
 PyPI as `litmus-ci` through trusted publishing once a maintainer has
 registered `publish.yml` and the `pypi` environment as the trusted publisher
-on pypi.org. Nothing is published to npm automatically.
+on pypi.org.
 
 ## Security
 
