@@ -28,8 +28,8 @@ try:
 except ImportError:  # the no-dependency CI job runs these tests again after installing PyYAML
     HAVE_YAML = False
 
-DEMO = ROOT / "examples" / "promptfoo-demo"
-RECORDINGS = ROOT / "examples" / "promptfoo-demo-recordings"
+DEMO = ROOT / "litmus" / "demo" / "promptfoo-demo"
+RECORDINGS = ROOT / "litmus" / "demo" / "promptfoo-demo-recordings"
 
 
 def g(atype: str, value: Any = None, weight: float = 1.0, **extra: Any) -> Grader:
@@ -391,6 +391,15 @@ class CliTests(unittest.TestCase):
             rep = json.loads((d / "o" / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(rep["adapter"], "promptfoo")
             self.assertIn("source", rep["suite"])
+
+    def test_demo_command(self) -> None:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(main(["demo"]), 0)
+        text = buf.getvalue()
+        self.assertIn("VACUOUS", text)
+        self.assertIn("mutation score: 73%", text)
+        self.assertIn("SURVIVED", text)
 
 
 class ProviderTests(unittest.TestCase):

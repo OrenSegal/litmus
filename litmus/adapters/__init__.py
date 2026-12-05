@@ -14,13 +14,11 @@ from typing import Callable, Dict
 from .base import Adapter, CommandRunner, ReplayRunner, subprocess_runner
 from .claude_plugin_eval import ClaudePluginEvalAdapter
 from .promptfoo import PromptfooAdapter
-from .shelfie_substitution import ShelfieSubstitutionAdapter
 
 __all__ = ["Adapter", "CommandRunner", "ReplayRunner", "subprocess_runner", "ADAPTERS", "ClaudePluginEvalAdapter",
-           "ShelfieSubstitutionAdapter", "PromptfooAdapter"]
+           "PromptfooAdapter"]
 
 ADAPTERS: Dict[str, Callable[..., Adapter]] = {
     "claude-plugin-eval": ClaudePluginEvalAdapter,
     "promptfoo": PromptfooAdapter,
-    "shelfie-substitution": ShelfieSubstitutionAdapter,
 }

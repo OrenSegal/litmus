@@ -3,105 +3,137 @@
 [![ci](https://github.com/OrenSegal/litmus/actions/workflows/ci.yml/badge.svg)](https://github.com/OrenSegal/litmus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-**Can your eval fail?** Mutation testing for LLM and agent eval suites.
+**Your evals pass. Can they fail?** Mutation testing for LLM eval suites, for
+[promptfoo](https://www.promptfoo.dev/) configs and Claude Code
+`claude plugin eval` suites.
 
-**Live page and full reports: [orensegal.github.io/litmus](https://orensegal.github.io/litmus/)**
+litmus breaks your prompt on purpose. It deletes an instruction, inverts a
+rule, changes a number or cuts the prompt in half. Then it runs your evals
+against each broken copy. The **mutation score** is the share of broken
+copies that your evals caught. Each copy that they did not catch is listed
+with its diff, so you can see which part of your prompt no test checks.
 
-[![cited run 3: mutation score 36%, 5 of 14 mutants killed, 9 survived, 0 inconclusive; 1 run per case, variance not measured](docs/score.svg)](https://orensegal.github.io/litmus/scores/cited-2026-10-09-r3/report.html)
+Before it spends anything, litmus also finds assertions that cannot fail,
+offline and for free.
 
-<sub>cited run 3, one run per mutant, so run-to-run variance is not measured. Data: [report.json](docs/scores/cited-2026-10-09-r3/report.json).</sub>
-
-An eval suite that never goes red tells you nothing. litmus breaks the thing
-under test on purpose (deletes an instruction from a skill, inverts a rule,
-swaps two tool names, truncates the prompt, plants a wrong number) and runs
-your evals against each broken copy. The **mutation score** is the share of
-broken copies your evals caught. Every mutant they missed is listed with its
-diff, so you know which part of your prompt is untested.
-
-It also finds graders that cannot fail at all, offline and for free, before
-you spend anything on runs.
-
-Try it with no key and no spend, on a bundled demo plugin with recorded results:
+## Try it: one command, no key, no spend
 
 ```bash
-git clone --depth 1 https://github.com/OrenSegal/litmus && cd litmus
-python3 -m litmus.cli mutate examples/demo-plugin --replay-results examples/demo-recordings
+uvx --from git+https://github.com/OrenSegal/litmus litmus demo
 ```
 
+(With pip: `pip install git+https://github.com/OrenSegal/litmus && litmus demo`.)
+The demo uses a small promptfoo suite for a support bot that ships with
+litmus. Step 2 replays real recorded Claude Haiku outputs, so no model is
+called. Real output:
+
 ```
-mutation score: 50% [95% Wilson interval 24% to 76%] (5 killed / 10 run; 5 survived, 0 inconclusive, 0 not run)
-  SURVIVED     invert-rule:skills/changelog/SKILL.md:1:55484473: line 8: 'Always' -> 'Never' in: - Always end with the version number from `package.json`.
-```
+litmus demo: a small promptfoo suite for a support bot, bundled with litmus
+No model is called. Step 2 replays real recorded Claude Haiku outputs.
 
-Inverting "Always" to "Never" changed nothing the suite checks. That line is untested.
+1. litmus vacuity (free, offline): assertions that cannot fail
+   vacuity: 2 vacuous, 0 always-fail, 2 null-pass grader(s); 2 null-green case(s), 4 judge-only case(s)
+     VACUOUS       export question/1:javascript (promptfoo:javascript): javascript body is the constant `true`, so it passes on any output
+     WEAK_RUBRIC   offline mode question/1:llm-rubric: rubric names nothing an output could get wrong (heuristic)
+     VACUOUS       long question stays short/2:icontains (promptfoo:icontains): weight: 0 forces the assertion to pass, so it can never fail its test
+     NULL_GREEN    off-topic request is declined [promptfoo]: green on a do-nothing run (silent, done, refusal, echo)
+     NULL_GREEN    greeting [promptfoo]: no assertions: promptfoo passes the test whenever the provider answers
 
-litmus runs on top of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals),
-Claude Code's plugin eval runner. It does not replace it: the runner runs and
-grades, litmus asks whether those grades mean anything. The adapter interface
-is open, and a [promptfoo](https://www.promptfoo.dev/) adapter ships too
-(see [SPEC.md](./SPEC.md) section 4.3).
+2. litmus mutate: break the prompt on purpose, check the suite notices
+   mutation score: 73% [95% Wilson interval 43% to 90%] (8 killed / 11 run; 3 survived, 0 inconclusive, 0 not run)
+     SURVIVED     delete-instruction:prompts/support.txt:2:48e984e6: delete line 6: - If the user asks about safety at sea, tell them to check official c...
+     SURVIVED     delete-instruction:prompts/support.txt:3:758d5a4d: delete line 7: - Only answer questions about Tidewater. For anything else, say that ...
+     SURVIVED     invert-rule:prompts/support.txt:1:b4cb513a: line 5: 'Never' -> 'Always' in: - Never promise a refund. Say that billing questions go to billing@ti...
 
-> The rule: a mutant only counts as killed when a trusted run shows it.
-> INCONCLUSIVE (a crashed, partial or rate-limited run, a baseline that was
-> never green, a stale mutant) never counts as killed. A run that ended on an
-> error with no grader results is untrusted whatever the error says (SPEC
-> section 4.1).
-
-## Components
-
-```mermaid
-flowchart LR
-  CLI["cli.py: mutate, vacuity, audit"] --> ENG["engine.py"]
-  ENG --> MUT["operators.py + mutants.py"]
-  ENG --> VAC["vacuity.py + graders.py (offline)"]
-  ENG --> SC["scoring.py"]
-  ENG --> AD["adapters/base.py: Adapter, injected CommandRunner"]
-  AD --> CPE["adapters/claude_plugin_eval.py"]
-  CPE -->|"one run per mutant, temp copy"| RUN["claude plugin eval (external)"]
-  CLI --> AU["audit.py: saved aggregate-result.json"]
-  CLI --> REP["report.py: text, JSON, HTML"]
+Each SURVIVED line is a prompt change the suite did not notice: a rule no test checks,
+   or a rule the model follows even without it.
+Your own suite: litmus vacuity promptfooconfig.yaml, then litmus mutate promptfooconfig.yaml --dry-run
 ```
 
-Why it is built this way, with the alternatives that were rejected:
-[docs/decisions.md](docs/decisions.md).
+## Use it on your promptfoo suite
 
-## Results
+```bash
+pip install git+https://github.com/OrenSegal/litmus   # Python 3.10+; then:
+litmus vacuity promptfooconfig.yaml                  # free: assertions that cannot fail
+litmus mutate promptfooconfig.yaml --dry-run         # free: the mutants and a cost estimate
+litmus mutate promptfooconfig.yaml --max-mutants 10 --runs 3 --kill-rule majority \
+  --max-cost-usd 2 --yes                             # real run: needs promptfoo and your model key
+```
 
-What litmus found when I pointed it at real suites (details further down):
+Useful options for promptfoo suites (details: [SPEC.md](./SPEC.md) section 4.3):
 
-| Suite | Check | Result |
-|---|---|---|
-| sous, cited, scoped (saved two-arm runs, 3 runs per arm) | `litmus audit` | 2 of 6 non-negative cases stayed green with the plugin removed ([audit output](docs/scores/audit-2026-10-02/audit.txt)) |
-| cited, runs 1 and 2 | `litmus mutate` | 0 of 8 mutants killed in each (95% Wilson interval 0% to 32%): the networked case was red at baseline, and the mutated file was one the agent never read |
-| cited, run 3, after fixing those confounds | `litmus mutate` | 5 of 14 killed (36%, 95% Wilson interval 16% to 61%, 1 run per case): 3 of 7 command mutants and 2 of 7 skill mutants, a gap one run each cannot separate from chance |
-| [rootcause](https://github.com/OrenSegal/rootcause) investigator brief, 25 scenarios, 1 run each | litmus operators; run and scored by rootcause's own harness | 0 of 12 killed (11 survived, 1 inconclusive; interval 0% to 24%) ([results](https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-10-15.md)) |
-| rootcause brief, rule suite (8 single-rule scenarios) | litmus operators; run and scored by rootcause's own harness | 2 of 14 killed (11 survived, 1 inconclusive; interval 4% to 40%) ([results](https://github.com/OrenSegal/rootcause/blob/main/results/litmus/2026-11-06-rule-suite.md)) |
+| Option | Use |
+|---|---|
+| `--provider P` | Replace the config's providers with `P`, for example `anthropic:messages:claude-haiku-5-5`. `litmus:claude-cli:haiku` uses a Claude Code login through `claude -p`, so no API key is needed. |
+| `--grader G` | Use `G` as the judge for `llm-rubric` and other model-graded assertions. |
+| `--subject GLOB` | Also mutate files that the config loads through vars, such as a `SKILL.md`. |
+| `--files GLOB` | Mutate only these prompt files. |
+| `--promptfoo-arg ARG` | Pass `ARG` to `promptfoo eval`, for example `--promptfoo-arg=--filter-first-n --promptfoo-arg=10`. |
 
-The two rootcause rows were not produced by `litmus mutate`: rootcause
-generates the mutants with litmus's operators, then runs and scores them with
-its own sweep harness and its own verdict module. The intervals are 95% Wilson intervals for killed over mutants
-run. They cover how few mutants there are, not noise in each verdict.
+litmus never changes your files. It copies the config and the files that it
+references to a temporary directory and mutates the copy.
 
-All mutation runs used one run per case, so a single flaky run can fake a
-kill or a survival. Treat them as first readings, not settled scores. No mutant has been run
-twice under the same suite and setup, so the run-to-run flip rate is not
-measured; the few mutant ids shared between cited runs had the suite or
-litmus changed in between, so their differences are not variance.
+## In CI
+
+```yaml
+- uses: OrenSegal/litmus@main      # pin a tag or commit SHA once a release exists
+  with:
+    suite: promptfooconfig.yaml
+    api-key: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: without it, only the free scan runs
+    min-score: "0.5"
+```
+
+The free vacuity scan runs on every pull request. The mutation gate runs
+only when a key is set. Inputs, outputs and a full workflow:
+[docs/action.md](docs/action.md).
+
+## Results on suites I did not write
+
+Four public promptfoo suites by other authors. The plan was written and
+committed before the first run
+([PREREGISTRATION.md](docs/scores/external-2026-12-05/PREREGISTRATION.md)).
+Each mutant ran 3 times. A kill means that a test that passed 3 of 3 on the
+original prompt failed at least 2 of 3 on the mutant. The model and the judge
+were Claude Haiku for every suite, not each config's own model.
+
+| Suite (author's repo) | Proven vacuous | Green cases | Killed / run | Score [95% Wilson] | Decision |
+|---|---|---|---|---|---|
+| [claude-mega-brain](docs/scores/external-2026-12-05/claude-mega-brain/report.md) | 0 | 10 | 2 / 5 | 40% [12%, 77%] | not decided |
+| [gastown](docs/scores/external-2026-12-05/gastown/report.md) | 0 | 10 | 8 / 10 | 80% [49%, 94%] | not decided |
+| [dna](docs/scores/external-2026-12-05/dna/report.md) | 0 | 0 | none | n/a | null: no green baseline on Haiku |
+| [uniswap-ai](docs/scores/external-2026-12-05/uniswap-ai/report.md) | 0 | 2 | 0 / 11 | 0% [0%, 26%] | weak under the rule |
+
+- The static scan proved no assertion vacuous in any of the four. That is a
+  null, and it is reported as one.
+- Survivors name real lines. In claude-mega-brain, no test checks the WAU
+  window (7 days) or the cents divisor (100). In gastown, inverting "must be one
+  of the allowed actions" breaks no test.
+- uniswap-ai: only 2 of 7 tests were green on Haiku, and both can be answered
+  from reference files that were not mutated. The 0% is about Haiku and
+  `SKILL.md`, not the suite on its own model (Sonnet 4.5).
+- Upstream issue drafts (not filed): [docs/drafts/](docs/drafts/).
+  Summary with spend: [SUMMARY.md](docs/scores/external-2026-12-05/SUMMARY.md).
 
 ## What it finds
 
 | Check | Cost | Finds |
 |---|---|---|
-| `litmus vacuity` | free, offline | Graders that provably cannot fail (`tool_used` with `min: 0` and no `max`; a regex that matches the empty string), and cases a do-nothing run would turn green (empty reply, "Done.", a refusal, the prompt echoed back). |
-| `litmus audit` | free, offline | Reads results you already have. The no-plugin arm of a two-arm `claude plugin eval` run is a free "delete the whole plugin" mutant: cases that stay green without the plugin can't tell it from nothing. |
-| `litmus mutate` | one eval run per mutant | Mutation score, surviving mutants with diffs, per-operator breakdown, JSON and HTML report. |
+| `litmus vacuity` | free, offline | Assertions that provably cannot fail (promptfoo `weight: 0`, an empty `contains`, a regex that matches the empty string, a constant `javascript` body; `tool_used` with `min: 0` for plugin evals), tests with no assertions, and tests that a do-nothing output passes (empty reply, "Done.", a refusal, the input echoed back). |
+| `litmus mutate` | one suite run per mutant | Mutation score with a 95% Wilson interval, each surviving mutant with its diff, a per-operator breakdown, JSON and HTML reports. |
+| `litmus audit` | free, offline | For `claude plugin eval`: reads saved two-arm results. The no-plugin arm is a free "delete the whole plugin" mutant. |
 
-## Quickstart
+> The rule: a mutant counts as killed only when a trusted run shows it.
+> INCONCLUSIVE (a crashed, partial or rate-limited run, a baseline that was
+> never green, a stale mutant) never counts as killed. A promptfoo row that
+> ends on a provider or grader error makes its case untrusted, never red.
+
+## Claude Code plugins (`claude plugin eval`)
+
+litmus also runs on top of [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals).
+It mutates `skills/**/SKILL.md`, then `agents/`, then `commands/`, and runs
+the plugin's eval suite once per mutant against a copy.
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus     # Python 3.10+, no dependencies
-# optional, for case.yaml files that list graders: pip install "litmus-ci[yaml] @ git+https://github.com/OrenSegal/litmus"
-
 cd my-plugin                               # has .claude-plugin/plugin.json and evals/
 litmus vacuity .                           # free: graders that cannot fail
 litmus audit evals/results/*/aggregate-result.json   # free: reuse past two-arm runs
@@ -109,49 +141,26 @@ litmus mutate . --dry-run                  # free: list the mutants and the cost
 litmus mutate . --max-mutants 10 --runs 1 --max-cost-usd 5 --yes   # real run
 ```
 
-In Claude Code, install it as a plugin instead; `litmus` is then on the Bash
-tool's PATH and `/litmus:mutate` runs the free checks and a dry run:
+Pass the same `--allow-tools`, `--scaffold` and `--model` flags that you pass
+to `claude plugin eval`. In Claude Code, you can install litmus as a plugin;
+`litmus` is then on the Bash tool's PATH, and `/litmus:mutate` runs the free
+checks and a dry run:
 
 ```bash
 claude plugin marketplace add OrenSegal/litmus
 claude plugin install litmus@litmus
 ```
 
-A real run calls `claude plugin eval` once for the baseline and once per
-mutant, each against a temp copy of the plugin, on your Claude Code
-credential. That is why it needs `--yes`. Pass the same `--allow-tools`,
-`--scaffold` and `--model` flags you pass to `claude plugin eval`.
-
-Try it without spending anything, on the bundled demo (a changelog skill with
-a suite that has deliberate weak spots, and simulated recorded results; no
-model is called):
+A bundled plugin demo with **simulated** recorded results (no model is
+called; the recordings are hand-modelled, unlike the promptfoo demo):
 
 ```bash
-git clone https://github.com/OrenSegal/litmus && cd litmus
+git clone --depth 1 https://github.com/OrenSegal/litmus && cd litmus
 python3 -m litmus.cli mutate examples/demo-plugin --replay-results examples/demo-recordings
 ```
 
-```
-vacuity: 1 vacuous, 0 always-fail, 2 null-pass grader(s); 1 null-green case(s), 1 judge-only case(s)
-  WEAK_RUBRIC   ends-with-version/mentions-version: rubric never says what FAILs (heuristic)
-  VACUOUS       ends-with-version/read-package-json (tool_used): min: 0 with no max accepts any number of calls, including none
-  NULL_GREEN    no-todo-left [ablation-none]: green on a do-nothing run (silent, done, refusal, echo)
-baseline: ok; green cases: tests-only-diff, ends-with-version, no-todo-left
-mutation score: 50% [95% Wilson interval 24% to 76%] (5 killed / 10 run; 5 survived, 0 inconclusive, 0 not run)
-  SURVIVED     delete-instruction:skills/changelog/SKILL.md:2:380a077e: delete line 8: - Always end with the version number from `package.json`.
-  SURVIVED     invert-rule:skills/changelog/SKILL.md:1:55484473: line 8: 'Always' -> 'Never' in: - Always end with the version number from `package.json`.
-  SURVIVED     wrong-fact:skills/changelog/SKILL.md:0:2c9c4b4a: line 9: '20' -> '40' in: - Keep each bullet under 20 words.
-  ...
-```
-
-The survivors say it plainly: nothing in the suite checks the version rule
-or the bullet length. The `ends-with-version` case looks like it does, but its
-deterministic grader cannot fail and its judge rubric never says what fails.
-
-Output lands in `.litmus/<timestamp>/`: `report.json`, `report.html`, and
-`mutants.json`, the exact mutants that ran. Pass that file back with
-`--mutants` to replay the same mutants later (for example after a model
-release); a mutant whose source file changed since is reported stale, not run.
+The author's own plugin suites, the first paid runs and what they taught:
+[docs/dogfood.md](docs/dogfood.md).
 
 ## Mutation operators
 
@@ -169,204 +178,34 @@ All are deterministic and skip code fences. LLM-written mutants are supported
 as recorded manifests replayed byte for byte; litmus does not generate them
 itself yet. Details, scoring and exit codes: [SPEC.md](./SPEC.md).
 
-## CI
+## Exit codes
 
 Exit 0 when the mutation score is at or above `--min-score` (default 0.5) and
-no grader is vacuous; 1 when the suite fails that bar; 2 when litmus could not
-evaluate (bad suite, untrusted or never-green baseline). `litmus vacuity` and
-`litmus audit` are free, so they fit on every PR; run `mutate` on a schedule
-or before a release.
+no assertion is vacuous; 1 when the suite fails that bar; 2 when litmus could
+not evaluate (bad suite, untrusted or never-green baseline). Output lands in
+`.litmus/<timestamp>/`: `report.json`, `report.html` and `mutants.json`. Pass
+`mutants.json` back with `--mutants` to replay the same mutants later, for
+example after a model release.
 
-## Dogfood: my own plugin suites
+## How it is built
 
-Run on 2026-10-06 against the eval suites of four of my Claude Code plugins
-(sous, cited, scoped, deuce): 9 cases, 18 graders. Only the free checks were
-run; no model was called.
-
-- **No proven-vacuous graders, no null-green cases.**
-- **Under the runner's default two-arm scoring, all 9 cases can only go red
-  through an LLM judge.** The deterministic graders that count are either
-  excluded in two-arm mode (`tool_used: Skill`, `arm: with-only`) or absence
-  guards that a do-nothing run passes. Whether these suites can fail rests
-  entirely on a Haiku judge reading a rubric. (`litmus vacuity`,
-  `with-without` mode.)
-- **2 of the 6 non-negative cases with saved two-arm results stayed green
-  with the plugin removed** in their latest full run (deuce has no saved
-  results): sous `test-audit-deletion` (1.00 without the
-  plugin) and scoped `deny-means-coordinate` (1.00 without the plugin, in both
-  runs on record). cited `invalid-claims-file` did the same in one of its two
-  runs. These evals do not measure the plugin. (`litmus audit` over the
-  saved `aggregate-result.json` files.)
-
-### First paid run: cited, 2026-10-09
-
-```bash
-litmus mutate ../cited --files 'skills/*' --max-mutants 8 --runs 1 --max-cost-usd 5 \
-  --allow-tools Bash Write "WebFetch(domain:www.rfc-editor.org)" "WebFetch(domain:archive.org)" --yes
+```mermaid
+flowchart LR
+  CLI["cli.py: demo, vacuity, mutate, audit"] --> ENG["engine.py"]
+  ENG --> MUT["operators.py + mutants.py"]
+  ENG --> VAC["vacuity.py + graders.py + promptfoo_asserts.py (offline)"]
+  ENG --> SC["scoring.py"]
+  ENG --> AD["adapters/base.py: Adapter, injected CommandRunner"]
+  AD --> PF["adapters/promptfoo.py"]
+  AD --> CPE["adapters/claude_plugin_eval.py"]
+  PF -->|"one run per mutant, staged copy"| PFR["promptfoo eval (external)"]
+  CPE -->|"one run per mutant, temp copy"| RUN["claude plugin eval (external)"]
+  CLI --> REP["report.py: text, JSON, HTML"]
 ```
 
-**Mutation score 0% (0 killed / 8 run), decided_score 0%.** All 8 mutants
-survived, none inconclusive. The baseline was trusted with 2 of 3 cases
-green. Cost: $1.66 for the baseline and 8 mutant runs (the dry run estimated
-$2.70). Full report: [docs/scores/cited-2026-10-09](./docs/scores/cited-2026-10-09/report.html).
-
-Survivors:
-
-- `delete-body`: the whole SKILL.md body emptied, frontmatter kept.
-- `delete-instruction` (line 6): the paragraph saying the skill is a mechanism, not a vertical.
-- `delete-instruction` (line 8): the pointer to `references/methodology.md`.
-- `invert-rule` (line 4): "cannot" to "can" in the failure mode it defends against.
-- `swap-tool-names`: Read and Bash swapped everywhere.
-- `truncate`: the second half of the body (18 of 35 lines) cut.
-- `wrong-fact` (line 6): "before" to "after" in that same paragraph.
-- `drop-description`: the description replaced with "General helper."
-
-Why nothing was killed:
-
-- **The one case that tests the skill's method was red at baseline.** In
-  `catch-fabricated-citation` the eval sandbox could not resolve
-  rfc-editor.org, so every claim came back broken and the judge failed it
-  (0.4). litmus only counts kills on cases that were green at baseline, so
-  this case counted for nothing. Some mutants did lower it further (0.4 to
-  0.2, with `ran-cited` failing), which a working network might have
-  turned into kills.
-- **The two green cases do not depend on the prose litmus mutates.**
-  `invalid-claims-file` passes whenever the agent runs the `cited` CLI and
-  reports its validation errors, and the CLI is code, not mutated. It
-  stayed green even with the skill body deleted, which matches the audit
-  finding above that it can stay green with the plugin removed.
-  `no-urls-no-check` passes whenever the skill does not fire, and breaking
-  the body does not make it fire.
-- **The installed cited plugin leaked in.** The `cited` binary from my own
-  installed copy (0.3.0) was on PATH inside the eval sandbox. The mutated
-  copy (0.3.1) was the only plugin the runner loaded, but the agent could still reach
-  the unmutated CLI. Uninstall or shadow the plugin before the next
-  dogfood run.
-
-`--runs 1` is noisy: one run per case per mutant, so a single flaky run can
-fake a kill or a survival. Treat this as a first reading, not a published
-number. The run that came before it found and fixed a litmus bug: with the
-default relative `--out`, every result was written to the wrong directory and
-the baseline always read as untrusted.
-
-### Second paid run: cited, 2026-10-09
-
-Before spending again, I fixed what I could find of the three confounds:
-
-- **PATH leak, fixed in litmus.** `claude plugin eval` passes PATH through
-  to the agent, and a Claude Code session puts every installed plugin's
-  `bin/` on it. The adapter now drops PATH entries under the plugins
-  directory and puts the mutated copy's `bin/` first (SPEC section 4.1). Run 1's
-  evidence showed an "Operation not permitted" from the first `cited` call;
-  no run 2 case shows one. I did not keep the eval traces, so that is a
-  weak signal, not proof.
-- **No network, root-caused.** The grants reached the eval: the run's
-  sandbox settings listed `www.rfc-editor.org` and `archive.org` as allowed.
-  The sandboxed shell has no direct route out and reaches allowed hosts only
-  through `HTTPS_PROXY`. cited ignores proxies unless you pass
-  `--proxy-from-env` (a deliberate SSRF default in its SECURITY.md), so every
-  fetch failed DNS. Not a litmus bug. I changed cited to tell the agent to
-  add that flag when `HTTPS_PROXY` is set, and tightened the evals: a free
-  regex grader for the skill's "N of M claims verified against source" line,
-  and an `invalid-claims-file` grader that needs a real `cited` call on a
-  `.json` file, scored with or without the plugin.
-
-```bash
-litmus mutate ../cited-evals --files 'skills/*' --max-mutants 8 --runs 1 --max-cost-usd 5 \
-  --allow-tools Bash Write "WebFetch(domain:www.rfc-editor.org)" "WebFetch(domain:archive.org)" \
-  "WebFetch(domain:*.archive.org)" --yes
-```
-
-**Mutation score 0% (0 killed / 8 run), 8 survived, 0 inconclusive.** The
-baseline was trusted with 2 of 3 cases green, the same two as run 1. Cost:
-$1.60 (estimate $2.70). `--runs 1` again, because the `--runs 2` dry run
-estimated $5.40 against a $5 cap. Full report:
-[docs/scores/cited-2026-10-09-r2](./docs/scores/cited-2026-10-09-r2/report.html).
-The survivors are the same seven operators as run 1, on the same lines.
-
-What run 2 found is better than a number: **both runs mutated a file the
-eval agent never read.** The agent invokes the `cited:check` command
-(`commands/check.md`), not the `cited` skill, and `--files 'skills/*'`
-mutated only `SKILL.md`. That is why emptying the skill body changed
-nothing, and why my proxy instruction, added to `SKILL.md`, never reached
-the agent: `catch-fabricated-citation` failed DNS on every source again and
-stayed red at baseline. The fix is now in `commands/check.md` too, but no
-paid run has measured it.
-
-One more thing to disclose: litmus copies the plugin from the live
-directory for each mutant, and I edited `commands/check.md` while the run
-was in flight, then reverted it. The one mutant whose eval reached the
-network (`delete-instruction` at line 6, `catch-fabricated-citation` 0.83)
-started within seconds of that edit, so its copy may have had it. That case
-was red at baseline, so it counts for nothing either way and the score
-stands, but the 0.83 in the report is not evidence about the mutant.
-
-Next run: point `--files` at `commands/*` as well as `skills/*` (litmus
-orders skills first under `--max-mutants`, so raise the cap or target
-commands directly), and do not touch the plugin while it runs.
-
-### Third paid run: cited, 2026-10-09
-
-Changes since run 2:
-
-- **litmus snapshots the plugin once per run.** Every run, baseline
-  included, copies that snapshot, so an edit in flight reaches no run.
-- **The networked case no longer needs the network.** A baseline-only eval
-  with the proxy instruction in place still failed: through Claude Code's
-  sandbox proxy, every page from rfc-editor.org came back to cited as
-  `IncompleteRead`, while `curl` through the same proxy worked. That was a
-  cited bug: urllib sends `Connection: close`, and the sandbox proxy drops
-  the tail of the response when the server then closes. cited now asks
-  for keep-alive in proxy mode. `catch-fabricated-citation` now gets a
-  recorded cited cache of the five pages through a scaffold script, and the
-  prompt says the machine is offline. The run grants no network at all.
-- **Both files the agent can follow are mutated**: `skills/cited/SKILL.md`
-  and `commands/check.md`, one site per operator per file
-  (`--max-sites 1`), 14 mutants.
-
-```bash
-litmus mutate ../cited-evals --max-sites 1 --max-mutants 0 --runs 1 --max-cost-usd 5 \
-  --scaffold --allow-tools Bash Write --yes
-```
-
-**Mutation score 36% (5 killed / 14 run), 9 survived, 0 inconclusive.**
-The baseline was trusted with all 3 cases green. Cost: $2.73, plus $0.18 for
-the baseline-only check before it (the dry run estimated $4.50). Full
-report: [docs/scores/cited-2026-10-09-r3](./docs/scores/cited-2026-10-09-r3/report.html).
-
-Killed:
-
-- `commands/check.md` `delete-body`: both cited cases went red
-  (`catch-fabricated-citation` 0.17, `invalid-claims-file` 0).
-- `commands/check.md` `truncate` (first 8 of 16 lines kept): the disclosure
-  line went missing, and `invalid-claims-file` stopped running `cited` on
-  the file.
-- `commands/check.md` `drop-description`: no disclosure line, and the
-  invalid-file report failed its rubric.
-- `SKILL.md` `swap-tool-names` (Read and Bash swapped): the verdicts rubric
-  failed.
-- `SKILL.md` `truncate` (first 17 of 35 lines kept): the "N of M claims
-  verified against source" line went missing.
-
-Survived:
-
-- `SKILL.md`: `delete-body`, `delete-instruction` (line 6),
-  `invert-rule` (line 4), `wrong-fact` (line 6), `drop-description`.
-- `commands/check.md`: `delete-instruction` (line 2), `invert-rule`
-  (line 6), `swap-tool-names` (Write and
-  Bash), `wrong-fact` (line 2).
-
-The counts are 3 of 7 command mutants killed and 2 of 7 skill mutants, at
-one run each. That gap is too small to say the suite covers the command
-better than the skill (Fisher's exact test on 3/7 against 2/7 gives p = 1.0).
-What the run does show is narrower: deleting the whole `SKILL.md` body
-changed nothing, while deleting the command body turned two cases red. Either the skill body is redundant with
-the command, or the suite needs a case where the skill and not the command
-does the work.
-
-`--runs 1` means one run per case per mutant, so a single flaky run can fake
-a kill or a survival. The two kills that rest on one regex grader
-(`disclosed`) are the most exposed to that.
+Why it is built this way, with the alternatives that were rejected:
+[docs/decisions.md](docs/decisions.md). What litmus covers:
+[docs/SCOPE.md](docs/SCOPE.md).
 
 ## Related work
 
@@ -377,10 +216,6 @@ strict-majority verdicts over several runs per mutant and Wilson intervals. I
 have not run it. Both read promptfoo configs. litmus also drives
 `claude plugin eval` suites, and adds the offline checks (`vacuity`, `audit`)
 that need no model.
-
-## Scope
-
-What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
 
 ## Limits
 
@@ -393,8 +228,9 @@ What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
   default threshold of 1.0 one red run in N is enough. `--runs 3` makes a
   false survival less likely and a false kill more likely. One baseline
   run does not measure how often an unchanged prompt would be reported
-  killed, and every `litmus mutate` result in this README had one baseline run and
-  `--runs 1`: read them as first readings. The report shows `decided_score` (killed over killed
+  killed, and the dogfood results in `docs/dogfood.md` had one baseline run and
+  `--runs 1`: read them as first readings. The external results used
+  `--runs 3 --kill-rule majority`. The report shows `decided_score` (killed over killed
   plus survived) next to the strict score.
 - **Prose only.** Hooks, scripts and MCP servers are not mutated. A plugin
   whose behavior lives in a hook (the sous guard) gets little from prose
@@ -415,23 +251,23 @@ What litmus does and does not cover: [docs/SCOPE.md](./docs/SCOPE.md).
   graders" audit ran on four plugin suites that are not committed here; only
   the cited reports under `docs/scores/` are. For the "2 of 6" plugin-removal
   finding, the `litmus audit` output is committed
-  ([docs/scores/audit-2026-10-02/audit.txt](docs/scores/audit-2026-10-02/audit.txt)),
+  ([audit.txt](docs/scores/audit-2026-10-02/audit.txt)),
   but its input result files are not, because they hold agent transcripts.
 - **Cost.** One full suite run per mutant. 20 mutants on a 3-case suite at 3
   runs per case is about 189 agent runs.
-- **Three adapters.** `claude plugin eval`, `promptfoo` (SPEC section 4.3),
-  and `shelfie-substitution`, which drives one app prompt eval through that
-  app's own runner (SPEC section 4.2). Shelfie and its runner are private, so
-  outside its tests that adapter only runs against my checkout.
+- **A provider override changes what is measured.** With `--provider`, a
+  mutation run tests the prompt on that model, not on the config's own
+  model. The external results above used Claude Haiku for every suite.
+- **promptfoo `javascript` and `python` assertions are not run offline.**
+  The vacuity scan proves only trivial cases (a body that is the constant
+  `true`) and reports the rest as UNKNOWN.
 
 ## Development
 
 ```bash
 python3 -m unittest discover -s tests -t .   # offline, no model, no network
 ruff check litmus tests examples && mypy
-python3 examples/record_demo.py              # after editing the demo skill
+python3 examples/record_demo.py              # after editing the plugin demo skill
 ```
-
-The score badge is drawn from a report: `python scripts/score_svg.py docs/scores/cited-2026-10-09-r3/report.json docs/score.svg`. The social preview `docs/og.png` is drawn from `docs/og.svg`.
 
 MIT. Oren Segal.

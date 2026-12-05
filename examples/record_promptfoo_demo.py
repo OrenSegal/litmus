@@ -2,12 +2,12 @@
 
 Unlike examples/record_demo.py, these recordings are REAL model outputs: each
 file is the `promptfoo eval -o` output of one run (the baseline or one mutant)
-from a real `litmus mutate` on examples/promptfoo-demo, cut down to the fields
+from a real `litmus mutate` on litmus/demo/promptfoo-demo, cut down to the fields
 litmus reads. The staged config, absolute paths and token counts are dropped.
 
 Record again after editing the demo (this spends a few cents):
 
-    litmus mutate examples/promptfoo-demo --provider litmus:claude-cli:haiku \\
+    litmus mutate litmus/demo/promptfoo-demo --provider litmus:claude-cli:haiku \\
         --grader litmus:claude-cli:haiku --allow-vacuous --yes --out /tmp/pf-demo
     python3 examples/record_promptfoo_demo.py /tmp/pf-demo
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "promptfoo-demo-recordings"
+OUT = HERE.parent / "litmus" / "demo" / "promptfoo-demo-recordings"
 KEEP_ROW = ("promptIdx", "testIdx", "success", "score", "failureReason", "error", "cost", "vars")
 
 
@@ -47,7 +47,7 @@ def main(run_dir: str) -> int:
         if not src.is_file():
             continue
         doc = json.loads(src.read_text(encoding="utf-8"))
-        slim = {"recorded_from": "litmus mutate examples/promptfoo-demo, provider and grader claude-cli haiku",
+        slim = {"recorded_from": "litmus mutate litmus/demo/promptfoo-demo, provider and grader claude-cli haiku",
                 "results": {"results": [slim_row(r) for r in doc["results"]["results"]]}}
         (OUT / f"{d.name}.json").write_text(json.dumps(slim, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         n += 1

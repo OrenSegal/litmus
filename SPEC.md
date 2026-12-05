@@ -1,6 +1,6 @@
 # litmus spec
 
-Version 0.3.0. litmus measures whether an eval suite can fail. It does this
+Version 0.4.0. litmus measures whether an eval suite can fail. It does this
 two ways: it proves some graders can never fail (offline, free), and it breaks
 the thing under test on purpose and checks whether the suite goes red
 (mutation testing, one eval run per mutant).
@@ -181,35 +181,10 @@ change the mutant so that it can run, or return None to drop it.
   runner did grade is behavior, not infrastructure: it counts on what it
   produced, as the runner does.
 
-### 4.2 `shelfie-substitution` (shipped)
+### 4.2 `shelfie-substitution` (removed in 0.4.0)
 
-The first adapter for a prompt that an app sends to a model, outside Claude
-Code. It drives Shelfie's own runner and its fixed ground truth; no judge.
-
-- Suite root: a Shelfie checkout. Cases: one per fixture in
-  `tests/eval/golden_sets/substitution.json`, train split only, because
-  Shelfie holds the test split out of tuning loops.
-- Subject: `config/ai/prompts/substitution.json`. The template is a JSON string
-  array, so the line operators mostly hit `_doc` and `golden`, and
-  `delete-body` makes invalid JSON. Pass a recorded manifest (`--mutants`)
-  that mutates the template strings instead.
-- Run: `python3 scripts/ci/run-deterministic-ai-evals.py --repo <copy>
-  --output <out>/result.json --live --samples N --split train [--model M]`.
-  `--runs` maps to `--samples`. It needs `SUPABASE_URL` and
-  `SUPABASE_ANON_KEY` in the environment; without them no result is written
-  and the run is untrusted. Exit 0 and 1 are normal runs: `--live` also runs
-  a scan gate that fails while its images are absent.
-- Per-case score: the fixture's mean `fixture_score` from
-  `metrics.substitution_live.details`. Use `--threshold 0.8`, the runner's
-  per-fixture bar. A fixture with a gateway error in any sample is untrusted;
-  a result with no `substitution_live` block, or with every fixture errored,
-  is untrusted.
-- Cost: the runner's `cost.estimated_cost_usd`, a config-pricing estimate,
-  not billing. The adapter sets `case_run_cost_usd` (0.001), which the
-  dry-run estimate uses in place of the agent-run default of $0.10.
-- Graders have type `shelfie-fuzzy-match`. Vacuity probes report them
-  UNKNOWN: litmus does not reimplement the Shelfie grader.
-- `--replay-results` does not apply: the replay runner keys on `--json`.
+This adapter drove one private app's own eval runner. Only the litmus author
+could run it, so 0.4.0 removed it. It is in git history at tag `v0.3.0`.
 
 ### 4.3 `promptfoo` (shipped)
 
@@ -312,7 +287,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.mutants/1",
-  "litmus_version": "0.3.0",
+  "litmus_version": "0.4.0",
   "root": "/path/to/plugin",
   "mutants": [{
     "id": "invert-rule:skills/x/SKILL.md:0:1a2b3c4d",
@@ -336,7 +311,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.report/1",
-  "litmus_version": "0.3.0",
+  "litmus_version": "0.4.0",
   "generated_at": "2026-10-06T23:00:00+00:00",
   "adapter": "claude-plugin-eval",
   "suite": {"root": "...", "eval_dir": "...", "cases": ["..."]},
