@@ -77,6 +77,10 @@ def _grader_from(name: str, meta: Dict[str, Any], body: str, source: Optional[Pa
     config = {k: v for k, v in meta.items() if k not in _GRADER_KEYS}
     if gtype in ("llm", "baseline") and body.strip() and "criteria" not in config:
         config["criteria"] = body.strip()
+    # In the .md layout the body is "rubric or pattern" (plugin-evals docs): a regex grader with
+    # no `pattern` key takes the body, as `claude plugin eval` does.
+    if gtype == "regex" and body.strip() and "pattern" not in config:
+        config["pattern"] = body.strip()
     arm = meta.get("arm")
     return Grader(name=name, type=str(gtype), weight=float(meta.get("weight", 1) or 1),
                   arm=str(arm) if arm else None, config=config, body=body.strip(), source=source)

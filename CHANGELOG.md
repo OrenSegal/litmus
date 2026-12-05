@@ -4,6 +4,12 @@
 
 ## 0.3.1
 
+- Fix: a `regex` grader in the `.md` layout with no `pattern` key now takes
+  its pattern from the file body, as `claude plugin eval` does ("body: rubric
+  or pattern"). Before, litmus read an empty pattern and `vacuity` reported
+  the grader as VACUOUS or ALWAYS_FAILS. On trailofbits/skills that was 12
+  false findings in 5 plugins (`litmus vacuity plugins/<name>`, before and
+  after this fix).
 - First release on PyPI: `pip install litmus-ci`. README, skill and plugin
   wrapper now point there. `pip install git+https://github.com/OrenSegal/litmus`
   still installs unreleased changes from main.

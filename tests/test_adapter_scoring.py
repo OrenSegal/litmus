@@ -50,6 +50,24 @@ class TestLoadSuite(unittest.TestCase):
             judge = next(c for c in s.cases if c.name == "md-case").graders[0]
             self.assertIn("FAIL if y", judge.config["criteria"])
 
+    def test_md_regex_grader_takes_its_pattern_from_the_body(self):
+        # The .md layout puts a regex grader's pattern in the file body ("body: rubric or pattern"
+        # in the plugin-evals docs). Read without it, the pattern is empty and vacuity reports a
+        # grader that matches anything.
+        from litmus.vacuity import analyze
+        with TempDir() as d:
+            root = make_plugin(d / "p")
+            write_case(root, "c", "p", {
+                "body": "---\ntype: regex\nflags: i\n---\n\ndecode_length\n",
+                "absent": "---\ntype: regex\nmatch: not_contains\n---\nNOCOMMIT-J7Q4\n",
+                "front": "---\ntype: regex\npattern: wins\n---\nignored body\n",
+            })
+            case = ClaudePluginEvalAdapter().load_suite(root).cases[0]
+            pats = {gr.name: gr.config["pattern"] for gr in case.graders}
+            self.assertEqual(pats, {"body": "decode_length", "absent": "NOCOMMIT-J7Q4", "front": "wins"})
+            rep = analyze(ClaudePluginEvalAdapter().load_suite(root))
+            self.assertFalse({gr["status"] for gr in rep["graders"]} & {"VACUOUS", "ALWAYS_FAILS"})
+
     def test_bad_suites_raise_readable_errors(self):
         with TempDir() as d:
             root = make_plugin(d / "p")
