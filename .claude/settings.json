@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bin/litmus operators)",
+      "Bash(claude plugin validate *)",
+      "Bash(coverage report)",
+      "Bash(coverage run -m unittest discover *)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git log)",
+      "Bash(git show *)",
+      "Bash(git show)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(node bin/install.js *)",
+      "Bash(python -m build)",
+      "Bash(python -m litmus.cli mutate *)",
+      "Bash(python -m pip install \"coverage>=7\" \"ruff==0.9.9\" \"mypy==1.11.2\" \"build>=1\" \"twine>=5\" \"pyyaml>=6\")",
+      "Bash(python -m unittest discover *)",
+      "Bash(twine check *)",
+      "Bash(uvx mypy@1.11.2)",
+      "Bash(uvx ruff@0.9.9 check *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/fast-gates.sh",
+            "timeout": 180,
+            "statusMessage": "Running .brigade fast gates before commit/push"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# Commands that prove work is done. Source: .github/workflows/ci.yml (jobs test, quality, plugin).
+# .claude/hooks/fast-gates.sh (copied from sous: hooks/fast-gates.sh) runs each `fast`
+# before git commit and git push. Keep each `fast` on one line: the hook reads only `^\s+fast:` lines.
+# uvx runs the ruff and mypy versions that CI pins in its "Install dev tools" step.
+stacks:
+  python:
+    setup: python -m pip install "coverage>=7" "ruff==0.9.9" "mypy==1.11.2" "build>=1" "twine>=5" "pyyaml>=6"
+    fast: uvx ruff@0.9.9 check litmus tests examples && uvx mypy@1.11.2
+    verify: python -m unittest discover -s tests -t . && python -m litmus.cli mutate examples/demo-plugin --replay-results examples/demo-recordings --allow-vacuous --min-score 0.5 --quiet --out "$(mktemp -d)/demo" && bin/litmus operators && coverage run -m unittest discover -s tests -t . && coverage report && python -m build && twine check dist/*
+  plugin:
+    setup: npm install -g @anthropic-ai/claude-code
+    # disabled: fails on the clean default branch with the Claude Code CLI that CI installs (latest,
+    # 2.1.337 on 2026-12-05): --strict turns the bin/ warning ("claude.ai refuses a plugin with files
+    # in its bin/ folder") into an error. Moving bin/ is not a mechanical fix. CI still runs it.
+    # fast: claude plugin validate . --strict && claude plugin validate .claude-plugin/plugin.json --strict && claude plugin validate .claude-plugin/marketplace.json --strict && claude plugin validate commands --strict && claude plugin validate skills --strict && claude plugin validate examples/demo-plugin --strict
+    verify: d=$(mktemp -d) && node bin/install.js --dir "$d/skill" && test -f "$d/skill/SKILL.md"
