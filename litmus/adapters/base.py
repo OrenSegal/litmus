@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import os
+import re
 import shutil
+import signal
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,7 +13,19 @@ from typing import Dict, List, Optional, Protocol
 
 from ..models import Suite, SuiteRun
 
-__all__ = ["Adapter", "CommandResult", "CommandRunner", "subprocess_runner", "ReplayRunner"]
+__all__ = ["Adapter", "CommandResult", "CommandRunner", "subprocess_runner", "ReplayRunner", "redact",
+           "DEFAULT_TIMEOUT_S"]
+
+# One eval-runner invocation (the whole suite, all runs) may not take longer than this unless --timeout says so.
+DEFAULT_TIMEOUT_S = 1800.0
+
+_SECRET = re.compile(r"sk-ant-[\w-]+|(?i:(?:api[_-]?key|token|secret|password|authorization)\s*[:=]\s*(?:bearer\s+)?\S+)"
+                     r"|(?i:bearer\s+[\w.~+/=-]+)")
+
+
+def redact(text: str) -> str:
+    """Mask credentials a runner might echo before the text is written to a report or log."""
+    return _SECRET.sub("[redacted]", text)
 
 
 @dataclass
@@ -34,10 +49,30 @@ def subprocess_runner(argv: List[str], cwd: Path, timeout: Optional[float], labe
     if shutil.which(argv[0], path=(env or {}).get("PATH")) is None:
         return CommandResult(127, "", f"{argv[0]}: not found on PATH")
     try:
-        p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
-    except subprocess.TimeoutExpired:
-        return CommandResult(124, "", f"timed out after {timeout}s")
-    return CommandResult(p.returncode, p.stdout, p.stderr)
+        # own session: a timeout kills the whole process tree, not just the direct child
+        p = subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                             start_new_session=True)
+    except OSError as exc:
+        return CommandResult(126, "", f"{argv[0]}: {exc}")
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except BaseException as exc:  # timeout, or Ctrl-C: the child has its own session and would not see SIGINT
+        _kill_tree(p)
+        p.communicate()
+        if isinstance(exc, subprocess.TimeoutExpired):
+            return CommandResult(124, "", f"timed out after {timeout}s")
+        raise
+    return CommandResult(p.returncode, out, err)
+
+
+def _kill_tree(p: "subprocess.Popen[str]") -> None:
+    try:
+        if hasattr(os, "killpg"):
+            os.killpg(p.pid, signal.SIGKILL)
+        else:  # shortcut: Windows kills only the direct child, upgrade if Windows is supported
+            p.kill()
+    except (ProcessLookupError, PermissionError):
+        pass
 
 
 class ReplayRunner:
