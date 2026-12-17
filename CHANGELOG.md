@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- CI: macOS test leg, concurrency (a new push cancels the old run), dev tools pinned once in
+  `pyproject.toml` and installed from there.
+- Release: refuses a tag that is not on `main`, runs the tests on Python 3.10 and 3.13, and ships `SHA256SUMS`.
+  Rollback steps are in CONTRIBUTING.md.
+
 ## 0.4.0
 
 promptfoo support, a GitHub Action, and the first results on suites that the
