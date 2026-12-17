@@ -13,12 +13,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 
+# Grader types litmus can evaluate offline; graders._EVAL must have exactly these keys (tested).
+DETERMINISTIC_TYPES = ("regex", "tool_used", "tool_order", "file_exists")
+
+
 class Verdict(str, Enum):
     """Outcome of one mutant or one probe. INCONCLUSIVE never counts as KILLED."""
 
     KILLED = "KILLED"
     SURVIVED = "SURVIVED"
     INCONCLUSIVE = "INCONCLUSIVE"
+    NOT_RUN = "NOT_RUN"  # never launched (budget, circuit breaker, dry run); excluded from the score
 
 
 @dataclass
@@ -33,7 +38,7 @@ class Grader:
 
     @property
     def deterministic(self) -> bool:
-        return self.type in ("regex", "tool_used", "tool_order", "file_exists")
+        return self.type in DETERMINISTIC_TYPES
 
 
 @dataclass

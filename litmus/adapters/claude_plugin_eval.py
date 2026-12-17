@@ -27,16 +27,33 @@ from typing import Any, Dict, List, Mapping, Optional
 
 from ..frontmatter import FrontmatterError, parse_yaml, split
 from ..models import Case, CaseRun, Grader, Suite, SuiteRun
-from .base import CommandRunner, subprocess_runner
+from .base import DEFAULT_TIMEOUT_S, CommandRunner, redact, subprocess_runner
 
 __all__ = ["ClaudePluginEvalAdapter", "SuiteError", "eval_env", "parse_result"]
 
 _GRADER_KEYS = {"type", "weight", "arm", "name"}
-_INFRA_ERROR = re.compile(r"rate.?limit|usage.?limit|auth|credential|overloaded|\b429\b|\b5\d\d\b|quota", re.I)
+# Infrastructure failures only. A case timeout or turn cap is behavior, not infrastructure (SPEC.md section 4).
+# Errs toward "infrastructure": a missed one scores as a real failure and can count as KILLED.
+_INFRA_ERROR = re.compile(
+    r"rate.?limit|usage.?limit|unauthori[sz]ed|forbidden|authenticat|\bauth\w*[ :-]{0,3}(?:fail|error|denied|expired|required|invalid)"
+    r"|token.{0,20}expired|invalid.{0,12}(?:api.?key|credential)|credential|overloaded|quota"
+    r"|econn(?:reset|refused|aborted)|etimedout|enotfound|epipe|network|fetch failed|socket hang up"
+    r"|connection (?:reset|refused|error|closed|timed out)"
+    r"|\b(?:http|status|error|code|returned|got|response)\W{0,4}(?:429|5\d\d)\b"
+    r"|\b(?:429|5\d\d)\b\W{0,3}(?:too many|internal|bad gateway|service|gateway|server|upstream)"
+    r"|(?:upstream|gateway|server)\b.{0,30}\b(?:429|5\d\d)\b",
+    re.I)
 
 
 class SuiteError(ValueError):
     pass
+
+
+def _safe_rel(rel: object) -> Optional[str]:
+    """`rel` when it is a non-empty relative path with no .. segment, else None."""
+    if isinstance(rel, str) and rel and not Path(rel).is_absolute() and ".." not in Path(rel).parts:
+        return rel
+    return None
 
 
 def _plugin_manifest(root: Path) -> Dict[str, Any]:
@@ -143,7 +160,7 @@ class ClaudePluginEvalAdapter:
                  runs: int = 1, threshold: float = 1.0, model: Optional[str] = None,
                  judge_model: Optional[str] = None, allow_tools: Optional[List[str]] = None,
                  scaffold: bool = False, case_glob: Optional[str] = None,
-                 max_cost_usd: Optional[float] = None, timeout: Optional[float] = None,
+                 max_cost_usd: Optional[float] = None, timeout: Optional[float] = DEFAULT_TIMEOUT_S,
                  claude_bin: str = "claude", files_glob: Optional[str] = None) -> None:
         self.runner = runner or subprocess_runner
         self.eval_dir_name = eval_dir
@@ -163,12 +180,12 @@ class ClaudePluginEvalAdapter:
 
     def _eval_rel(self, root: Path) -> str:
         if self.eval_dir_name:
-            return self.eval_dir_name
-        exp = _plugin_manifest(root).get("experimental") or {}
-        rel = exp.get("evals") if isinstance(exp, dict) else None
-        if isinstance(rel, str) and rel and not Path(rel).is_absolute() and ".." not in Path(rel).parts:
+            rel = _safe_rel(self.eval_dir_name)
+            if rel is None:
+                raise SuiteError(f"--eval-dir {self.eval_dir_name!r} must be a relative path below the plugin, with no ..")
             return rel
-        return "evals"
+        exp = _plugin_manifest(root).get("experimental") or {}
+        return _safe_rel(exp.get("evals") if isinstance(exp, dict) else None) or "evals"
 
     def load_suite(self, target: Path) -> Suite:
         root = target.resolve()
@@ -231,11 +248,14 @@ class ClaudePluginEvalAdapter:
         out_json = out_dir.resolve() / "result.json"
         out_json.unlink(missing_ok=True)  # a reused --out must not answer for a run that wrote nothing
         res = self.runner(self.command(workdir, out_json), out_dir, self.timeout, label, env=eval_env(workdir))
-        (out_dir / "stderr.txt").write_text(res.stderr or "", encoding="utf-8")
+        stderr = redact(res.stderr or "")
+        (out_dir / "stderr.txt").write_text(stderr, encoding="utf-8")
+        if res.returncode == 124:  # litmus killed the runner: whatever it wrote is incomplete
+            return SuiteRun(ok=False, error=f"timed out: {stderr.strip() or 'no output'}")
         # Exit 1 means "a case scored below --threshold": the expected outcome
         # for a killed mutant. Only a missing or partial result is untrusted.
         if not out_json.is_file():
-            why = (res.stderr or "").strip().splitlines()[-1:] or [f"exit {res.returncode}"]
+            why = stderr.strip().splitlines()[-1:] or [f"exit {res.returncode}"]
             return SuiteRun(ok=False, error=f"no result written (exit {res.returncode}): {why[0]}")
         try:
             doc = json.loads(out_json.read_text(encoding="utf-8"))
@@ -249,6 +269,9 @@ def parse_result(doc: Dict[str, Any], returncode: int = 0) -> SuiteRun:
     if doc.get("schemaVersion") != 1:
         return SuiteRun(ok=False, error=f"unsupported schemaVersion {doc.get('schemaVersion')!r}", raw=doc)
     cost = doc.get("costUsd")
+    if not isinstance(doc.get("cases"), list) or not doc["cases"]:
+        return SuiteRun(ok=False, error="result has no cases list; the claude plugin eval output format may have changed",
+                        cost_usd=cost, raw=doc)
     if doc.get("partial"):
         return SuiteRun(ok=False, error=f"partial run: {doc.get('partialReason') or 'unknown reason'}",
                         cost_usd=cost, raw=doc)

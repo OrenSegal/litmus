@@ -179,7 +179,26 @@ change the mutant so that it can run, or return None to drop it.
   and has no grader results: the runner scores such a run 0 without grading
   it, so the 0 says nothing about the mutant. A timeout or turn cap that the
   runner did grade is behavior, not infrastructure: it counts on what it
-  produced, as the runner does.
+  produced, as the runner does. Infrastructure means rate or usage limits,
+  auth failures, overload, network errors and HTTP 429/5xx; a bare number or
+  the word "author" is not. A result with no `cases` list is untrusted (the
+  output format may have changed).
+- Spend and runtime safety (every adapter). A run is killed, with its whole
+  process group, after `--timeout` seconds (default 1800; 0 = no limit), and
+  also on Ctrl-C; a run that timed out is untrusted whatever it wrote. With
+  `--max-cost-usd`, nothing runs if the baseline estimate alone exceeds it,
+  each run is passed the remaining budget (as `--max-cost-usd` where the runner
+  has that flag), and a run that reports no cost (failed, timed out) is
+  counted at the per-run estimate. An exception in one run makes that run
+  untrusted (INCONCLUSIVE), not the whole command. After 3 consecutive
+  untrusted runs litmus launches no more mutants; the rest are NOT_RUN.
+  Runner stderr is redacted (API keys, bearer tokens) before it is written.
+  `--runs`, `--threshold`, `--max-sites` and `--max-cost-usd` are validated
+  first; invalid values exit 2.
+- The baseline rule has one definition (`scoring.baseline_problem`): an
+  untrusted baseline, or one with no green case, makes every mutant
+  INCONCLUSIVE and the command exit 2; the reason is `baseline.problem` in the
+  report. `NOT_RUN` is a verdict (never launched), excluded from the score.
 
 ### 4.2 `shelfie-substitution` (removed in 0.4.0)
 
@@ -321,7 +340,7 @@ weighted mean reaches the test `threshold`.
   "mutant_source": "deterministic operators: ...",
   "estimate_usd": 2.2,
   "vacuity": {"probes": {}, "graders": [], "cases": [], "counts": {}},
-  "baseline": {"ok": true, "error": null, "cost_usd": 0.4, "cases": {}, "green_cases": []},
+  "baseline": {"ok": true, "error": null, "cost_usd": 0.4, "cases": {}, "green_cases": [], "problem": null},
   "mutants": [{"id": "...", "operator": "...", "file": "...", "description": "...",
                "verdict": "KILLED|SURVIVED|INCONCLUSIVE|NOT_RUN", "reason": "...",
                "killed_by": [], "case_scores": {}, "cost_usd": 0.1, "diff": "...", "generator": {}}],
@@ -394,7 +413,8 @@ litmus operators
 A real `mutate` run needs `--yes`, because it calls `claude plugin eval`
 once for the baseline and once per mutant on your credential.
 `--max-cost-usd` stops launching mutants once the next one would pass the
-budget, estimated from the baseline's real cost per run.
+budget, estimated from the baseline's real cost per run, and caps each run at
+what is left of it.
 
 `--baseline-runs K` runs the unmutated baseline K times (labels `baseline`,
 `baseline-2`, ...). A case counts as green only if it is green in every

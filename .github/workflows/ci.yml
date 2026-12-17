@@ -102,7 +102,7 @@ jobs:
         continue-on-error: true
         uses: ./
         with:
-          suite: examples/promptfoo-demo
+          suite: litmus/demo/promptfoo-demo
       - name: The strict gate must have failed with exit code 1
         env:
           OUTCOME: ${{ steps.strict.outcome }}
@@ -114,9 +114,9 @@ jobs:
         id: gate
         uses: ./
         with:
-          suite: examples/promptfoo-demo
+          suite: litmus/demo/promptfoo-demo
           allow-vacuous: "true"
-          replay-results: examples/promptfoo-demo-recordings
+          replay-results: litmus/demo/promptfoo-demo-recordings
           max-mutants: "20"
           min-score: "0.5"
       - name: The mutation gate saw the recorded score
@@ -128,9 +128,9 @@ jobs:
         continue-on-error: true
         uses: ./
         with:
-          suite: examples/promptfoo-demo
+          suite: litmus/demo/promptfoo-demo
           allow-vacuous: "true"
-          replay-results: examples/promptfoo-demo-recordings
+          replay-results: litmus/demo/promptfoo-demo-recordings
           max-mutants: "20"
           min-score: "0.9"
       - name: The high threshold must have failed
