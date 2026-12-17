@@ -62,7 +62,7 @@ intended.
 ## Reproduce
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus   # litmus 0.4.0 or later
+pip install litmus-ci   # litmus 0.4.0 or later
 cd benchmarks
 litmus vacuity promptfooconfig.yaml
 litmus mutate promptfooconfig.yaml --files 'prompts/mega-brain.txt' \

@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: OrenSegal/litmus@main   # pin a release tag or commit SHA once one exists
+      - uses: OrenSegal/litmus@v0.5.0   # pin a release tag or commit SHA
         id: litmus
         with:
           suite: promptfooconfig.yaml

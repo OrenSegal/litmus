@@ -54,7 +54,7 @@ injected `SKILL.md` and `parameter-reference.md`. The `llm-rubric` and the
 ## Reproduce
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus   # litmus 0.4.0 or later
+pip install litmus-ci   # litmus 0.4.0 or later
 cd evals/suites/permissioned-pools-configurator
 litmus vacuity promptfoo.yaml
 litmus mutate promptfoo.yaml \
