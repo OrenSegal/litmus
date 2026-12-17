@@ -50,13 +50,6 @@ PyPI as `litmus-ci` through trusted publishing once a maintainer has
 registered `publish.yml` and the `pypi` environment as the trusted publisher
 on pypi.org.
 
-The release workflow refuses a tag that is not on `main`, runs the tests on the oldest
-and newest supported Python, and attaches `SHA256SUMS` next to the files. To roll back
-a bad release: `gh release delete vX.Y.Z --cleanup-tag`, fix on `main`, and tag the next
-patch version (never reuse a version number); yank a PyPI upload from the project page.
-Tool versions (ruff, mypy, coverage, build, twine) are pinned once, in
-`pyproject.toml`; the Claude Code CLI used by the plugin job is pinned in `ci.yml`.
-
 ## Security
 
 Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).

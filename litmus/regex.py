@@ -21,7 +21,7 @@ import signal
 import subprocess
 import sys
 import threading
-from typing import Any, Dict, List, Tuple
+from typing import Any, List
 
 __all__ = ["RegexTimeout", "search_any", "count_matches"]
 
@@ -77,32 +77,15 @@ def _count_child(pattern: str, flags: int, texts: List[str], timeout: float, cou
     return int(proc.stdout.strip() or 0)
 
 
-# Vacuity probes repeat the same (pattern, text) pairs across probes and cases; a pair costs one
-# search (one child process off the main thread) however often it is asked. Timeouts are cached too.
-_CACHE: Dict[Tuple[str, int, Tuple[str, ...], float, bool], int] = {}
-_CACHE_MAX = 4096
-_TIMED_OUT = -1
-
-
 def _run(pattern: str, flags: int, texts: List[str], timeout: float, count: bool) -> int:
     if timeout <= 0:
         raise ValueError("regex timeout must be positive")
     re.compile(pattern, flags)
     if not texts:
         return 0
-    key = (pattern, flags, tuple(texts), timeout, count)
-    hit = _CACHE.get(key)
-    if hit is None:
-        try:
-            hit = (_count_alarm if _can_alarm() else _count_child)(pattern, flags, texts, timeout, count)
-        except RegexTimeout:
-            hit = _TIMED_OUT
-        if len(_CACHE) >= _CACHE_MAX:
-            _CACHE.clear()
-        _CACHE[key] = hit
-    if hit == _TIMED_OUT:
-        raise RegexTimeout(pattern)
-    return hit
+    if _can_alarm():
+        return _count_alarm(pattern, flags, texts, timeout, count)
+    return _count_child(pattern, flags, texts, timeout, count)
 
 
 def search_any(pattern: str, texts: List[str], timeout: float, flags: int = 0) -> bool:
