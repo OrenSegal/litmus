@@ -22,6 +22,7 @@ from typing import List, Optional
 
 from . import __version__
 from .adapters import ADAPTERS, ReplayRunner
+from .adapters.base import DEFAULT_TIMEOUT_S
 from .adapters.claude_plugin_eval import SuiteError
 from .adapters.promptfoo import is_promptfoo_target
 from .audit import audit_result
@@ -52,13 +53,14 @@ def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-
         return cls(runner, runs=getattr(args, "runs", 1), provider=getattr(args, "provider", None),
                    grader=getattr(args, "grader", None), model=getattr(args, "model", None),
                    case_glob=getattr(args, "case", None), files_glob=getattr(args, "files", None),
-                   timeout=getattr(args, "timeout", None), promptfoo_bin=getattr(args, "promptfoo_bin", None),
+                   timeout=getattr(args, "timeout", DEFAULT_TIMEOUT_S) or None, promptfoo_bin=getattr(args, "promptfoo_bin", None),
                    subject_globs=getattr(args, "subject", None), promptfoo_args=getattr(args, "promptfoo_arg", None))
     return cls(runner, eval_dir=getattr(args, "eval_dir", None), runs=getattr(args, "runs", 1),
                threshold=args.threshold, model=getattr(args, "model", None),
                judge_model=getattr(args, "judge_model", None), allow_tools=getattr(args, "allow_tools", None),
                scaffold=getattr(args, "scaffold", False), case_glob=getattr(args, "case", None),
-               max_cost_usd=None, files_glob=getattr(args, "files", None), timeout=getattr(args, "timeout", None))
+               max_cost_usd=getattr(args, "max_cost_usd", None), files_glob=getattr(args, "files", None),
+               timeout=getattr(args, "timeout", DEFAULT_TIMEOUT_S) or None)
 
 
 DEMO_DIR = Path(__file__).resolve().parent / "demo"
@@ -141,41 +143,42 @@ def cmd_mutate(args: argparse.Namespace) -> int:
         return _err(f"unknown operator(s): {', '.join(unknown)} (see `litmus operators`)")
     runner = ReplayRunner(Path(args.replay_results)) if args.replay_results else None
     if not args.dry_run and runner is None and not args.yes:
-        return _err("a real mutation run calls the eval runner once per mutant and spends model credit. "
+        return _err("a real mutation run calls the eval runner once per mutant, spends model credit, and "
+                    "runs the plugin (hooks, scaffolds, tools) with your credentials. "
                     "Run with --dry-run first to see the mutants and the estimate, then pass --yes.")
+    if not args.dry_run and runner is None:
+        print(f"litmus: running the eval runner on copies of {Path(args.suite).resolve()}; the plugin executes as "
+              "you. Only mutate plugins you would run yourself.", file=sys.stderr)
     adapter = _adapter(args, runner)
     stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     out = Path(args.out) if args.out else Path(".litmus") / stamp
-    opts = MutateOptions(operators=ops, max_mutants=args.max_mutants or None, max_sites=args.max_sites,
-                         manifest=Path(args.mutants) if args.mutants else None, threshold=args.threshold,
-                         budget_usd=args.max_cost_usd, dry_run=args.dry_run, keep_workdirs=args.keep,
-                         runs=args.runs, baseline_runs=args.baseline_runs, kill_rule=args.kill_rule)
     log = (lambda s: None) if args.quiet else (lambda s: print(s, file=sys.stderr))
     try:
+        opts = MutateOptions(operators=ops, max_mutants=args.max_mutants or None, max_sites=args.max_sites,
+                             manifest=Path(args.mutants) if args.mutants else None, threshold=args.threshold,
+                             budget_usd=args.max_cost_usd, dry_run=args.dry_run, keep_workdirs=args.keep,
+                             runs=args.runs, baseline_runs=args.baseline_runs, kill_rule=args.kill_rule)
         rep = mutate(adapter, Path(args.suite), out, opts, log)
     except (SuiteError, ManifestError, ValueError) as exc:
         return _err(str(exc))
+    vac_fail = failing(rep["vacuity"]) and not args.allow_vacuous
+    problem = (rep["baseline"] or {}).get("problem")
+    if rep["dry_run"]:
+        code = EXIT_FAIL if vac_fail else EXIT_OK
+    elif problem:
+        code = EXIT_ERROR
+    else:
+        score = rep["score"]["mutation_score"]
+        low = score is None or score < args.min_score - 1e-9
+        code = EXIT_FAIL if (vac_fail or low) else EXIT_OK
+    rep["exit_code"] = code
     rep_path = out / "report.json"
     rep_path.write_text(json.dumps(rep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "report.html").write_text(html_report(rep), encoding="utf-8")
     print("\n".join(text_mutation(rep)))
     print(f"report: {rep_path} and {out / 'report.html'}")
-
-    vac_fail = failing(rep["vacuity"]) and not args.allow_vacuous
-    if rep["dry_run"]:
-        code = EXIT_FAIL if vac_fail else EXIT_OK
-    else:
-        b = rep["baseline"] or {}
-        if not b.get("ok") or not b.get("green_cases"):
-            print("litmus: the baseline must run cleanly with at least one green case before mutants mean anything",
-                  file=sys.stderr)
-            code = EXIT_ERROR
-        else:
-            score = rep["score"]["mutation_score"]
-            low = score is None or score < args.min_score - 1e-9
-            code = EXIT_FAIL if (vac_fail or low) else EXIT_OK
-    rep["exit_code"] = code
-    rep_path.write_text(json.dumps(rep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if problem:
+        print(f"litmus: {problem}", file=sys.stderr)
     return code
 
 
@@ -221,9 +224,12 @@ def build_parser() -> argparse.ArgumentParser:
                    help="mean: a case is red when its mean score over --runs is below the threshold (default); "
                         "majority: only when a strict majority of its runs are")
     m.add_argument("--min-score", type=float, default=0.5, help="exit 1 below this mutation score")
-    m.add_argument("--max-cost-usd", type=float, help="stop launching mutants past this total spend")
-    m.add_argument("--timeout", type=float, help="seconds one suite run (baseline or one mutant) may take; "
-                                                 "a run past it is untrusted (default: no limit)")
+    m.add_argument("--max-cost-usd", type=float,
+                   help="total spend cap: no mutant is launched past it, and each run is capped at what is left "
+                        "(where the runner has a cost flag)")
+    m.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_S,
+                   help="seconds one suite run (baseline or one mutant) may take before it is killed with its "
+                        f"child processes and counted untrusted (default {DEFAULT_TIMEOUT_S:.0f}, 0 = no limit)")
     m.add_argument("--model", help="model for the agent under test")
     m.add_argument("--judge-model", help="judge for llm graders")
     m.add_argument("--allow-tools", nargs="+", help="passed to claude plugin eval --allow-tools")

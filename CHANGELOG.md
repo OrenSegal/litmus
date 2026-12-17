@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+Fixes from the 2026-12-16 audit (`audit/2026-12-16/report.md`).
+
+- `--timeout` now defaults to 1800 seconds per suite run (0 = no limit). A run past it is
+  killed with its child processes and counted untrusted. Ctrl-C also kills the runner.
+- `--max-cost-usd` caps each run (passed to `claude plugin eval` as the remaining budget),
+  is refused when below the baseline estimate, and counts a failed run at the per-run
+  estimate instead of $0. After 3 untrusted runs in a row no more mutants are launched.
+- One crashing run is INCONCLUSIVE; it no longer aborts the command. Options (`--runs`,
+  `--threshold`, `--max-sites`, `--max-cost-usd`) are validated before anything is paid.
+- Runner stderr is redacted for API keys and bearer tokens. `--eval-dir` may not contain `..`.
+  A result with no cases is untrusted. Infrastructure-error matching is tighter ("author",
+  a bare 500) and wider (ETIMEDOUT, 403, fetch failed, expired token).
+- The baseline-trust rule has one definition (`scoring.baseline_problem`); `NOT_RUN` is a verdict.
+- Regex searches are cached per (pattern, text); `bin/litmus` checks the Python version.
+- CI: macOS leg, concurrency, tools pinned in one place; release needs a tag on `main`, tests
+  on 3.10 and 3.13, and ships `SHA256SUMS`. New tests for the runner, regex, CLI wiring and
+  report escaping.
+
 ## 0.4.0
 
 promptfoo support, a GitHub Action, and the first results on suites that the

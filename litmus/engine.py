@@ -14,7 +14,7 @@ from .adapters.base import Adapter
 from .models import SuiteRun, Verdict
 from .mutants import Mutant, UnsafeMutantPath, generate, load_manifest, materialize, select, stale, write_manifest
 from .operators import OPERATORS
-from .scoring import MutantResult, classify, green_in_every, summarize
+from .scoring import MutantResult, baseline_problem, classify, green_in_every, summarize
 from .vacuity import analyze
 
 __all__ = ["MutateOptions", "mutate", "REPORT_SCHEMA", "DEFAULT_RUN_COST_USD"]
@@ -24,6 +24,8 @@ REPORT_SCHEMA = "litmus.report/1"
 # claude plugin eval 2026-10-02). Used only for the estimate before a baseline
 # exists; after the baseline, its real cost per run is used.
 DEFAULT_RUN_COST_USD = 0.10
+# This many untrusted runs in a row (auth, rate limit, outage) stop the launch of further paid mutants.
+MAX_BAD_STREAK = 3
 
 
 def _run_cost(adapter: Adapter) -> float:
@@ -47,15 +49,33 @@ class MutateOptions:
         self.runs = runs
         self.baseline_runs = max(1, baseline_runs)
         self.kill_rule = kill_rule
+        if runs < 1:
+            raise ValueError("--runs must be at least 1")
+        if max_sites < 1:
+            raise ValueError("--max-sites must be at least 1")
+        if not 0 <= threshold <= 1:
+            raise ValueError("--threshold must be between 0 and 1")
+        if max_mutants is not None and max_mutants < 0:
+            raise ValueError("--max-mutants cannot be negative")
+        if budget_usd is not None and budget_usd <= 0:
+            raise ValueError("--max-cost-usd must be positive")
 
 
 def _run_once(adapter: Adapter, suite: Any, source: Path, mutant: Optional[Mutant], out_dir: Path, label: str,
-              keep: bool) -> SuiteRun:
+              keep: bool, ceiling: Optional[float] = None) -> SuiteRun:
+    """One suite run. `ceiling` is the most it may spend; an adapter with a `max_cost_usd` knob gets it."""
     work = Path(tempfile.mkdtemp(prefix="litmus-"))
+    knob: Any = adapter  # adapters with a cost flag expose `max_cost_usd`
+    capped = ceiling is not None and hasattr(knob, "max_cost_usd")
+    saved = getattr(knob, "max_cost_usd", None)
+    if capped:
+        knob.max_cost_usd = max(ceiling or 0.0, 0.01)
     try:
         ws = materialize(source, work / suite.root.name, mutant, adapter.results_rel(suite))
         return adapter.run(ws, suite, out_dir, label)
     finally:
+        if capped:
+            knob.max_cost_usd = saved
         if not keep:
             shutil.rmtree(work, ignore_errors=True)
 
@@ -81,6 +101,11 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
     write_manifest(out_dir / "mutants.json", suite.root, mutants)
 
     n_cases = len(suite.cases)
+    if opts.budget_usd is not None and not opts.dry_run:
+        floor = opts.baseline_runs * n_cases * opts.runs * _run_cost(adapter)
+        if floor > opts.budget_usd:
+            raise ValueError(f"--max-cost-usd {opts.budget_usd:.2f} is below the estimated cost of the baseline "
+                             f"alone (${floor:.2f}); nothing was run")
     est = (opts.baseline_runs + len(mutants)) * n_cases * opts.runs * _run_cost(adapter)
     report: Dict[str, Any] = {
         "schema": REPORT_SCHEMA,
@@ -137,6 +162,10 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
     return report
 
 
+def spent_so_far(runs: List[SuiteRun]) -> float:
+    return sum(r.cost_usd or 0.0 for r in runs)
+
+
 def _checkpoint(out_dir: Path, report: Dict[str, Any], results: List[MutantResult]) -> None:
     """Write what is known so far, so an interrupted run keeps the mutants it paid for."""
     doc = {**report, "mutants": [r.to_obj() for r in results], "score": summarize(results), "partial": True}
@@ -147,23 +176,34 @@ def _run_all(adapter: Adapter, suite: Any, snapshot: Path, mutants: List[Mutant]
              opts: MutateOptions, report: Dict[str, Any], n_cases: int, originals: Callable[[Mutant], str],
              log: Callable[[str], None]) -> List[MutantResult]:
     results: List[MutantResult] = []
+
+    def guarded(m: Optional[Mutant], label: str, ceiling: Optional[float]) -> SuiteRun:
+        try:
+            return _run_once(adapter, suite, snapshot, m, out_dir / "runs" / _safe(label), label, opts.keep_workdirs,
+                             ceiling)
+        except UnsafeMutantPath:
+            raise
+        except Exception as exc:  # one broken run must not discard the paid results before it
+            return SuiteRun(ok=False, error=f"runner error: {type(exc).__name__}: {exc}")
+
     log(f"baseline: running {n_cases} case(s) x {opts.runs} run(s) on the unmutated copy")
-    bases = []
+    bases: List[SuiteRun] = []
     for k in range(opts.baseline_runs):  # repeats: a case that is not green every time cannot show a kill
         label = "baseline" if k == 0 else f"baseline-{k + 1}"
-        bases.append(_run_once(adapter, suite, snapshot, None, out_dir / "runs" / label, label, opts.keep_workdirs))
+        bases.append(guarded(None, label, None if opts.budget_usd is None else opts.budget_usd - spent_so_far(bases)))
         if not bases[-1].ok:
             break
     base = next((b for b in bases if not b.ok), bases[0])
     greens = green_in_every(bases, opts.threshold) if base.ok else []
     names = list(dict.fromkeys(n for b in bases for n in b.cases))
     red = [n for n in names if n not in greens] if base.ok else []
+    problem = baseline_problem(base, greens)
     spent = sum(b.cost_usd or 0.0 for b in bases)
     report["baseline"] = {
         "ok": base.ok, "error": base.error, "cost_usd": spent if any(b.cost_usd for b in bases) else base.cost_usd,
         "cases": {k: {"score": v.score, "error": v.error} for k, v in bases[0].cases.items()},
         "green_cases": greens,
-        "red_cases": red,
+        "red_cases": red, "problem": problem,
     }
     if len(bases) > 1:
         report["baseline"]["repeat_scores"] = {n: [b.cases[n].score if n in b.cases else None for b in bases]
@@ -172,17 +212,19 @@ def _run_all(adapter: Adapter, suite: Any, snapshot: Path, mutants: List[Mutant]
         log(f"warning: not green on every baseline run, so these case(s) cannot show a kill: {', '.join(red)}")
     _checkpoint(out_dir, report, results)
     per_run = (spent / (n_cases * opts.runs * len(bases))) if spent else _run_cost(adapter)
-    stop_all = None
-    if not base.ok:
-        stop_all = f"baseline run untrusted: {base.error}"
-    elif not greens:
-        stop_all = "no case is green on the baseline, so nothing can be killed; fix the suite first"
+    # A failed or timed-out run reports no cost but may have spent: count it at the estimate.
+    spent += sum(per_run * n_cases * opts.runs for b in bases if b.cost_usd is None)
+    stop_all, breaker, bad_streak = problem, None, 0
 
     for i, m in enumerate(mutants, 1):
         r = MutantResult(m.id, m.operator, m.file, m.description, None, diff=m.diff(originals(m)),
                          generator=m.generator)
         if stop_all:
             r.verdict, r.reason = Verdict.INCONCLUSIVE, stop_all
+            results.append(r)
+            continue
+        if breaker:
+            r.reason = f"not run: {breaker}"
             results.append(r)
             continue
         why = stale(snapshot, m)
@@ -196,18 +238,23 @@ def _run_all(adapter: Adapter, suite: Any, snapshot: Path, mutants: List[Mutant]
             continue
         log(f"[{i}/{len(mutants)}] {m.id}")
         try:
-            run = _run_once(adapter, suite, snapshot, m, out_dir / "runs" / _safe(m.id), m.id, opts.keep_workdirs)
+            run = guarded(m, m.id, None if opts.budget_usd is None else opts.budget_usd - spent)
         except UnsafeMutantPath as exc:
             r.verdict, r.reason = Verdict.INCONCLUSIVE, f"unsafe mutant: {exc}"
             results.append(r)
             log(f"    {r.verdict.value}: {r.reason}")
             continue
-        spent += run.cost_usd or 0.0
+        spent += run.cost_usd if run.cost_usd is not None else per_run * n_cases * opts.runs
         verdict, killed_by, reason = classify(base, run, opts.threshold, greens, opts.kill_rule == "majority")
         r.verdict, r.killed_by, r.reason, r.cost_usd = verdict, killed_by, reason, run.cost_usd
         r.case_scores = {k: v.score for k, v in run.cases.items()}
         results.append(r)
         log(f"    {verdict.value}: {reason}")
+        bad_streak = 0 if run.ok else bad_streak + 1
+        if bad_streak >= MAX_BAD_STREAK:
+            breaker = (f"circuit breaker: {bad_streak} consecutive untrusted runs (last: {run.error}); "
+                       "remaining mutants skipped")
+            log(f"    {breaker}")
         _checkpoint(out_dir, report, results)
 
     report["spent_usd"] = round(spent, 4)
