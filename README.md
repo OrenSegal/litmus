@@ -253,6 +253,11 @@ that need no model.
   finding, the `litmus audit` output is committed
   ([audit.txt](docs/scores/audit-2026-10-02/audit.txt)),
   but its input result files are not, because they hold agent transcripts.
+- **The interval is descriptive.** The Wilson interval treats mutants as independent. Mutants from
+  one file are correlated, and the mutant list is a capped sample, not a random draw, so the true
+  uncertainty is wider than the interval shows. litmus also does not run an unchanged prompt as a
+  control, so it cannot tell you its own false-kill rate; use `--baseline-runs 2` or more to catch a
+  flaky baseline.
 - **Cost.** One full suite run per mutant. 20 mutants on a 3-case suite at 3
   runs per case is about 189 agent runs.
 - **A provider override changes what is measured.** With `--provider`, a

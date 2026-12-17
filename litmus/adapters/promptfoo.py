@@ -505,12 +505,14 @@ class PromptfooAdapter:
                 if name in {c.name for c in cases}:
                     name += f" #{i + 1}.{j + 1}"
                 self.case_keys[(desc, _canon(v))] = name
-                graders = []
+                graders: List[Grader] = []
                 for k, a in enumerate(asserts):
                     atype = str(a.get("type") or "")
                     if not atype:
                         continue
                     gname = str(a.get("metric") or f"{k + 1}:{atype}")
+                    if gname in {g.name for g in graders}:  # a shared metric must not let a PASS hide an UNKNOWN judge
+                        gname = f"{k + 1}:{atype}"
                     gcfg = {key: val for key, val in a.items() if key not in ("type", "weight")}
                     gcfg["_vars"] = v
                     w = a.get("weight", 1)

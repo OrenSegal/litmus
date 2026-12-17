@@ -51,7 +51,7 @@ def subprocess_runner(argv: List[str], cwd: Path, timeout: Optional[float], labe
     try:
         # own session: a timeout kills the whole process tree, not just the direct child
         p = subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
-                             start_new_session=True)
+                             errors="replace", start_new_session=True)
     except OSError as exc:
         return CommandResult(126, "", f"{argv[0]}: {exc}")
     try:

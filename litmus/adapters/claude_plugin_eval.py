@@ -95,7 +95,7 @@ def _grader_from(name: str, meta: Dict[str, Any], body: str, source: Optional[Pa
     if gtype in ("llm", "baseline") and body.strip() and "criteria" not in config:
         config["criteria"] = body.strip()
     arm = meta.get("arm")
-    return Grader(name=name, type=str(gtype), weight=float(meta.get("weight", 1) or 1),
+    return Grader(name=name, type=str(gtype), weight=float(1 if meta.get("weight") is None else meta["weight"]),
                   arm=str(arm) if arm else None, config=config, body=body.strip(), source=source)
 
 
