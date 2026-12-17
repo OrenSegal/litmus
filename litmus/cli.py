@@ -54,13 +54,14 @@ def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-
                    grader=args.grader, model=args.model,
                    case_glob=args.case, files_glob=args.files,
                    timeout=args.timeout or None, promptfoo_bin=args.promptfoo_bin,
-                   subject_globs=args.subject, promptfoo_args=args.promptfoo_arg)
+                   subject_globs=args.subject, promptfoo_args=args.promptfoo_arg,
+                   inherit_env=args.inherit_env, pass_env=args.pass_env)
     return cls(runner, eval_dir=args.eval_dir, runs=args.runs,
                threshold=args.threshold, model=args.model,
                judge_model=args.judge_model, allow_tools=args.allow_tools,
                scaffold=args.scaffold, case_glob=args.case,
                max_cost_usd=args.max_cost_usd, files_glob=args.files,
-               timeout=args.timeout or None)
+               timeout=args.timeout or None, inherit_env=args.inherit_env, pass_env=args.pass_env)
 
 
 DEMO_DIR = Path(__file__).resolve().parent / "demo"
@@ -157,7 +158,8 @@ def cmd_mutate(args: argparse.Namespace) -> int:
         opts = MutateOptions(operators=ops, max_mutants=args.max_mutants or None, max_sites=args.max_sites,
                              manifest=Path(args.mutants) if args.mutants else None, threshold=args.threshold,
                              budget_usd=args.max_cost_usd, dry_run=args.dry_run, keep_workdirs=args.keep,
-                             runs=args.runs, baseline_runs=args.baseline_runs, kill_rule=args.kill_rule)
+                             runs=args.runs, baseline_runs=args.baseline_runs, kill_rule=args.kill_rule,
+                             control=args.control)
         rep = mutate(adapter, Path(args.suite), out, opts, log)
     except (SuiteError, ManifestError, ValueError) as exc:
         return _err(str(exc))
@@ -210,7 +212,8 @@ def build_parser() -> argparse.ArgumentParser:
     # one place for the run options a command may not define (vacuity, audit); _adapter reads them all
     ap.set_defaults(runs=1, provider=None, grader=None, model=None, case=None, files=None, timeout=DEFAULT_TIMEOUT_S,
                     promptfoo_bin=None, subject=None, promptfoo_arg=None, eval_dir=None, judge_model=None,
-                    allow_tools=None, scaffold=False, max_cost_usd=None)
+                    allow_tools=None, scaffold=False, max_cost_usd=None, inherit_env=False, pass_env=None,
+                    control=False)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     m = sub.add_parser("mutate", help="break the subject on purpose and check the evals notice")
@@ -224,6 +227,14 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--baseline-runs", type=int, default=1,
                    help="repeat the unmutated baseline this many times; a case counts as green only if green "
                         "in every repeat (default 1)")
+    m.add_argument("--control", action="store_true",
+                   help="run the unmutated copy one more time and report the false-kill rate; a case that "
+                        "goes red on it cannot show a kill (costs one more suite run)")
+    m.add_argument("--pass-env", action="append", metavar="NAME",
+                   help="also pass this environment variable to the eval runner (repeatable). By default the "
+                        "runner gets PATH, HOME, locale, proxy and model-provider keys only")
+    m.add_argument("--inherit-env", action="store_true",
+                   help="give the eval runner your whole environment, as litmus 0.4 did")
     m.add_argument("--kill-rule", choices=["mean", "majority"], default="mean",
                    help="mean: a case is red when its mean score over --runs is below the threshold (default); "
                         "majority: only when a strict majority of its runs are")

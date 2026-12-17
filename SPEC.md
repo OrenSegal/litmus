@@ -1,6 +1,6 @@
 # litmus spec
 
-Version 0.4.0. litmus measures whether an eval suite can fail. It does this
+Version 0.5.0. litmus measures whether an eval suite can fail. It does this
 two ways: it proves some graders can never fail (offline, free), and it breaks
 the thing under test on purpose and checks whether the suite goes red
 (mutation testing, one eval run per mutant).
@@ -164,7 +164,12 @@ change the mutant so that it can run, or return None to drop it.
   changes absolute scores; mixing modes would compare unlike numbers.
   `--trust-plugin` is needed because each copy is a new directory; only run
   litmus on plugins you would run yourself.
-- Runs with the caller's environment except PATH: every entry under the
+- Runs with a scrubbed environment (all adapters): PATH, HOME, USER, locale, TMPDIR, proxy and CA
+  variables, and variables that start with `ANTHROPIC_`, `CLAUDE_`, `PROMPTFOO_`, `LITMUS_`, `OPENAI_`,
+  `AZURE_OPENAI_`, `GEMINI_`, `MISTRAL_`, `COHERE_`, `GROQ_` or `OPENROUTER_`. Everything else (a GitHub,
+  cloud or registry token) is dropped. `--pass-env NAME` (repeatable) adds a variable; `--inherit-env`
+  restores the 0.4 behaviour. This limits what plugin code run by the eval can read; the plugin still
+  runs as the user and can use the model key it is given. PATH is then changed: every entry under the
   Claude Code plugins directory (`$CLAUDE_CONFIG_DIR` or `~/.claude`, then
   `plugins/`) is removed and the copy's `bin/` goes first. The runner passes
   PATH through to the agent, and a Claude Code session puts each installed
@@ -306,7 +311,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.mutants/1",
-  "litmus_version": "0.4.0",
+  "litmus_version": "0.5.0",
   "root": "/path/to/plugin",
   "mutants": [{
     "id": "invert-rule:skills/x/SKILL.md:0:1a2b3c4d",
@@ -330,7 +335,7 @@ weighted mean reaches the test `threshold`.
 ```json
 {
   "schema": "litmus.report/1",
-  "litmus_version": "0.4.0",
+  "litmus_version": "0.5.0",
   "generated_at": "2026-10-06T23:00:00+00:00",
   "adapter": "claude-plugin-eval",
   "suite": {"root": "...", "eval_dir": "...", "cases": ["..."]},
@@ -341,6 +346,8 @@ weighted mean reaches the test `threshold`.
   "estimate_usd": 2.2,
   "vacuity": {"probes": {}, "graders": [], "cases": [], "counts": {}},
   "baseline": {"ok": true, "error": null, "cost_usd": 0.4, "cases": {}, "green_cases": [], "problem": null},
+  "control": null,
+  "_control": "with --control: {ok, error, cost_usd, green_cases, flipped_cases, false_kill_rate}",
   "mutants": [{"id": "...", "operator": "...", "file": "...", "description": "...",
                "verdict": "KILLED|SURVIVED|INCONCLUSIVE|NOT_RUN", "reason": "...",
                "killed_by": [], "case_scores": {}, "cost_usd": 0.1, "diff": "...", "generator": {}}],
@@ -392,7 +399,10 @@ does not make a score safe to publish: the case score is the mean of its
 runs, so at threshold 1.0 one red run in N reddens the case, and more runs
 make a false kill more likely while making a false survival less likely. One
 baseline run does not measure the rate at which an unchanged subject is
-reported killed. Read `decided_score` next to `mutation_score`.
+reported killed, unless `--control` is set: it runs the unmutated copy once more, reports the share of
+baseline-green cases that went red (`control.false_kill_rate`, one run, so a coarse estimate) and removes
+those cases from the green set, so a noisy case cannot show a kill. Read `decided_score` next to
+`mutation_score`.
 
 ## 7. CLI and exit codes
 
@@ -400,7 +410,8 @@ reported killed. Read `decided_score` next to `mutation_score`.
 litmus mutate   <suite> [--dry-run] [--yes] [--operators a,b] [--files GLOB]
                 [--max-mutants 20] [--max-sites 5] [--mutants manifest.json]
                 [--runs 1] [--threshold 1.0] [--min-score 0.5] [--max-cost-usd X]
-                [--baseline-runs 1] [--kill-rule mean|majority]
+                [--baseline-runs 1] [--kill-rule mean|majority] [--control]
+                [--pass-env NAME] [--inherit-env]
                 [--model M] [--judge-model J] [--allow-tools ...] [--scaffold]
                 [--case GLOB] [--eval-dir D] [--out DIR] [--keep] [--timeout SECONDS] [--allow-vacuous]
                 [--replay-results DIR] [--adapter auto|promptfoo|claude-plugin-eval|...]

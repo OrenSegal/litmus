@@ -53,7 +53,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from ..models import Case, CaseRun, Grader, Suite, SuiteRun
 from ..promptfoo_asserts import PREFIX
-from .base import CommandRunner, redact, subprocess_runner
+from .base import CommandRunner, child_env, redact, subprocess_runner
 
 __all__ = ["PromptfooAdapter", "PromptfooError", "find_config", "parse_promptfoo_result", "CLAUDE_CLI_PROVIDER",
            "is_promptfoo_target"]
@@ -274,9 +274,11 @@ class PromptfooAdapter:
                  timeout: Optional[float] = None, promptfoo_bin: Optional[str] = None,
                  files_glob: Optional[str] = None, max_concurrency: int = 4,
                  subject_globs: Optional[List[str]] = None, promptfoo_args: Optional[List[str]] = None,
-                 **_unused: Any) -> None:
+                 inherit_env: bool = False, pass_env: Optional[List[str]] = None, **_unused: Any) -> None:
         # **_unused: the CLI passes every adapter the claude-plugin-eval options.
         self.runner = runner or subprocess_runner
+        self.inherit_env = inherit_env
+        self.pass_env = list(pass_env or [])
         self.runs = runs
         self.model = model
         self.provider = provider
@@ -598,7 +600,7 @@ class PromptfooAdapter:
         return " ".join(self.command(target, Path("<out>/result.json")))
 
     def env(self, out_dir: Path) -> Dict[str, str]:
-        env = dict(os.environ)
+        env = child_env(self.inherit_env, self.pass_env)
         env.update({"PROMPTFOO_DISABLE_TELEMETRY": "1", "PROMPTFOO_DISABLE_UPDATE": "1",
                     "PROMPTFOO_CACHE_ENABLED": "false", "LITMUS_COST_LEDGER": str(out_dir.resolve() / "costs.jsonl")})
         if self.grader and self.grader.startswith(CLAUDE_CLI_PROVIDER):

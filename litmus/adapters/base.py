@@ -9,12 +9,32 @@ import signal
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Protocol
+from typing import Dict, List, Mapping, Optional, Protocol, Sequence
 
 from ..models import Suite, SuiteRun
 
 __all__ = ["Adapter", "CommandResult", "CommandRunner", "subprocess_runner", "ReplayRunner", "redact",
-           "DEFAULT_TIMEOUT_S"]
+           "DEFAULT_TIMEOUT_S", "scrub_env", "child_env"]
+
+# What an eval runner needs and an unrelated secret (a GitHub, cloud or registry token) does not. The plugin
+# under test executes as the user, so the runner gets this list plus model-provider keys, and nothing else.
+_ENV_EXACT = frozenset({"PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LANGUAGE", "TERM", "TMPDIR", "TZ",
+                        "CI", "NO_COLOR", "FORCE_COLOR", "COLORTERM", "SSL_CERT_FILE", "SSL_CERT_DIR",
+                        "REQUESTS_CA_BUNDLE", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "ALL_PROXY",
+                        "http_proxy", "https_proxy", "no_proxy", "all_proxy", "NODE_EXTRA_CA_CERTS"})
+_ENV_PREFIX = ("LC_", "XDG_", "ANTHROPIC_", "CLAUDE_", "PROMPTFOO_", "LITMUS_", "OPENAI_", "AZURE_OPENAI_",
+               "GEMINI_", "GOOGLE_API_KEY", "MISTRAL_", "COHERE_", "GROQ_", "OPENROUTER_")
+
+
+def scrub_env(env: Mapping[str, str], pass_env: Sequence[str] = ()) -> Dict[str, str]:
+    """`env` reduced to the allowlist above plus the names in `pass_env`."""
+    extra = set(pass_env)
+    return {k: v for k, v in env.items() if k in _ENV_EXACT or k in extra or k.startswith(_ENV_PREFIX)}
+
+
+def child_env(inherit: bool = False, pass_env: Sequence[str] = ()) -> Dict[str, str]:
+    """The environment a runner gets: ours scrubbed, or all of ours with `inherit`."""
+    return dict(os.environ) if inherit else scrub_env(os.environ, pass_env)
 
 # One eval-runner invocation (the whole suite, all runs) may not take longer than this unless --timeout says so.
 DEFAULT_TIMEOUT_S = 1800.0
