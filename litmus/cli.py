@@ -50,17 +50,17 @@ def _adapter(args: argparse.Namespace, runner=None):  # type: ignore[no-untyped-
     name = _adapter_name(args)
     cls = ADAPTERS[name]
     if name == "promptfoo":
-        return cls(runner, runs=getattr(args, "runs", 1), provider=getattr(args, "provider", None),
-                   grader=getattr(args, "grader", None), model=getattr(args, "model", None),
-                   case_glob=getattr(args, "case", None), files_glob=getattr(args, "files", None),
-                   timeout=getattr(args, "timeout", DEFAULT_TIMEOUT_S) or None, promptfoo_bin=getattr(args, "promptfoo_bin", None),
-                   subject_globs=getattr(args, "subject", None), promptfoo_args=getattr(args, "promptfoo_arg", None))
-    return cls(runner, eval_dir=getattr(args, "eval_dir", None), runs=getattr(args, "runs", 1),
-               threshold=args.threshold, model=getattr(args, "model", None),
-               judge_model=getattr(args, "judge_model", None), allow_tools=getattr(args, "allow_tools", None),
-               scaffold=getattr(args, "scaffold", False), case_glob=getattr(args, "case", None),
-               max_cost_usd=getattr(args, "max_cost_usd", None), files_glob=getattr(args, "files", None),
-               timeout=getattr(args, "timeout", DEFAULT_TIMEOUT_S) or None)
+        return cls(runner, runs=args.runs, provider=args.provider,
+                   grader=args.grader, model=args.model,
+                   case_glob=args.case, files_glob=args.files,
+                   timeout=args.timeout or None, promptfoo_bin=args.promptfoo_bin,
+                   subject_globs=args.subject, promptfoo_args=args.promptfoo_arg)
+    return cls(runner, eval_dir=args.eval_dir, runs=args.runs,
+               threshold=args.threshold, model=args.model,
+               judge_model=args.judge_model, allow_tools=args.allow_tools,
+               scaffold=args.scaffold, case_glob=args.case,
+               max_cost_usd=args.max_cost_usd, files_glob=args.files,
+               timeout=args.timeout or None)
 
 
 DEMO_DIR = Path(__file__).resolve().parent / "demo"
@@ -207,6 +207,10 @@ def _common(p: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="litmus", description="Mutation testing for LLM and agent eval suites.")
     ap.add_argument("--version", action="version", version=f"litmus {__version__}")
+    # one place for the run options a command may not define (vacuity, audit); _adapter reads them all
+    ap.set_defaults(runs=1, provider=None, grader=None, model=None, case=None, files=None, timeout=DEFAULT_TIMEOUT_S,
+                    promptfoo_bin=None, subject=None, promptfoo_arg=None, eval_dir=None, judge_model=None,
+                    allow_tools=None, scaffold=False, max_cost_usd=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     m = sub.add_parser("mutate", help="break the subject on purpose and check the evals notice")

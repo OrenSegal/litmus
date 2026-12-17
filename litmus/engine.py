@@ -6,6 +6,7 @@ import datetime as _dt
 import json
 import shutil
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
@@ -33,31 +34,32 @@ def _run_cost(adapter: Adapter) -> float:
     return float(getattr(adapter, "case_run_cost_usd", None) or DEFAULT_RUN_COST_USD)
 
 
+@dataclass
 class MutateOptions:
-    def __init__(self, *, operators: Sequence[str] = tuple(OPERATORS), max_mutants: Optional[int] = 20,
-                 max_sites: int = 5, manifest: Optional[Path] = None, threshold: float = 1.0,
-                 budget_usd: Optional[float] = None, dry_run: bool = False, keep_workdirs: bool = False,
-                 runs: int = 1, baseline_runs: int = 1, kill_rule: str = "mean") -> None:
-        self.operators = list(operators)
-        self.max_mutants = max_mutants
-        self.max_sites = max_sites
-        self.manifest = manifest
-        self.threshold = threshold
-        self.budget_usd = budget_usd
-        self.dry_run = dry_run
-        self.keep_workdirs = keep_workdirs
-        self.runs = runs
-        self.baseline_runs = max(1, baseline_runs)
-        self.kill_rule = kill_rule
-        if runs < 1:
+    operators: Sequence[str] = field(default_factory=lambda: list(OPERATORS))
+    max_mutants: Optional[int] = 20
+    max_sites: int = 5
+    manifest: Optional[Path] = None
+    threshold: float = 1.0
+    budget_usd: Optional[float] = None
+    dry_run: bool = False
+    keep_workdirs: bool = False
+    runs: int = 1
+    baseline_runs: int = 1
+    kill_rule: str = "mean"
+
+    def __post_init__(self) -> None:
+        self.operators = list(self.operators)
+        self.baseline_runs = max(1, self.baseline_runs)
+        if self.runs < 1:
             raise ValueError("--runs must be at least 1")
-        if max_sites < 1:
+        if self.max_sites < 1:
             raise ValueError("--max-sites must be at least 1")
-        if not 0 <= threshold <= 1:
+        if not 0 <= self.threshold <= 1:
             raise ValueError("--threshold must be between 0 and 1")
-        if max_mutants is not None and max_mutants < 0:
+        if self.max_mutants is not None and self.max_mutants < 0:
             raise ValueError("--max-mutants cannot be negative")
-        if budget_usd is not None and budget_usd <= 0:
+        if self.budget_usd is not None and self.budget_usd <= 0:
             raise ValueError("--max-cost-usd must be positive")
 
 

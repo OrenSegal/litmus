@@ -40,7 +40,7 @@ anything was changed.
 R3, cx-06, SEC-SP-1 (per-run cost cap, baseline floor check, estimate for failed runs), R4, R5 (a crashing run is
 INCONCLUSIVE; the checkpoint already existed), R7 (infra-error matching), R8 (circuit breaker), R10 (option
 validation), SEC-SP-5 (redaction), SEC-SP-6 (`--eval-dir`), cx-01 (`baseline_problem`), cx-03 (report written once),
-cx-09 (one list of deterministic grader types, tested), cx-10 (`NOT_RUN` verdict), RP-ALG-1 and RP-ALG-2 (regex
+cx-07 (parser defaults in one place), cx-11 (`MutateOptions` is a dataclass), testing-9 (score string derived from the report), cx-09 (one list of deterministic grader types, tested), cx-10 (`NOT_RUN` verdict), RP-ALG-1 and RP-ALG-2 (regex
 cache; the child-per-call cost remains off the main thread), testing-1, testing-2, testing-5, testing-6 (new
 tests), testing-3 (PyYAML is now a dependency, so the YAML test runs everywhere), ci-2, ci-3, ci-5, ci-7, ci-8,
 ci-9, ci-10, dec-5.
@@ -54,7 +54,7 @@ dec-2 and dec-3 (recorded in `docs/decisions.md`).
 - testing-4: recorded results are simulated, so schema drift is only guarded (an unrecognised shape is now untrusted), not detected.
 - SEC-SP-3: `--trust-plugin` is still passed; there is now a warning on every real run and `--yes` is the consent.
 - cx-02 (`mutate()` length), cx-04 (untyped report dict), cx-05 (two frontmatter splitters with different jobs),
-  cx-07 (getattr defaults), cx-08 (`mutants.py` mix), cx-11 (`MutateOptions` is not a dataclass), cx-12
+  cx-08 (`mutants.py` mix), cx-12
   (`swap-tool-names` bundles two mutations; splitting renames an operator in recorded manifests): structure only,
   no defect.
-- testing-8 (no mutation testing of litmus itself), testing-9 (pinned score string): not worth the churn today.
+- testing-8 (no mutation testing of litmus itself): litmus mutates plugin eval suites and has none for its own code.
