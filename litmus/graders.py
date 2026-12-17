@@ -198,8 +198,14 @@ _EVAL = {"regex": _regex, "tool_used": _tool_used, "tool_order": _tool_order, "f
 def evaluate(g: Grader, run: ProbeRun) -> GraderResult:
     if g.type.startswith("promptfoo:"):
         from . import promptfoo_asserts  # imports this module, so not at the top
-        return promptfoo_asserts.evaluate(g, run)
+        try:
+            return promptfoo_asserts.evaluate(g, run)
+        except (ValueError, TypeError):
+            return GraderResult(Outcome.UNKNOWN, "assertion config is malformed")
     fn = _EVAL.get(g.type)
     if fn is None:
         return GraderResult(Outcome.UNKNOWN, f"{g.type} grader needs a judge model")
-    return fn(g, run)
+    try:
+        return fn(g, run)
+    except (ValueError, TypeError):  # a malformed config value (min: "x") is UNKNOWN, never a crash or a pass
+        return GraderResult(Outcome.UNKNOWN, "grader config is malformed")

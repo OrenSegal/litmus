@@ -342,6 +342,21 @@ tests:
 
 
 @unittest.skipUnless(HAVE_YAML, "the promptfoo adapter needs PyYAML")
+class SharedMetricTests(unittest.TestCase):
+    def test_shared_metric_keeps_every_grader_and_its_unknown(self) -> None:
+        def verdict(metric: str) -> tuple:
+            with TempDir() as d:
+                write(d, "promptfooconfig.yaml", "prompts: ['{{q}}']\ntests:\n  - vars: {q: a}\n    assert:\n"
+                      f"      - {{type: llm-rubric, value: Be accurate., {metric}}}\n"
+                      f"      - {{type: not-contains, value: zzz, {metric}}}\n")
+                suite = PromptfooAdapter().load_suite(d)
+                return [g.name for g in suite.cases[0].graders], analyze(suite)["cases"][0]["status"]
+        names, status = verdict("metric: acc")
+        self.assertEqual(len(set(names)), 2)
+        self.assertEqual(status, verdict("weight: 1")[1])  # same as with no shared name
+
+
+@unittest.skipUnless(HAVE_YAML, "the promptfoo adapter needs PyYAML")
 class OptionTests(unittest.TestCase):
     def test_subject_glob_args_and_grader_override(self) -> None:
         with TempDir() as d:

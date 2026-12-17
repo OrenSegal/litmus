@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
-Run and spend safety, from the 2026-12-16 audit.
+promptfoo support, a GitHub Action, the first results on suites that the litmus author did not
+write, and run and spend safety.
+
+### Run and spend safety (2026-12-16 audit)
 
 - `--timeout` now defaults to 1800 seconds per suite run (0 = no limit). A run past it is
   killed with its child processes and counted untrusted. Ctrl-C also kills the runner.
@@ -15,7 +18,14 @@ Run and spend safety, from the 2026-12-16 audit.
   A result with no cases is untrusted. Infrastructure-error matching is tighter ("author",
   a bare 500) and wider (ETIMEDOUT, 403, fetch failed, expired token).
 - The baseline-trust rule has one definition (`scoring.baseline_problem`); `NOT_RUN` is a verdict.
-- New tests for the runner, CLI wiring and report escaping.
+- New tests for the runner, CLI wiring, report escaping and the `claude -p` provider.
+- promptfoo assertions that share a `metric` no longer share a grader name. Before, a later PASS could
+  overwrite an earlier UNKNOWN judge in the vacuity probes, so a case read GREEN when it was UNKNOWN.
+- A malformed grader config (`min: "many"`) is UNKNOWN instead of a traceback. A plugin grader with
+  `weight: 0` keeps weight 0. Runner output that is not valid UTF-8 no longer fails the run. A mutant
+  id of `..` cannot name the parent directory. Output directories carry microseconds, so two runs in the
+  same second do not collide.
+- `publish.yml` now refuses a tag that is not on `main` and installs PyYAML before its tests.
 
 - Regex searches are cached per (pattern, text), so repeated vacuity probes cost one search each.
 - `bin/litmus` checks for Python 3.10 or newer and says so, instead of failing with a syntax error.
@@ -26,10 +36,7 @@ Run and spend safety, from the 2026-12-16 audit.
 - Release: refuses a tag that is not on `main`, runs the tests on Python 3.10 and 3.13, and ships `SHA256SUMS`.
   Rollback steps are in CONTRIBUTING.md.
 
-## 0.4.0
-
-promptfoo support, a GitHub Action, and the first results on suites that the
-litmus author did not write.
+### promptfoo, the Action and external results
 
 - `litmus demo`: the no-key quickstart. It runs the free scan and replays a
   real recorded mutation run on a bundled promptfoo suite.

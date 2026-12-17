@@ -150,7 +150,7 @@ def cmd_mutate(args: argparse.Namespace) -> int:
         print(f"litmus: running the eval runner on copies of {Path(args.suite).resolve()}; the plugin executes as "
               "you. Only mutate plugins you would run yourself.", file=sys.stderr)
     adapter = _adapter(args, runner)
-    stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    stamp = _dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     out = Path(args.out) if args.out else Path(".litmus") / stamp
     log = (lambda s: None) if args.quiet else (lambda s: print(s, file=sys.stderr))
     try:

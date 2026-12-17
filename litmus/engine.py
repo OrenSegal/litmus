@@ -83,7 +83,8 @@ def _run_once(adapter: Adapter, suite: Any, source: Path, mutant: Optional[Mutan
 
 
 def _safe(label: str) -> str:
-    return "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in label)
+    # no leading dot, so a label of ".." cannot name the parent directory
+    return "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in label).lstrip(".") or "_"
 
 
 def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,

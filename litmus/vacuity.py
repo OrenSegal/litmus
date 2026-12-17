@@ -191,7 +191,10 @@ def analyze(suite: Suite, threshold: float = 1.0) -> Dict[str, Any]:
                 f.probes[p] = r.outcome.value
                 if r.outcome is Outcome.UNKNOWN and not f.reason:
                     f.reason = r.reason
-            st = _static(g)
+            try:
+                st = _static(g)
+            except (ValueError, TypeError):  # malformed config: no static verdict, the probes say UNKNOWN
+                st = None
             outs = set(f.probes.values())
             if st:
                 f.status, f.reason = st
