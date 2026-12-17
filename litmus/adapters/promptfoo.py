@@ -53,7 +53,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from ..models import Case, CaseRun, Grader, Suite, SuiteRun
 from ..promptfoo_asserts import PREFIX
-from .base import CommandRunner, subprocess_runner
+from .base import CommandRunner, redact, subprocess_runner
 
 __all__ = ["PromptfooAdapter", "PromptfooError", "find_config", "parse_promptfoo_result", "CLAUDE_CLI_PROVIDER",
            "is_promptfoo_target"]
@@ -611,7 +611,9 @@ class PromptfooAdapter:
         ledger.unlink(missing_ok=True)
         cwd = (workdir / self.config_rel).parent
         res = self.runner(self.command(workdir, out_json), cwd, self.timeout, label, env=self.env(out_dir))
-        (out_dir / "stderr.txt").write_text((res.stderr or "") + (res.stdout or "")[-4000:], encoding="utf-8")
+        (out_dir / "stderr.txt").write_text(redact((res.stderr or "") + (res.stdout or "")[-4000:]), encoding="utf-8")
+        if res.returncode == 124:  # litmus killed the runner: whatever it wrote is incomplete
+            return SuiteRun(ok=False, error=f"timed out: {redact(res.stderr or '').strip()}")
         if not out_json.is_file():
             why = (res.stderr or res.stdout or "").strip().splitlines()[-1:] or [f"exit {res.returncode}"]
             return SuiteRun(ok=False, error=f"no result written (exit {res.returncode}): {why[0]}")
