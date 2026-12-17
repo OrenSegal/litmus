@@ -36,7 +36,7 @@ Spend-cap semantics (pre-estimate vs enforced); timeout/INCONCLUSIVE policy; tru
 The audit ran on a checkout older than `origin/main`. Each finding was re-checked against current main before
 anything was changed.
 
-**Fixed in this PR:** R1, SEC-SP-2 (default 1800s timeout, `--timeout`), R2 (kill the process group), R9 (OSError),
+**Fixed (run and spend safety #43, regex cache #44, CI and release #45):** R1, SEC-SP-2 (default 1800s timeout, `--timeout`), R2 (kill the process group), R9 (OSError),
 R3, cx-06, SEC-SP-1 (per-run cost cap, baseline floor check, estimate for failed runs), R4, R5 (a crashing run is
 INCONCLUSIVE; the checkpoint already existed), R7 (infra-error matching), R8 (circuit breaker), R10 (option
 validation), SEC-SP-5 (redaction), SEC-SP-6 (`--eval-dir`), cx-01 (`baseline_problem`), cx-03 (report written once),
