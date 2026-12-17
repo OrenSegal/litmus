@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+Controls for noise and for what plugin code can read.
+
+- `--control`: one extra run of the unmutated copy. The report shows the false-kill rate (`control`) and
+  drops any case that went red on it from the green set, so noise cannot claim a kill. Off by default;
+  it costs one more suite run and is counted in the estimate and the budget floor.
+- Eval runners now get a scrubbed environment: PATH, HOME, locale, proxy and CA variables, and model
+  provider keys (`ANTHROPIC_`, `CLAUDE_`, `OPENAI_`, ...). A GitHub, cloud or registry token is no longer
+  passed to plugin code. `--pass-env NAME` adds a variable and `--inherit-env` restores 0.4 behaviour.
+  Before: both adapters passed your whole environment.
+
 ## 0.4.0
 
 promptfoo support, a GitHub Action, the first results on suites that the litmus author did not

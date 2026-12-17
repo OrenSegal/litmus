@@ -43,6 +43,12 @@ def text_mutation(r: Dict[str, Any]) -> List[str]:
     if b:
         out.append(f"baseline: {'ok' if b.get('ok') else 'UNTRUSTED: ' + str(b.get('error'))}; "
                    f"green cases: {', '.join(b.get('green_cases') or []) or 'none'}")
+    c = r.get("control")
+    if c:
+        out.append("control (unchanged copy): " + (
+            f"false-kill rate {_pct(c['false_kill_rate'])} ({len(c['flipped_cases'])} of {c['green_cases']} green case(s) "
+            "went red" + (": " + ", ".join(c["flipped_cases"]) if c["flipped_cases"] else "") + ")"
+            if c.get("ok") else f"UNTRUSTED: {c.get('error')}"))
     if b.get("red_cases"):
         out.append("warning: not green on every baseline run, cannot show a kill: " + ", ".join(b["red_cases"]))
     ci = s.get("mutation_score_ci95")

@@ -47,6 +47,7 @@ class MutateOptions:
     runs: int = 1
     baseline_runs: int = 1
     kill_rule: str = "mean"
+    control: bool = False  # one extra unmutated run: a case that goes red on it cannot show a kill
 
     def __post_init__(self) -> None:
         self.operators = list(self.operators)
@@ -105,11 +106,11 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
 
     n_cases = len(suite.cases)
     if opts.budget_usd is not None and not opts.dry_run:
-        floor = opts.baseline_runs * n_cases * opts.runs * _run_cost(adapter)
+        floor = (opts.baseline_runs + opts.control) * n_cases * opts.runs * _run_cost(adapter)
         if floor > opts.budget_usd:
             raise ValueError(f"--max-cost-usd {opts.budget_usd:.2f} is below the estimated cost of the baseline "
                              f"alone (${floor:.2f}); nothing was run")
-    est = (opts.baseline_runs + len(mutants)) * n_cases * opts.runs * _run_cost(adapter)
+    est = (opts.baseline_runs + opts.control + len(mutants)) * n_cases * opts.runs * _run_cost(adapter)
     report: Dict[str, Any] = {
         "schema": REPORT_SCHEMA,
         "litmus_version": __version__,
@@ -122,6 +123,7 @@ def mutate(adapter: Adapter, target: Path, out_dir: Path, opts: MutateOptions,
         "runs_per_case": opts.runs,
         "baseline_runs": opts.baseline_runs,
         "kill_rule": opts.kill_rule,
+        "control": None,
         "command": adapter.describe_command(suite.root),
         "mutant_source": source,
         "estimate_usd": round(est, 2),
@@ -200,8 +202,24 @@ def _run_all(adapter: Adapter, suite: Any, snapshot: Path, mutants: List[Mutant]
     greens = green_in_every(bases, opts.threshold) if base.ok else []
     names = list(dict.fromkeys(n for b in bases for n in b.cases))
     red = [n for n in names if n not in greens] if base.ok else []
-    problem = baseline_problem(base, greens)
     spent = sum(b.cost_usd or 0.0 for b in bases)
+    paid = list(bases)
+    if opts.control and base.ok and greens:
+        # An unchanged copy scored against the baseline: any case that drops is noise, so it may not claim a kill.
+        log("control: running the unmutated copy once more to measure the false-kill rate")
+        ctrl = guarded(None, "control", None if opts.budget_usd is None else opts.budget_usd - spent_so_far(bases))
+        paid.append(ctrl)
+        spent += ctrl.cost_usd or 0.0
+        flipped: List[str] = []
+        if ctrl.ok:
+            _v, flipped, _why = classify(base, ctrl, opts.threshold, greens, opts.kill_rule == "majority")
+        report["control"] = {"ok": ctrl.ok, "error": ctrl.error, "cost_usd": ctrl.cost_usd,
+                             "green_cases": len(greens), "flipped_cases": flipped,
+                             "false_kill_rate": (len(flipped) / len(greens)) if ctrl.ok else None}
+        if flipped:
+            log(f"warning: unchanged copy scored red on {', '.join(flipped)}; those case(s) are noisy and cannot show a kill")
+        greens = [n for n in greens if n not in flipped]
+    problem = baseline_problem(base, greens)
     report["baseline"] = {
         "ok": base.ok, "error": base.error, "cost_usd": spent if any(b.cost_usd for b in bases) else base.cost_usd,
         "cases": {k: {"score": v.score, "error": v.error} for k, v in bases[0].cases.items()},
@@ -214,9 +232,9 @@ def _run_all(adapter: Adapter, suite: Any, snapshot: Path, mutants: List[Mutant]
     if red:
         log(f"warning: not green on every baseline run, so these case(s) cannot show a kill: {', '.join(red)}")
     _checkpoint(out_dir, report, results)
-    per_run = (spent / (n_cases * opts.runs * len(bases))) if spent else _run_cost(adapter)
+    per_run = (spent / (n_cases * opts.runs * len(paid))) if spent else _run_cost(adapter)
     # A failed or timed-out run reports no cost but may have spent: count it at the estimate.
-    spent += sum(per_run * n_cases * opts.runs for b in bases if b.cost_usd is None)
+    spent += sum(per_run * n_cases * opts.runs for b in paid if b.cost_usd is None)
     stop_all, breaker, bad_streak = problem, None, 0
 
     for i, m in enumerate(mutants, 1):

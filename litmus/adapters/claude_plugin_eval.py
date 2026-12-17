@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Mapping, Optional
 
 from ..frontmatter import FrontmatterError, parse_yaml, split
 from ..models import Case, CaseRun, Grader, Suite, SuiteRun
-from .base import DEFAULT_TIMEOUT_S, CommandRunner, redact, subprocess_runner
+from .base import DEFAULT_TIMEOUT_S, CommandRunner, child_env, redact, subprocess_runner
 
 __all__ = ["ClaudePluginEvalAdapter", "SuiteError", "eval_env", "parse_result"]
 
@@ -161,8 +161,11 @@ class ClaudePluginEvalAdapter:
                  judge_model: Optional[str] = None, allow_tools: Optional[List[str]] = None,
                  scaffold: bool = False, case_glob: Optional[str] = None,
                  max_cost_usd: Optional[float] = None, timeout: Optional[float] = DEFAULT_TIMEOUT_S,
-                 claude_bin: str = "claude", files_glob: Optional[str] = None) -> None:
+                 claude_bin: str = "claude", files_glob: Optional[str] = None,
+                 inherit_env: bool = False, pass_env: Optional[List[str]] = None) -> None:
         self.runner = runner or subprocess_runner
+        self.inherit_env = inherit_env
+        self.pass_env = list(pass_env or [])
         self.eval_dir_name = eval_dir
         self.runs = runs
         self.threshold = threshold
@@ -247,7 +250,7 @@ class ClaudePluginEvalAdapter:
         # Absolute: the runner's cwd is out_dir, so a relative path would nest inside it.
         out_json = out_dir.resolve() / "result.json"
         out_json.unlink(missing_ok=True)  # a reused --out must not answer for a run that wrote nothing
-        res = self.runner(self.command(workdir, out_json), out_dir, self.timeout, label, env=eval_env(workdir))
+        res = self.runner(self.command(workdir, out_json), out_dir, self.timeout, label, env=eval_env(workdir, child_env(self.inherit_env, self.pass_env)))
         stderr = redact(res.stderr or "")
         (out_dir / "stderr.txt").write_text(stderr, encoding="utf-8")
         if res.returncode == 124:  # litmus killed the runner: whatever it wrote is incomplete

@@ -8,7 +8,7 @@ repository already has the workflows.
 flowchart LR
   A["1. Add the pending publisher on PyPI"] --> B["2. Create the GitHub environment pypi"]
   B --> C["3. Merge the release PR"]
-  C --> D["4. Push tag v0.4.0"]
+  C --> D["4. Push tag v0.5.0"]
   D --> E["release.yml: GitHub Release"]
   D --> F["publish.yml: PyPI upload"]
   E --> G["5. Publish the Action to the Marketplace"]
@@ -38,17 +38,17 @@ upload waits for your approval.
 
 ## 3. and 4. Tag the release
 
-1. Merge the release PR into `main`. `litmus.__version__` is `0.4.0`, and the
+1. Merge the release PR into `main`. `litmus.__version__` is `0.5.0`, and the
    tests check that every manifest has the same version.
-2. Make sure that the `## 0.4.0` section in `CHANGELOG.md` is correct.
+2. Make sure that the `## 0.5.0` section in `CHANGELOG.md` is correct.
 3. Push the tag from `main`:
 
 ```bash
-git tag v0.4.0
+git tag v0.5.0
 ```
 
 ```bash
-git push origin v0.4.0
+git push origin v0.5.0
 ```
 
 The tag starts two workflows. `release.yml` makes a GitHub Release with the
@@ -70,7 +70,7 @@ the Marketplace needs.
 
 1. Accept the GitHub Marketplace Developer Agreement (GitHub asks for it on
    the first listing). Two-factor authentication must be on for the account.
-2. Open the GitHub Release for `v0.4.0` and select "Edit".
+2. Open the GitHub Release for `v0.5.0` and select "Edit".
 3. Select "Publish this Action to the GitHub Marketplace".
 4. Select a primary category: "Testing". Secondary category: "Continuous
    integration".
@@ -80,7 +80,7 @@ the Marketplace needs.
 6. Select "Update release".
 
 After the listing, change the `uses:` line in `docs/action.md` and the
-README from `OrenSegal/litmus@main` to `OrenSegal/litmus@v0.4.0`.
+README from `OrenSegal/litmus@main` to `OrenSegal/litmus@v0.5.0`.
 
 ## Not done here
 
