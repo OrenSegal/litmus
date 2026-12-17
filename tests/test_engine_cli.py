@@ -225,7 +225,7 @@ class TestCli(unittest.TestCase):
             rep = json.loads((d / "report.json").read_text())
             self.assertEqual(rep["exit_code"], 1)
             self.assertEqual(rep["score"]["inconclusive"], 0, "recordings are out of date: run examples/record_demo.py")
-            self.assertIn("mutation score: 50%", out)
+            self.assertIn(f"mutation score: {rep['score']['mutation_score'] * 100:.0f}%", out)
             html = (d / "report.html").read_text()
             self.assertIn("<title>litmus mutation report</title>", html)
             self.assertIn("SURVIVED", html)

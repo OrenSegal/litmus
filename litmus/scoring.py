@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from .models import SuiteRun, Verdict
 
-__all__ = ["MutantResult", "classify", "summarize", "green_cases", "green_in_every", "wilson"]
+__all__ = ["MutantResult", "baseline_problem", "classify", "summarize", "green_cases", "green_in_every", "wilson"]
 
 EPS = 1e-9
 
@@ -32,7 +32,7 @@ class MutantResult:
     operator: str
     file: str
     description: str
-    verdict: Optional[Verdict]  # None: not run
+    verdict: Optional[Verdict]  # None is read as Verdict.NOT_RUN
     reason: str = ""
     killed_by: List[str] = field(default_factory=list)
     case_scores: Dict[str, Optional[float]] = field(default_factory=dict)
@@ -40,9 +40,13 @@ class MutantResult:
     diff: str = ""
     generator: Dict[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        if self.verdict is None:
+            self.verdict = Verdict.NOT_RUN
+
     def to_obj(self) -> Dict[str, Any]:
         d = dict(self.__dict__)
-        d["verdict"] = self.verdict.value if self.verdict else "NOT_RUN"
+        d["verdict"] = self.verdict.value  # type: ignore[union-attr]
         return d
 
 
@@ -74,17 +78,25 @@ def wilson(k: int, n: int, z: float = 1.96) -> Optional[List[float]]:
     return [max(0.0, (p + z * z / (2 * n) - half) / d), min(1.0, (p + z * z / (2 * n) + half) / d)]
 
 
+def baseline_problem(baseline: SuiteRun, greens: List[str]) -> Optional[str]:
+    """Why mutants cannot be judged against this baseline, or None. The one place this rule lives."""
+    if not baseline.ok:
+        return f"baseline run untrusted: {baseline.error}"
+    if not greens:
+        return "no case is green on the baseline, so nothing can be killed; fix the suite first"
+    return None
+
+
 def classify(baseline: SuiteRun, mutant: SuiteRun, threshold: float, greens: Optional[List[str]] = None,
              majority: bool = False) -> tuple:
     """(Verdict, killed_by, reason). `greens` overrides the baseline's own green
     cases (repeated baselines); `majority` reddens a case only when a strict
     majority of its mutant runs score below the threshold."""
-    if not baseline.ok:
-        return Verdict.INCONCLUSIVE, [], f"baseline run untrusted: {baseline.error}"
     if greens is None:
-        greens = green_cases(baseline, threshold)
-    if not greens:
-        return Verdict.INCONCLUSIVE, [], "no case is green on the baseline, so nothing can be killed"
+        greens = green_cases(baseline, threshold) if baseline.ok else []
+    problem = baseline_problem(baseline, greens)
+    if problem:
+        return Verdict.INCONCLUSIVE, [], problem
     if not mutant.ok:
         return Verdict.INCONCLUSIVE, [], f"mutant run untrusted: {mutant.error}"
     killed, unsure = [], []
@@ -103,7 +115,7 @@ def classify(baseline: SuiteRun, mutant: SuiteRun, threshold: float, greens: Opt
 
 
 def summarize(results: List[MutantResult]) -> Dict[str, Any]:
-    ran = [r for r in results if r.verdict is not None]
+    ran = [r for r in results if r.verdict is not Verdict.NOT_RUN]
     k = sum(1 for r in ran if r.verdict is Verdict.KILLED)
     s = sum(1 for r in ran if r.verdict is Verdict.SURVIVED)
     i = sum(1 for r in ran if r.verdict is Verdict.INCONCLUSIVE)
