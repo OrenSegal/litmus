@@ -19,10 +19,10 @@ offline and for free.
 ## Try it: one command, no key, no spend
 
 ```bash
-uvx --from git+https://github.com/OrenSegal/litmus litmus demo
+uvx --from litmus-ci litmus demo
 ```
 
-(With pip: `pip install git+https://github.com/OrenSegal/litmus && litmus demo`.)
+(With pip: `pip install litmus-ci && litmus demo`.)
 The demo uses a small promptfoo suite for a support bot that ships with
 litmus. Step 2 replays real recorded Claude Haiku outputs, so no model is
 called. Real output:
@@ -53,7 +53,7 @@ Your own suite: litmus vacuity promptfooconfig.yaml, then litmus mutate promptfo
 ## Use it on your promptfoo suite
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus   # Python 3.10+; then:
+pip install litmus-ci                                # Python 3.10+; then:
 litmus vacuity promptfooconfig.yaml                  # free: assertions that cannot fail
 litmus mutate promptfooconfig.yaml --dry-run         # free: the mutants and a cost estimate
 litmus mutate promptfooconfig.yaml --max-mutants 10 --runs 3 --kill-rule majority \
@@ -76,7 +76,7 @@ references to a temporary directory and mutates the copy.
 ## In CI
 
 ```yaml
-- uses: OrenSegal/litmus@main      # pin a tag or commit SHA once a release exists
+- uses: OrenSegal/litmus@v0.5.0     # pin a tag or a commit SHA
   with:
     suite: promptfooconfig.yaml
     api-key: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: without it, only the free scan runs

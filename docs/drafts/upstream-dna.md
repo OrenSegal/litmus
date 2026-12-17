@@ -53,7 +53,7 @@ score for `notes_v5.txt`.
 ## Reproduce
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus   # litmus 0.4.0 or later
+pip install litmus-ci   # litmus 0.4.0 or later
 cd evals/promptfoo/20260620/iteration_01
 litmus vacuity promptfooconfig.yaml
 litmus mutate promptfooconfig.yaml --files 'prompts/notes_v5.txt' \

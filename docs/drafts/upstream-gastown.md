@@ -68,7 +68,7 @@ The seven tests:
 ## Reproduce
 
 ```bash
-pip install git+https://github.com/OrenSegal/litmus   # litmus 0.4.0 or later
+pip install litmus-ci   # litmus 0.4.0 or later
 cd gt-model-eval
 litmus vacuity promptfooconfig.yaml
 litmus mutate promptfooconfig.yaml --files 'prompts/patrol-decision.txt' \

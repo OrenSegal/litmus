@@ -2,6 +2,8 @@
 
 ## 0.5.0
 
+First release on PyPI: `pip install litmus-ci`.
+
 Controls for noise and for what plugin code can read.
 
 - `--control`: one extra run of the unmutated copy. The report shows the false-kill rate (`control`) and

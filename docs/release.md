@@ -1,6 +1,6 @@
 # Release steps (for the maintainer)
 
-litmus is not on PyPI yet, and the GitHub Action is not on the Marketplace.
+litmus is on PyPI as `litmus-ci` (first upload: 0.5.0), and the GitHub Action is not on the Marketplace.
 This page lists the steps that only a person with the account can do. The
 repository already has the workflows.
 
