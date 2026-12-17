@@ -27,4 +27,9 @@ fi
 
 PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONPATH
-exec "${LITMUS_PYTHON:-python3}" -m litmus.cli "$@"
+py=${LITMUS_PYTHON:-python3}
+if ! "$py" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+  echo "litmus: needs Python 3.10 or newer; \"$py\" is missing or too old (set LITMUS_PYTHON)" >&2
+  exit 2
+fi
+exec "$py" -m litmus.cli "$@"

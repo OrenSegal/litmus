@@ -17,6 +17,10 @@ Run and spend safety, from the 2026-12-16 audit.
 - The baseline-trust rule has one definition (`scoring.baseline_problem`); `NOT_RUN` is a verdict.
 - New tests for the runner, CLI wiring and report escaping.
 
+- Regex searches are cached per (pattern, text), so repeated vacuity probes cost one search each.
+- `bin/litmus` checks for Python 3.10 or newer and says so, instead of failing with a syntax error.
+- New tests for the regex time-boxing paths (alarm, child process, timeout, cache).
+
 ## 0.4.0
 
 promptfoo support, a GitHub Action, and the first results on suites that the
