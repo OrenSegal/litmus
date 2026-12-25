@@ -32,7 +32,7 @@ dependencies = ["pyyaml>=6"]  # the promptfoo adapter reads YAML configs
 [project.optional-dependencies]
 yaml = []   # kept so `litmus-ci[yaml]` still installs; PyYAML is now a dependency
 # Exact pins: CI installs these, so a new tool release cannot turn main red. Bump them in a PR.
-dev = ["coverage==7.6.12", "ruff==0.9.9", "mypy==1.11.2", "build==1.6.1", "twine==7.0.0"]
+dev = ["coverage==7.6.12", "ruff==0.17.8", "mypy==1.11.2", "build==1.6.1", "twine==7.0.0"]
 
 [project.urls]
 Homepage = "https://github.com/OrenSegal/litmus"
